@@ -85,9 +85,6 @@
             [data-wf-target*='["6b034c4a9157c78bef93d055","710471b5-2de7-e119-38e7-c4d36c24b984"]'],
             [data-wf-target*='["6b034c4a9157c78bef93d055","710471b5-2de7-e119-38e7-c4d36c24b987"]'],
             .home_work-caption,
-            .home_say-text,
-            .home_chip,
-            .home_facts-rule,
             .homek_ring,
             .homek_ring-img,
             [data-wf-target*='["6b034c4a9157c78bef93d055","9eaaffdc-c448-5192-fa83-af3455352b52"]'],
@@ -411,36 +408,80 @@
       </section>
       <div class="home_over">
         <div aria-hidden="true" class="home_over-fade"></div>
-        <section id="studio" aria-label="Studio" class="home_studio">
+        <section id="studio" aria-label="Why choose us" class="home_studio">
           <div class="home_studio-stick">
-            <p class="label">Why choose us</p>
-            <p class="home_say">
-              <span class="home_chip"
-                ><img
-                  src="images/ananda-clubhouse.webp"
-                  loading="lazy"
-                  alt="Ananda Homes modern clubhouse and courtyard"
-                  class="home_img" /></span
-              ><span class="home_say-text"
-                >Established in 2007, Ananda Homes pairs experienced engineers
-                with evolving technology to deliver quality homes across
-                Hyderabad.</span
-              >
-            </p>
-            <div class="home_facts">
-              <div class="home_facts-rule"></div>
-              <p class="home_fact">
-                <span class="home_fact-number">2500+</span
-                ><span class="home_fact-label">trusted customers</span>
+            <div class="home_studio-aside">
+              <p class="label home_studio-label">
+                <span aria-hidden="true" class="home_studio-dot"></span>Why
+                choose us
               </p>
-              <p class="home_fact">
-                <span class="home_fact-number">20+</span
-                ><span class="home_fact-label">completed projects</span>
+              <p class="home_studio-meta">
+                Hyderabad · Since 2007<br />RERA Registered Developer
               </p>
-              <p class="home_fact">
-                <span class="home_fact-number">2007</span
-                ><span class="home_fact-label">established in Hyderabad</span>
+            </div>
+            <div class="home_studio-main">
+              <p class="home_say">
+                <span class="home_chip"
+                  ><img
+                    src="images/ananda-clubhouse.webp"
+                    loading="lazy"
+                    alt="Ananda Homes modern clubhouse and courtyard"
+                    class="home_img" /></span
+                ><span class="home_say-text"
+                  >Established in 2007, Ananda Homes pairs experienced engineers
+                  with evolving technology to deliver quality homes across
+                  Hyderabad.</span
+                >
               </p>
+              <div class="why_pillars" role="list" aria-label="Key strengths">
+                <article class="why_pillar" role="listitem">
+                  <span class="why_pillar-num">01</span>
+                  <h3 class="why_pillar-title">Engineering-Led Quality</h3>
+                  <p class="why_pillar-desc">
+                    Led by seasoned civil engineers using modern construction
+                    methods for lasting structural integrity.
+                  </p>
+                </article>
+                <article class="why_pillar" role="listitem">
+                  <span class="why_pillar-num">02</span>
+                  <h3 class="why_pillar-title">RERA-Backed Transparency</h3>
+                  <p class="why_pillar-desc">
+                    Clear documentation, registered communities, and dependable
+                    handover timelines you can plan around.
+                  </p>
+                </article>
+                <article class="why_pillar" role="listitem">
+                  <span class="why_pillar-num">03</span>
+                  <h3 class="why_pillar-title">Prime Growth Corridors</h3>
+                  <p class="why_pillar-desc">
+                    Thoughtfully chosen addresses across Manikonda, Osman Nagar,
+                    and Kokapet with strong connectivity.
+                  </p>
+                </article>
+                <article class="why_pillar" role="listitem">
+                  <span class="why_pillar-num">04</span>
+                  <h3 class="why_pillar-title">Built for Everyday Living</h3>
+                  <p class="why_pillar-desc">
+                    Generous natural light, cross-ventilation, Vastu-aligned
+                    layouts, and vibrant community clubhouses.
+                  </p>
+                </article>
+              </div>
+              <div class="home_facts">
+                <div class="home_facts-rule"></div>
+                <p class="home_fact">
+                  <span class="home_fact-number">2,500+</span
+                  ><span class="home_fact-label">trusted customers</span>
+                </p>
+                <p class="home_fact">
+                  <span class="home_fact-number">20+</span
+                  ><span class="home_fact-label">completed projects</span>
+                </p>
+                <p class="home_fact">
+                  <span class="home_fact-number">2007</span
+                  ><span class="home_fact-label">established in Hyderabad</span>
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -1451,6 +1492,50 @@
         ScrollToPlugin,
         CustomEase,
       );
+
+      if (
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+        document.querySelector(".why_section")
+      ) {
+        gsap.from(".why_top > *", {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.12,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".why_section",
+            start: "top 78%",
+            once: true,
+          },
+        });
+
+        gsap.from(".why_metric", {
+          y: 20,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ".why_metrics",
+            start: "top 85%",
+            once: true,
+          },
+        });
+
+        gsap.from(".why_card", {
+          y: 28,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: ".why_pillars",
+            start: "top 84%",
+            once: true,
+          },
+        });
+      }
     </script>
   </body>
 </html>
