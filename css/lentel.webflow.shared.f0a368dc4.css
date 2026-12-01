@@ -17600,3 +17600,107 @@ figcaption {
     font-size: clamp(26px, 7.5vw, 36px);
   }
 }
+
+
+/* Animated Menu <-> Close (X) Morph */
+.nav_menu-button.is-native {
+  border: 1px solid rgba(255, 253, 248, 0.12);
+  transition:
+    border-color 0.3s ease,
+    background-color 0.3s ease,
+    transform 0.25s ease;
+}
+
+.nav_menu-button.is-native.w--open {
+  border-color: rgba(237, 187, 120, 0.45);
+}
+
+.nav_menu-label {
+  display: inline-grid;
+  align-items: center;
+  height: 1.2em;
+  overflow: hidden;
+}
+
+.nav_menu-text {
+  grid-area: 1 / 1;
+  display: block;
+  line-height: 1.2em;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.nav_menu-text.is-open {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.nav_menu-text.is-close {
+  transform: translateY(115%);
+  opacity: 0;
+  color: var(--_lentel---color--accent);
+}
+
+.nav_menu-button.w--open .nav_menu-text.is-open {
+  transform: translateY(-115%);
+  opacity: 0;
+}
+
+.nav_menu-button.w--open .nav_menu-text.is-close {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.nav_menu-icon {
+  border: 0;
+  width: 18px;
+  height: 14px;
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.nav_menu-icon::before,
+.nav_menu-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 18px;
+  height: 1.5px;
+  margin-top: -0.75px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease;
+}
+
+.nav_menu-icon::before {
+  transform: translateY(-3.5px) rotate(0deg);
+}
+
+.nav_menu-icon::after {
+  transform: translateY(3.5px) rotate(0deg);
+}
+
+.nav_menu-button.w--open .nav_menu-icon::before {
+  transform: translateY(0) rotate(45deg);
+  background-color: var(--_lentel---color--accent);
+}
+
+.nav_menu-button.w--open .nav_menu-icon::after {
+  transform: translateY(0) rotate(-45deg);
+  background-color: var(--_lentel---color--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav_menu-button.is-native,
+  .nav_menu-text,
+  .nav_menu-icon::before,
+  .nav_menu-icon::after {
+    transition: none;
+  }
+}

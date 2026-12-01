@@ -269,7 +269,12 @@
           >
           <div class="nav_menu-button is-native w-nav-button">
             <div class="nav_menu-inner">
-              <div>Menu</div>
+              <span class="nav_menu-label">
+                <span class="nav_menu-text is-open">Menu</span>
+                <span aria-hidden="true" class="nav_menu-text is-close"
+                  >Close</span
+                >
+              </span>
               <span aria-hidden="true" class="nav_menu-icon"></span>
             </div>
           </div>
@@ -423,20 +428,17 @@
                 data-wf--button--variant="primary"
                 href="#projects"
                 class="button"
-                ><div class="button_text">Explore projects</div>
-                <span aria-hidden="true" class="button_arrow">→</span></a
+                ><div class="button_text">Explore projects</div></a
               ><a
                 data-wf--button--variant="primary"
                 href="#"
                 class="button"
-                ><div class="button_text">Download brochure</div>
-                <span aria-hidden="true" class="button_arrow">→</span></a
+                ><div class="button_text">Download brochure</div></a
               ><a
                 data-wf--button--variant="primary"
                 href="#"
                 class="button"
-                ><div class="button_text">Book a site visit</div>
-                <span aria-hidden="true" class="button_arrow">→</span></a
+                ><div class="button_text">Book a site visit</div></a
               >
             </div>
           </div>
@@ -1775,6 +1777,48 @@
           },
           "-=0.55",
         );
+      }
+
+      const menuBtn = document.querySelector(".nav_menu-button");
+      const menuEl = document.getElementById("menu");
+      if (menuBtn && menuEl) {
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
+        let wasOpen = menuBtn.classList.contains("w--open");
+
+        new MutationObserver(() => {
+          const isOpen = menuBtn.classList.contains("w--open");
+          if (isOpen === wasOpen) return;
+          wasOpen = isOpen;
+          if (!isOpen || reducedMotion) return;
+
+          const targets = menuEl.querySelectorAll(
+            ".menu_eyebrow, .menu_link, .menu_feature, .menu_details, .menu_actions, .menu_footer",
+          );
+          gsap.killTweensOf(targets);
+          gsap.fromTo(
+            targets,
+            { y: 20, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.48,
+              stagger: 0.045,
+              ease: "power3.out",
+              delay: 0.12,
+              clearProps: "transform,opacity",
+            },
+          );
+        }).observe(menuBtn, { attributes: true, attributeFilter: ["class"] });
+
+        menuEl.querySelectorAll('a[href^="#"]').forEach((link) => {
+          link.addEventListener("click", () => {
+            if (menuBtn.classList.contains("w--open")) {
+              menuBtn.click();
+            }
+          });
+        });
       }
     </script>
   </body>
