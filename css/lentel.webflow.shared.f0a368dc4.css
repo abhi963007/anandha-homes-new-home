@@ -9169,7 +9169,7 @@ figcaption {
 }
 
 .homek_burst-heading {
-  line-height: var(--_lentel---line-height--none);
+  line-height: 1.2;
   font-weight: var(--_lentel---font-weight--regular);
   letter-spacing: var(--_lentel---letter-spacing--sans-tight);
   font-family: var(--_lentel---font-family--body);
@@ -9180,11 +9180,12 @@ figcaption {
 
 .homek_burst-line {
   display: block;
+  padding-bottom: 0.08em;
 }
 
 .homek_orbit {
   box-sizing: border-box;
-  height: 1050vh;
+  height: 680vh;
   position: relative;
 }
 
@@ -9443,7 +9444,7 @@ figcaption {
 
 .homek_clients {
   box-sizing: border-box;
-  height: 470vh;
+  height: 360vh;
   position: relative;
 }
 
@@ -16108,7 +16109,7 @@ figcaption {
   }
 
   .homek_orbit {
-    height: 900vh;
+    height: 580vh;
   }
 
   .homek_ring {
@@ -17222,4 +17223,48 @@ figcaption {
 .why_split-word {
   display: inline-block;
   will-change: transform, opacity;
+}
+
+/* Official Ananda Homes logo */
+.nav {
+  mix-blend-mode: normal;
+}
+
+.nav_backing {
+  display: none;
+}
+
+.nav_logo {
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+.nav_logo-img {
+  height: clamp(42px, 3.6vw, 56px);
+  width: auto;
+  display: block;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.32));
+}
+
+.nav_menu-button.is-native,
+.nav_menu-button.is-native.w--open {
+  background-color: var(--_lentel---color--nav-backing);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  color: var(--_lentel---color--surface-light);
+  border-radius: 999px;
+  padding: 9px 16px;
+}
+
+.homek_loader-logo {
+  width: clamp(110px, 12vw, 160px);
+  height: auto;
+  display: block;
+}
+
+.homek_loader-mark,
+.homek_loader-word-wrap {
+  display: none;
 }

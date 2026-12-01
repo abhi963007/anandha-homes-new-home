@@ -409,7 +409,7 @@
                             clamp: !1,
                             start: "top top",
                             end: "bottom bottom",
-                            scrub: 1.2,
+                            scrub: 0.5,
                             enter: "play",
                             leave: "none",
                             enterBack: "none",
@@ -446,9 +446,9 @@
                           controlType: "scroll",
                           scrollTriggerConfig: {
                             clamp: !1,
-                            start: "top top",
+                            start: "top 85%",
                             end: "bottom bottom",
-                            scrub: 1.2,
+                            scrub: 0.5,
                             enter: "play",
                             leave: "none",
                             enterBack: "none",
@@ -485,9 +485,9 @@
                           controlType: "scroll",
                           scrollTriggerConfig: {
                             clamp: !1,
-                            start: "top top",
+                            start: "top 85%",
                             end: "bottom bottom",
-                            scrub: 1.2,
+                            scrub: 0.5,
                             enter: "play",
                             leave: "none",
                             enterBack: "none",
@@ -2079,7 +2079,7 @@
                             { relationship: "none", firstMatchOnly: !1 },
                           ],
                         ],
-                        timing: { duration: 0.03, position: 0.92, ease: 4 },
+                        timing: { duration: 0.04, position: 0.95, ease: 4 },
                         tt: 0,
                         properties: {
                           "wf:transform": {
