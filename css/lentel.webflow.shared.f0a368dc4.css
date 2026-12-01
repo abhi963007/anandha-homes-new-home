@@ -17314,10 +17314,10 @@ figcaption {
   background-color: var(--_lentel---color--dark);
   background-image: radial-gradient(
     ellipse 55% 50% at 82% 18%,
-    rgba(237, 187, 120, 0.08) 0%,
+    rgba(255, 253, 248, 0.05) 0%,
     rgba(14, 13, 11, 0) 68%
   );
-  color: var(--_lentel---color--background);
+  color: var(--_lentel---color--surface-light);
   display: flex;
   flex-direction: column;
   overflow-y: auto;
@@ -17353,8 +17353,7 @@ figcaption {
 
 .menu_eyebrow {
   margin: 0;
-  color: var(--_lentel---color--text-soft);
-  opacity: 0.72;
+  color: rgba(255, 253, 248, 0.65);
 }
 
 .menu_links {
@@ -17374,36 +17373,38 @@ figcaption {
   font-family: var(--_lentel---font-family--display);
   font-size: clamp(28px, 3.4vw, 52px);
   line-height: 1.06;
-  color: var(--_lentel---color--background);
+  color: rgba(255, 253, 248, 0.82);
   text-decoration: none;
   transition:
     color 0.25s ease,
     border-color 0.25s ease,
-    padding-left 0.3s cubic-bezier(0.16, 0.84, 0.24, 1);
+    padding-left 0.28s cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
 .menu_link:hover {
   transform: none;
-  padding-left: 14px;
-  color: var(--_lentel---color--accent);
-  border-bottom-color: rgba(237, 187, 120, 0.4);
+  padding-left: 8px;
+  color: var(--_lentel---color--surface-light);
+  border-bottom-color: rgba(255, 253, 248, 0.34);
 }
 
 .menu_link.w--current {
-  color: var(--_lentel---color--accent);
+  color: var(--_lentel---color--surface-light);
 }
 
 .menu_link-index {
   font-family: var(--_lentel---font-family--mono);
   font-size: 11px;
   letter-spacing: 0.12em;
-  color: var(--_lentel---color--text-soft);
-  opacity: 0.65;
+  color: rgba(255, 253, 248, 0.52);
+  transition:
+    color 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .menu_link:hover .menu_link-index,
 .menu_link.w--current .menu_link-index {
-  color: var(--_lentel---color--accent);
+  color: var(--_lentel---color--surface-light);
   opacity: 1;
 }
 
@@ -17414,19 +17415,19 @@ figcaption {
 .menu_link-arrow {
   font-family: var(--_lentel---font-family--body);
   font-size: 18px;
-  opacity: 0.35;
-  transform: translateX(-6px);
+  opacity: 0.3;
+  transform: translateX(-4px);
+  color: var(--_lentel---color--surface-light);
   transition:
     opacity 0.25s ease,
-    transform 0.3s cubic-bezier(0.16, 0.84, 0.24, 1),
-    color 0.25s ease;
+    transform 0.28s cubic-bezier(0.16, 0.84, 0.24, 1);
 }
 
 .menu_link:hover .menu_link-arrow,
 .menu_link.w--current .menu_link-arrow {
-  opacity: 1;
+  opacity: 0.95;
   transform: translateX(0);
-  color: var(--_lentel---color--accent);
+  color: var(--_lentel---color--surface-light);
 }
 
 .menu_aside {
@@ -17435,7 +17436,7 @@ figcaption {
   flex-direction: column;
   gap: clamp(18px, 2.4vh, 26px);
   align-content: center;
-  color: var(--_lentel---color--text-soft);
+  color: rgba(255, 253, 248, 0.78);
 }
 
 .menu_feature {
@@ -17477,7 +17478,7 @@ figcaption {
 }
 
 .menu_feature-tag {
-  color: var(--_lentel---color--accent);
+  color: var(--_lentel---color--surface-light);
   margin-bottom: 6px;
 }
 
@@ -17505,7 +17506,7 @@ figcaption {
 
 .menu_office-label {
   margin: 0 0 8px;
-  color: var(--_lentel---color--accent);
+  color: var(--_lentel---color--surface-light);
 }
 
 .menu_text {
@@ -17530,42 +17531,47 @@ figcaption {
   gap: 10px;
   padding: 11px 20px;
   border-radius: 999px;
-  background-color: var(--_lentel---color--accent);
+  background-color: var(--_lentel---color--surface-light);
   color: var(--_lentel---color--dark);
   font-family: var(--_lentel---font-family--body);
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
   transition:
-    background-color 0.25s ease,
+    opacity 0.25s ease,
     transform 0.25s ease;
 }
 
 .menu_cta:hover {
-  background-color: var(--_lentel---color--surface-light);
+  opacity: 0.9;
   transform: translateY(-1px);
 }
 
 .menu_mail {
   font-size: 13px;
-  color: rgba(255, 253, 248, 0.78);
+  color: rgba(255, 253, 248, 0.75);
+}
+
+.menu_mail:hover {
+  color: var(--_lentel---color--surface-light);
 }
 
 .menu_footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 14px;
   padding-top: 18px;
   border-top: 1px solid rgba(255, 253, 248, 0.12);
-  color: var(--_lentel---color--text-soft);
+  color: rgba(255, 253, 248, 0.78);
 }
 
 .menu_socials {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: center;
+  gap: 28px;
 }
 
 @media screen and (max-width: 991px) {
@@ -17604,7 +17610,7 @@ figcaption {
 
 /* Animated Menu <-> Close (X) Morph */
 .nav_menu-button.is-native {
-  border: 1px solid rgba(255, 253, 248, 0.12);
+  border: 1px solid rgba(255, 253, 248, 0.14);
   transition:
     border-color 0.3s ease,
     background-color 0.3s ease,
@@ -17612,7 +17618,7 @@ figcaption {
 }
 
 .nav_menu-button.is-native.w--open {
-  border-color: rgba(237, 187, 120, 0.45);
+  border-color: rgba(255, 253, 248, 0.34);
 }
 
 .nav_menu-label {
@@ -17639,7 +17645,7 @@ figcaption {
 .nav_menu-text.is-close {
   transform: translateY(115%);
   opacity: 0;
-  color: var(--_lentel---color--accent);
+  color: var(--_lentel---color--surface-light);
 }
 
 .nav_menu-button.w--open .nav_menu-text.is-open {
@@ -17688,12 +17694,12 @@ figcaption {
 
 .nav_menu-button.w--open .nav_menu-icon::before {
   transform: translateY(0) rotate(45deg);
-  background-color: var(--_lentel---color--accent);
+  background-color: var(--_lentel---color--surface-light);
 }
 
 .nav_menu-button.w--open .nav_menu-icon::after {
   transform: translateY(0) rotate(-45deg);
-  background-color: var(--_lentel---color--accent);
+  background-color: var(--_lentel---color--surface-light);
 }
 
 @media (prefers-reduced-motion: reduce) {
