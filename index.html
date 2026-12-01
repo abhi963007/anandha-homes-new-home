@@ -1560,8 +1560,9 @@
         const split =
           headingText && typeof SplitText !== "undefined"
             ? new SplitText(headingText, {
-                type: "lines,words",
-                linesClass: "why_split-line",
+                type: "words",
+                wordsClass: "why_split-word",
+                tag: "span",
               })
             : null;
 
@@ -1577,21 +1578,21 @@
           { opacity: 0 },
         );
         if (split) {
-          gsap.set(split.words, { yPercent: 110, opacity: 0 });
+          gsap.set(split.words, { y: 18, opacity: 0 });
         }
 
         const whyTl = gsap.timeline({
           scrollTrigger: {
             trigger: ".why_section",
-            start: "top 48%",
+            start: "top 75%",
             once: true,
           },
         });
 
         whyTl.to(".why_cloud-bridge", {
           opacity: 0,
-          y: -28,
-          duration: 0.75,
+          y: -24,
+          duration: 0.55,
           ease: "power2.out",
           onComplete: () => {
             const bridge = document.querySelector(".why_cloud-bridge");
@@ -1627,9 +1628,9 @@
           whyTl.to(
             split.words,
             {
-              yPercent: 0,
+              y: 0,
               opacity: 1,
-              duration: 0.6,
+              duration: 0.55,
               stagger: 0.022,
               ease: "power3.out",
             },

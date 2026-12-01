@@ -4596,8 +4596,9 @@ figcaption {
 .home_over {
   z-index: 1;
   background-color: var(--_lentel---color--background);
-  margin-top: 4vh;
+  margin-top: 0;
   position: relative;
+  overflow-x: clip;
 }
 
 .journal_feature {
@@ -6445,16 +6446,20 @@ figcaption {
 
 .homep_projects-stick {
   box-sizing: border-box;
+  width: 100%;
+  max-width: var(--_lentel---size--container);
+  margin-left: auto;
+  margin-right: auto;
   height: 100vh;
-  padding-right: var(--_lentel---spacing--gutter);
-  padding-left: var(--_lentel---spacing--gutter);
+  padding-right: clamp(20px, 3vw, 48px);
+  padding-left: clamp(20px, 3vw, 48px);
   background-color: var(--_lentel---color--background);
   grid-column-gap: var(--_lentel---spacing--medium);
   grid-row-gap: var(--_lentel---spacing--medium);
   padding-top: var(--_lentel---spacing--large);
   padding-bottom: var(--_lentel---spacing--medium);
   grid-template-rows: minmax(0, 1fr);
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   display: grid;
   position: sticky;
   top: 0;
@@ -16937,17 +16942,17 @@ figcaption {
 /* Why Choose Us — Upgraded Editorial Section */
 .why_section {
   position: relative;
-  overflow: hidden;
-  padding: clamp(128px, 19vh, 220px) var(--_lentel---spacing--gutter)
-    clamp(72px, 9vw, 136px);
+  overflow: visible;
+  padding: clamp(8px, 1.5vw, 20px) var(--_lentel---spacing--gutter)
+    clamp(96px, 12vw, 180px);
 }
 
 .why_cloud-bridge {
   position: absolute;
-  top: -4vh;
+  top: calc(-1 * clamp(150px, 22vw, 300px));
   left: -6%;
   width: 112%;
-  height: calc(100% + 4vh);
+  bottom: 0;
   pointer-events: none;
   z-index: 3;
 }
@@ -16957,29 +16962,32 @@ figcaption {
   top: 0;
   left: 0;
   width: 100%;
-  height: clamp(280px, 52vh, 520px);
-  object-fit: cover;
-  object-position: top center;
+  height: auto;
+  aspect-ratio: 40 / 23;
+  display: block;
   will-change: transform, opacity;
 }
 
 .why_cloud-layer--back {
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .why_cloud-layer--front {
-  opacity: 0.95;
-  transform: translateY(10px);
+  opacity: 1;
+  top: clamp(20px, 3vw, 48px);
 }
 
 .why_cloud-vignette {
   position: absolute;
-  inset: 0;
+  top: clamp(140px, 20vw, 260px);
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: linear-gradient(
     to bottom,
     rgba(231, 224, 211, 0) 0%,
-    rgba(231, 224, 211, 0.86) 28%,
-    var(--_lentel---color--background) 52%,
+    rgba(231, 224, 211, 0.92) 22%,
+    var(--_lentel---color--background) 45%,
     var(--_lentel---color--background) 100%
   );
 }
@@ -16995,7 +17003,7 @@ figcaption {
 
 .why_top {
   display: grid;
-  grid-template-columns: minmax(140px, 1fr) 7fr;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 7fr);
   gap: clamp(20px, 3vw, 48px);
   align-items: start;
 }
@@ -17018,9 +17026,10 @@ figcaption {
 
 .why_heading {
   margin: 0;
-  max-width: 24em;
+  width: 100%;
+  max-width: min(22em, 100%);
   font-family: var(--_lentel---font-family--body);
-  font-size: var(--_lentel---font-size--h3);
+  font-size: clamp(28px, 3.3vw, 52px);
   line-height: var(--_lentel---line-height--heading);
   font-weight: var(--_lentel---font-weight--regular);
   letter-spacing: var(--_lentel---letter-spacing--sans-tight);
@@ -17039,7 +17048,7 @@ figcaption {
 }
 
 .why_lead {
-  margin: clamp(16px, 2vw, 24px) 0 0;
+  margin: clamp(10px, 1.4vw, 16px) 0 0;
   max-width: 44ch;
   font-size: var(--_lentel---font-size--large);
   line-height: var(--_lentel---line-height--relaxed);
@@ -17049,13 +17058,13 @@ figcaption {
 .why_metrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: clamp(36px, 5vw, 64px);
+  margin-top: clamp(22px, 2.8vw, 36px);
   border-top: 1px solid var(--_lentel---color--border);
   border-bottom: 1px solid var(--_lentel---color--border);
 }
 
 .why_metric {
-  padding: clamp(20px, 2.4vw, 32px) clamp(16px, 2vw, 28px);
+  padding: clamp(14px, 1.6vw, 22px) clamp(16px, 2vw, 28px);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -17087,7 +17096,7 @@ figcaption {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: stretch;
   gap: clamp(12px, 1.4vw, 22px);
-  margin-top: clamp(28px, 3.5vw, 48px);
+  margin-top: clamp(18px, 2.4vw, 32px);
 }
 
 .why_card {
@@ -17118,7 +17127,7 @@ figcaption {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: clamp(22px, 2.5vw, 36px);
+  margin-bottom: clamp(14px, 1.8vw, 24px);
 }
 
 .why_card-index {
@@ -17200,7 +17209,11 @@ figcaption {
   }
 }
 
-.why_split-line {
-  overflow: hidden;
-  display: block;
+.why_heading-text {
+  display: inline;
+}
+
+.why_split-word {
+  display: inline-block;
+  will-change: transform, opacity;
 }
