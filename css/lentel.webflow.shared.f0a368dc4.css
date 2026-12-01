@@ -9822,17 +9822,19 @@ figcaption {
 
 .homep_project-text {
   max-width: 32em;
-  margin-top: var(--_lentel---spacing--small);
+  margin-top: var(--_lentel---spacing--medium);
   color: var(--_lentel---color--text-muted);
-  line-height: var(--_lentel---line-height--body);
-  font-size: var(--_lentel---font-size--body);
+  line-height: var(--_lentel---line-height--relaxed);
+  font-size: var(--_lentel---font-size--large);
   margin-bottom: 0;
 }
 
 .homep_project-facts {
-  grid-row-gap: var(--_lentel---spacing--small);
+  grid-row-gap: var(--_lentel---spacing--medium);
   grid-column-gap: var(--_lentel---spacing--large);
-  margin-top: var(--_lentel---spacing--medium);
+  margin-top: var(--_lentel---spacing--large);
+  padding-top: var(--_lentel---spacing--medium);
+  border-top: 1px solid var(--_lentel---color--border);
   flex-wrap: wrap;
   display: flex;
 }
@@ -10129,6 +10131,10 @@ figcaption {
   min-width: 0;
   height: 100%;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: clamp(8px, 2vh, 28px);
 }
 
 .case_gallery {
