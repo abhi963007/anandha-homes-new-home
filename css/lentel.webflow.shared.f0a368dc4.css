@@ -4440,13 +4440,17 @@ figcaption {
 }
 
 .home_hero-shade {
-  background-image: linear-gradient(
-    #080a0e75 0%,
-    #080a0e00 48%,
-    #080a0e80 100%
-  );
+  background-image:
+    radial-gradient(
+      ellipse 46% 48% at 11% 42%,
+      rgba(8, 10, 14, 0.72) 0%,
+      rgba(8, 10, 14, 0.38) 46%,
+      rgba(8, 10, 14, 0) 76%
+    ),
+    linear-gradient(to top, rgba(8, 10, 14, 0.55) 0%, rgba(8, 10, 14, 0) 14%);
   position: absolute;
   inset: 0;
+  pointer-events: none;
 }
 
 .home_hero-veil {
@@ -4463,6 +4467,7 @@ figcaption {
   display: flex;
   position: absolute;
   inset: 0;
+  text-shadow: 0 2px 14px rgba(8, 10, 14, 0.35);
 }
 
 .home_hero-title {
