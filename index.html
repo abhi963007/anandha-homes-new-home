@@ -315,13 +315,18 @@
     <main id="top" class="home_main">
       <section class="home_hero">
         <div class="home_hero-image">
-          <img
-            class="home_img"
-            src="images/ananda-hero-legacey.jpg"
-            alt="The Legacey by Ananda Homes, luxury high-rise gated community in Manikonda, Hyderabad"
-            loading="eager"
-            fetchpriority="high"
-          />
+          <video
+            class="home_img home_hero-video"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="images/ananda-hero-legacey.webp"
+            aria-label="The Legacey by Ananda Homes, luxury high-rise gated community in Manikonda, Hyderabad"
+          >
+            <source src="videos/ananda-hero-video.mp4" type="video/mp4" />
+          </video>
           <div class="home_hero-shade"></div>
         </div>
         <div class="home_hero-veil"></div>
@@ -361,12 +366,6 @@
               ><a href="#" class="home_text-link">Download brochure</a
               ><a href="#" class="home_text-link">Book a site visit</a>
             </div>
-          </div>
-          <div class="home_hero-meta">
-            <p class="home_hero-meta-item">The Legacey • Manikonda</p>
-            <p class="home_hero-meta-even">The Sky 49 • Osman Nagar</p>
-            <p class="home_hero-meta-item">2,500+ Customers</p>
-            <p class="home_hero-meta-end">Est. 2007 • 20+ Projects</p>
           </div>
         </div>
         <div aria-hidden="true" class="home_fog-back">
@@ -408,80 +407,116 @@
       </section>
       <div class="home_over">
         <div aria-hidden="true" class="home_over-fade"></div>
-        <section id="studio" aria-label="Why choose us" class="home_studio">
-          <div class="home_studio-stick">
-            <div class="home_studio-aside">
-              <p class="label home_studio-label">
-                <span aria-hidden="true" class="home_studio-dot"></span>Why
-                choose us
-              </p>
-              <p class="home_studio-meta">
-                Hyderabad · Since 2007<br />RERA Registered Developer
-              </p>
+        <section id="studio" aria-label="Why choose us" class="why_section">
+          <div aria-hidden="true" class="why_cloud-bridge">
+            <img
+              src="images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp"
+              loading="lazy"
+              alt=""
+              class="why_cloud-layer why_cloud-layer--back"
+            />
+            <img
+              src="images/6b034f3009229c01aa1107a5_mist-bone-front.webp"
+              loading="lazy"
+              alt=""
+              class="why_cloud-layer why_cloud-layer--front"
+            />
+            <div class="why_cloud-vignette"></div>
+          </div>
+          <div class="why_container">
+            <div class="why_top">
+              <div class="why_kicker">
+                <p class="label">Why choose us</p>
+                <span class="why_tag">Est. 2007 · Hyderabad</span>
+              </div>
+              <div class="why_intro">
+                <h2 class="why_heading">
+                  <span class="why_chip"
+                    ><img
+                      src="images/ananda-clubhouse.webp"
+                      loading="lazy"
+                      alt="Ananda Homes modern clubhouse and courtyard"
+                      class="home_img" /></span
+                  ><span class="why_heading-text"
+                    >Established in 2007, Ananda Homes pairs seasoned engineers
+                    with evolving technology to craft enduring residences across
+                    Hyderabad.</span
+                  >
+                </h2>
+                <p class="why_lead">
+                  From clear TS-RERA titles to thoughtful spatial planning,
+                  every community is engineered for generations to come.
+                </p>
+              </div>
             </div>
-            <div class="home_studio-main">
-              <p class="home_say">
-                <span class="home_chip"
-                  ><img
-                    src="images/ananda-clubhouse.webp"
-                    loading="lazy"
-                    alt="Ananda Homes modern clubhouse and courtyard"
-                    class="home_img" /></span
-                ><span class="home_say-text"
-                  >Established in 2007, Ananda Homes pairs experienced engineers
-                  with evolving technology to deliver quality homes across
-                  Hyderabad.</span
-                >
-              </p>
-              <div class="why_pillars" role="list" aria-label="Key strengths">
-                <article class="why_pillar" role="listitem">
-                  <span class="why_pillar-num">01</span>
-                  <h3 class="why_pillar-title">Engineering-Led Quality</h3>
-                  <p class="why_pillar-desc">
-                    Led by seasoned civil engineers using modern construction
-                    methods for lasting structural integrity.
-                  </p>
-                </article>
-                <article class="why_pillar" role="listitem">
-                  <span class="why_pillar-num">02</span>
-                  <h3 class="why_pillar-title">RERA-Backed Transparency</h3>
-                  <p class="why_pillar-desc">
-                    Clear documentation, registered communities, and dependable
-                    handover timelines you can plan around.
-                  </p>
-                </article>
-                <article class="why_pillar" role="listitem">
-                  <span class="why_pillar-num">03</span>
-                  <h3 class="why_pillar-title">Prime Growth Corridors</h3>
-                  <p class="why_pillar-desc">
-                    Thoughtfully chosen addresses across Manikonda, Osman Nagar,
-                    and Kokapet with strong connectivity.
-                  </p>
-                </article>
-                <article class="why_pillar" role="listitem">
-                  <span class="why_pillar-num">04</span>
-                  <h3 class="why_pillar-title">Built for Everyday Living</h3>
-                  <p class="why_pillar-desc">
-                    Generous natural light, cross-ventilation, Vastu-aligned
-                    layouts, and vibrant community clubhouses.
-                  </p>
-                </article>
+
+            <div class="why_metrics" role="list" aria-label="Key milestones">
+              <div class="why_metric" role="listitem">
+                <span class="why_metric-value">2,500+</span>
+                <span class="why_metric-label">Happy families</span>
               </div>
-              <div class="home_facts">
-                <div class="home_facts-rule"></div>
-                <p class="home_fact">
-                  <span class="home_fact-number">2,500+</span
-                  ><span class="home_fact-label">trusted customers</span>
-                </p>
-                <p class="home_fact">
-                  <span class="home_fact-number">20+</span
-                  ><span class="home_fact-label">completed projects</span>
-                </p>
-                <p class="home_fact">
-                  <span class="home_fact-number">2007</span
-                  ><span class="home_fact-label">established in Hyderabad</span>
-                </p>
+              <div class="why_metric" role="listitem">
+                <span class="why_metric-value">20+</span>
+                <span class="why_metric-label">Completed projects</span>
               </div>
+              <div class="why_metric" role="listitem">
+                <span class="why_metric-value">19+ Yrs</span>
+                <span class="why_metric-label">Legacy since 2007</span>
+              </div>
+              <div class="why_metric" role="listitem">
+                <span class="why_metric-value">100%</span>
+                <span class="why_metric-label">TS-RERA compliant</span>
+              </div>
+            </div>
+
+            <div class="why_pillars">
+              <article class="why_card">
+                <div class="why_card-head">
+                  <span class="why_card-index">01</span>
+                  <span class="why_card-badge label">Quality</span>
+                </div>
+                <h3 class="why_card-title">Engineering-Led Quality</h3>
+                <p class="why_card-desc">
+                  Led by seasoned civil engineers using modern construction
+                  methods for lasting structural integrity.
+                </p>
+              </article>
+
+              <article class="why_card">
+                <div class="why_card-head">
+                  <span class="why_card-index">02</span>
+                  <span class="why_card-badge label">Trust</span>
+                </div>
+                <h3 class="why_card-title">RERA-Backed Transparency</h3>
+                <p class="why_card-desc">
+                  Clear legal titles, honest pricing, and dependable handover
+                  timelines you can plan around.
+                </p>
+              </article>
+
+              <article class="why_card">
+                <div class="why_card-head">
+                  <span class="why_card-index">03</span>
+                  <span class="why_card-badge label">Location</span>
+                </div>
+                <h3 class="why_card-title">Prime Growth Corridors</h3>
+                <p class="why_card-desc">
+                  Thoughtfully chosen addresses across Manikonda, Osman Nagar,
+                  and Kokapet with strong connectivity.
+                </p>
+              </article>
+
+              <article class="why_card">
+                <div class="why_card-head">
+                  <span class="why_card-index">04</span>
+                  <span class="why_card-badge label">Living</span>
+                </div>
+                <h3 class="why_card-title">Built for Everyday Living</h3>
+                <p class="why_card-desc">
+                  Generous natural light, cross-ventilation, Vastu-aligned
+                  layouts, and vibrant community clubhouses.
+                </p>
+              </article>
             </div>
           </div>
         </section>
@@ -515,7 +550,7 @@
               class="home_card-side home_card-pos-2"
             >
               <img
-                src="images/ananda-front-night.jpg"
+                src="images/ananda-front-night.webp"
                 loading="lazy"
                 alt="Ananda Homes facade illuminated at night"
                 class="home_img"
@@ -529,7 +564,7 @@
               class="home_card-side home_card-pos-3"
             >
               <img
-                src="images/ananda-legacey-2.jpg"
+                src="images/ananda-legacey-2.webp"
                 loading="lazy"
                 alt="The Legacey residential community in Manikonda"
                 class="home_img"
@@ -565,7 +600,7 @@
             </div>
             <div class="home_card-main">
               <img
-                src="images/ananda-legacey-3.jpg"
+                src="images/ananda-legacey-3.webp"
                 loading="lazy"
                 alt="The Legacey by Ananda Homes, Manikonda, Hyderabad"
                 class="home_img"
@@ -607,7 +642,7 @@
                 <div role="list" class="homep_projects-media-list w-dyn-items">
                   <div role="listitem" class="homep_projects-layer w-dyn-item">
                     <img
-                      src="images/ananda-legacey-4.jpg"
+                      src="images/ananda-legacey-4.webp"
                       loading="lazy"
                       alt="The Legacey, Manikonda gated community"
                       class="homep_projects-image"
@@ -1044,7 +1079,7 @@
               <div aria-hidden="true" class="homek_ring">
                 <div class="homek_ring-photo homek_spot-00">
                   <img
-                    src="images/ananda-hero-legacey.jpg"
+                    src="images/ananda-hero-legacey.webp"
                     loading="lazy"
                     alt="The Legacey towers and central lawn"
                     class="homek_ring-img"
@@ -1052,7 +1087,7 @@
                 </div>
                 <div class="homek_ring-photo homek_spot-01">
                   <img
-                    src="images/ananda-legacey-2.jpg"
+                    src="images/ananda-legacey-2.webp"
                     loading="lazy"
                     alt="The Legacey landscaped podium"
                     class="homek_ring-img"
@@ -1060,7 +1095,7 @@
                 </div>
                 <div class="homek_ring-photo homek_spot-02">
                   <img
-                    src="images/ananda-legacey-3.jpg"
+                    src="images/ananda-legacey-3.webp"
                     loading="lazy"
                     alt="The Legacey evening view"
                     class="homek_ring-img"
@@ -1068,7 +1103,7 @@
                 </div>
                 <div class="homek_ring-photo homek_spot-03">
                   <img
-                    src="images/ananda-legacey-4.jpg"
+                    src="images/ananda-legacey-4.webp"
                     loading="lazy"
                     alt="The Legacey entrance and towers"
                     class="homek_ring-img"
@@ -1076,7 +1111,7 @@
                 </div>
                 <div class="homek_ring-photo homek_spot-04">
                   <img
-                    src="images/ananda-front-night.jpg"
+                    src="images/ananda-front-night.webp"
                     loading="lazy"
                     alt="Ananda Homes night elevation"
                     class="homek_ring-img"
@@ -1164,7 +1199,7 @@
                 </div>
                 <div class="homek_ring-photo homek_spot-15">
                   <img
-                    src="images/ananda-gallery-5.jpg"
+                    src="images/ananda-gallery-5.webp"
                     loading="lazy"
                     alt="Ananda Homes completed community"
                     class="homek_ring-img"
@@ -1497,44 +1532,169 @@
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
         document.querySelector(".why_section")
       ) {
-        gsap.from(".why_top > *", {
-          y: 28,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.12,
-          ease: "power3.out",
+        gsap.to(".why_cloud-layer--back", {
+          yPercent: -10,
+          scale: 1.05,
+          ease: "none",
           scrollTrigger: {
             trigger: ".why_section",
-            start: "top 78%",
+            start: "top bottom",
+            end: "top 40%",
+            scrub: 1,
+          },
+        });
+
+        gsap.to(".why_cloud-layer--front", {
+          yPercent: -18,
+          scale: 1.08,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".why_section",
+            start: "top bottom",
+            end: "top 40%",
+            scrub: 1,
+          },
+        });
+
+        const headingText = document.querySelector(".why_heading-text");
+        const split =
+          headingText && typeof SplitText !== "undefined"
+            ? new SplitText(headingText, {
+                type: "lines,words",
+                linesClass: "why_split-line",
+              })
+            : null;
+
+        gsap.set(
+          [
+            ".why_kicker",
+            ".why_chip",
+            ".why_lead",
+            ".why_metric",
+            ".why_card",
+            ...(split ? [] : [".why_heading-text"]),
+          ],
+          { opacity: 0 },
+        );
+        if (split) {
+          gsap.set(split.words, { yPercent: 110, opacity: 0 });
+        }
+
+        const whyTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: ".why_section",
+            start: "top 48%",
             once: true,
           },
         });
 
-        gsap.from(".why_metric", {
-          y: 20,
+        whyTl.to(".why_cloud-bridge", {
           opacity: 0,
-          duration: 0.6,
-          stagger: 0.08,
+          y: -28,
+          duration: 0.75,
           ease: "power2.out",
-          scrollTrigger: {
-            trigger: ".why_metrics",
-            start: "top 85%",
-            once: true,
+          onComplete: () => {
+            const bridge = document.querySelector(".why_cloud-bridge");
+            if (bridge) bridge.style.display = "none";
           },
         });
 
-        gsap.from(".why_card", {
-          y: 28,
-          opacity: 0,
-          duration: 0.65,
-          stagger: 0.1,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: ".why_pillars",
-            start: "top 84%",
-            once: true,
+        whyTl.fromTo(
+          ".why_kicker",
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
+          "-=0.4",
+        );
+
+        whyTl.fromTo(
+          ".why_chip",
+          {
+            clipPath: "inset(0 100% 0 0 round 0.14em)",
+            scale: 0.92,
+            opacity: 0,
           },
+          {
+            clipPath: "inset(0 0% 0 0 round 0.14em)",
+            scale: 1,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+          },
+          "-=0.35",
+        );
+
+        if (split) {
+          whyTl.to(
+            split.words,
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.6,
+              stagger: 0.022,
+              ease: "power3.out",
+            },
+            "-=0.4",
+          );
+        } else {
+          whyTl.fromTo(
+            ".why_heading-text",
+            { y: 24, opacity: 0 },
+            { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" },
+            "-=0.4",
+          );
+        }
+
+        whyTl.fromTo(
+          ".why_lead",
+          { y: 18, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, ease: "power2.out" },
+          "-=0.3",
+        );
+
+        whyTl.fromTo(
+          ".why_metric",
+          { y: 20, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: "power2.out" },
+          "-=0.25",
+        );
+
+        document.querySelectorAll(".why_metric-value").forEach((el) => {
+          const raw = el.textContent.trim();
+          const match = raw.match(/^([\d,]+)(.*)$/);
+          if (!match) return;
+          const target = parseInt(match[1].replace(/,/g, ""), 10);
+          const suffix = match[2] || "";
+          const useComma = match[1].includes(",");
+          const counter = { val: 0 };
+          whyTl.to(
+            counter,
+            {
+              val: target,
+              duration: 0.95,
+              ease: "power2.out",
+              onUpdate: () => {
+                const n = Math.round(counter.val);
+                el.textContent =
+                  (useComma ? n.toLocaleString("en-US") : n) + suffix;
+              },
+            },
+            "<0.05",
+          );
         });
+
+        whyTl.fromTo(
+          ".why_card",
+          { y: 26, opacity: 0, scale: 0.98 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.6,
+            stagger: 0.09,
+            ease: "power2.out",
+          },
+          "-=0.55",
+        );
       }
     </script>
   </body>

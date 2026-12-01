@@ -14391,10 +14391,15 @@ figcaption {
 }
 
 .home_over-fade {
-  opacity: 0;
+  opacity: 1;
   pointer-events: none;
-  background-image: linear-gradient(#e7e0d300, #e7e0d3);
-  height: calc(4vh + 80px);
+  background-image: linear-gradient(
+    to bottom,
+    rgba(231, 224, 211, 0) 0%,
+    rgba(231, 224, 211, 0.72) 55%,
+    #e7e0d3 100%
+  );
+  height: clamp(120px, 18vh, 210px);
   position: absolute;
   bottom: 100%;
   left: 0;
@@ -16932,10 +16937,56 @@ figcaption {
 /* Why Choose Us — Upgraded Editorial Section */
 .why_section {
   position: relative;
-  padding: clamp(72px, 9vw, 136px) var(--_lentel---spacing--gutter);
+  overflow: hidden;
+  padding: clamp(128px, 19vh, 220px) var(--_lentel---spacing--gutter)
+    clamp(72px, 9vw, 136px);
+}
+
+.why_cloud-bridge {
+  position: absolute;
+  top: -4vh;
+  left: -6%;
+  width: 112%;
+  height: calc(100% + 4vh);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.why_cloud-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(280px, 52vh, 520px);
+  object-fit: cover;
+  object-position: top center;
+  will-change: transform, opacity;
+}
+
+.why_cloud-layer--back {
+  opacity: 0.85;
+}
+
+.why_cloud-layer--front {
+  opacity: 0.95;
+  transform: translateY(10px);
+}
+
+.why_cloud-vignette {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(231, 224, 211, 0) 0%,
+    rgba(231, 224, 211, 0.86) 28%,
+    var(--_lentel---color--background) 52%,
+    var(--_lentel---color--background) 100%
+  );
 }
 
 .why_container {
+  position: relative;
+  z-index: 2;
   box-sizing: border-box;
   width: 100%;
   max-width: var(--_lentel---size--container);
@@ -17034,14 +17085,17 @@ figcaption {
 .why_pillars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(14px, 1.5vw, 22px);
+  align-items: stretch;
+  gap: clamp(12px, 1.4vw, 22px);
   margin-top: clamp(28px, 3.5vw, 48px);
 }
 
 .why_card {
+  box-sizing: border-box;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  padding: clamp(22px, 2.4vw, 32px);
+  padding: clamp(20px, 2.2vw, 30px);
   background-color: var(--_lentel---color--surface);
   border: 1px solid var(--_lentel---color--border);
   border-radius: var(--_lentel---radius--medium);
@@ -17085,10 +17139,11 @@ figcaption {
 .why_card-title {
   margin: 0 0 10px;
   font-family: var(--_lentel---font-family--body);
-  font-size: var(--_lentel---font-size--h5);
+  font-size: clamp(18px, 1.5vw, 24px);
   line-height: var(--_lentel---line-height--snug);
   font-weight: var(--_lentel---font-weight--medium);
   color: var(--_lentel---color--text);
+  min-height: 2.4em;
 }
 
 .why_card-desc {
@@ -17115,9 +17170,15 @@ figcaption {
   .why_metric:nth-child(n + 3) {
     border-top: 1px solid var(--_lentel---color--border);
   }
+}
 
+@media screen and (max-width: 860px) {
   .why_pillars {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .why_card-title {
+    min-height: 0;
   }
 }
 
@@ -17137,4 +17198,9 @@ figcaption {
   .why_pillars {
     grid-template-columns: 1fr;
   }
+}
+
+.why_split-line {
+  overflow: hidden;
+  display: block;
 }
