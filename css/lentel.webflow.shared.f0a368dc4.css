@@ -4631,8 +4631,8 @@ figcaption {
   background: linear-gradient(
     to bottom,
     rgba(231, 224, 211, 0) 0px,
-    rgba(231, 224, 211, 0) 90px,
-    var(--_lentel---color--background) 220px,
+    rgba(231, 224, 211, 0.86) 28px,
+    var(--_lentel---color--background) 88px,
     var(--_lentel---color--background) 100%
   );
   margin-top: 0;
@@ -17001,18 +17001,26 @@ figcaption {
 .why_section {
   position: relative;
   overflow: visible;
-  padding: clamp(8px, 1.2vw, 18px) var(--_lentel---spacing--gutter)
+  padding: clamp(26px, 3vw, 42px) var(--_lentel---spacing--gutter)
     clamp(48px, 6vw, 84px);
 }
 
 .why_cloud-bridge {
   position: absolute;
-  top: -16vw;
+  top: -22vw;
   left: -6%;
   width: 112%;
   bottom: 0;
+  opacity: 0;
   pointer-events: none;
   z-index: 1;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    #000 16%,
+    #000 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%);
 }
 
 .why_cloud-layer {
@@ -17027,7 +17035,7 @@ figcaption {
 }
 
 .why_cloud-layer--back {
-  opacity: 0.92;
+  opacity: 0.96;
 }
 
 .why_cloud-layer--front {
@@ -17037,15 +17045,15 @@ figcaption {
 
 .why_cloud-vignette {
   position: absolute;
-  top: 22vw;
+  top: 16vw;
   left: 0;
   right: 0;
   bottom: 0;
   background: linear-gradient(
     to bottom,
     rgba(231, 224, 211, 0) 0%,
-    rgba(231, 224, 211, 0.94) 24%,
-    var(--_lentel---color--background) 48%,
+    rgba(231, 224, 211, 0.92) 18%,
+    var(--_lentel---color--background) 38%,
     var(--_lentel---color--background) 100%
   );
 }

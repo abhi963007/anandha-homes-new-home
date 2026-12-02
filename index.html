@@ -1542,18 +1542,39 @@
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
         document.querySelector(".why_section")
       ) {
-        gsap.to(".why_cloud-layer--back", {
-          yPercent: -22,
-          xPercent: -2,
-          scale: 1.04,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".why_section",
-            start: "top bottom",
-            end: "top 15%",
-            scrub: 0.8,
+        gsap.fromTo(
+          ".why_cloud-bridge",
+          { opacity: 0 },
+          {
+            opacity: 1,
+            ease: "power1.out",
+            scrollTrigger: {
+              trigger: ".home_hero",
+              start: "top+=12 top",
+              end: "top+=140 top",
+              scrub: 0.4,
+            },
           },
-        });
+        );
+
+        gsap.fromTo(
+          ".why_cloud-layer--back",
+          { rotation: 0, scaleX: -1, scaleY: 1, yPercent: 0, xPercent: 0 },
+          {
+            rotation: 0,
+            scaleX: -1.05,
+            scaleY: 1.05,
+            yPercent: -22,
+            xPercent: -2,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".why_section",
+              start: "top bottom",
+              end: "top 15%",
+              scrub: 0.8,
+            },
+          },
+        );
 
         gsap.to(".why_cloud-layer--front", {
           yPercent: -30,
