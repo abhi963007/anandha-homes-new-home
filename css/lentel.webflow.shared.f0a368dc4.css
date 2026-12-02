@@ -18216,9 +18216,9 @@ figcaption {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(14, 13, 11, 0.88) 0%,
-    rgba(14, 13, 11, 0.42) 42%,
-    rgba(14, 13, 11, 0.08) 100%
+    rgba(14, 13, 11, 0.92) 0%,
+    rgba(14, 13, 11, 0.6) 46%,
+    rgba(14, 13, 11, 0.06) 100%
   );
   pointer-events: none;
 }
@@ -18233,34 +18233,6 @@ figcaption {
 
 .projects_card:hover .projects_card-img {
   transform: scale(1.06);
-}
-
-.projects_badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
-  z-index: 2;
-  padding: 5px 11px;
-  border-radius: var(--_lentel---radius--round);
-  background-color: rgba(255, 253, 248, 0.92);
-  backdrop-filter: blur(6px);
-  color: var(--_lentel---color--deep);
-  font-family: var(--_lentel---font-family--body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  line-height: 1.2;
-}
-
-.projects_badge--ongoing {
-  background-color: var(--_lentel---color--deep);
-  color: var(--_lentel---color--surface-light);
-}
-
-.projects_badge--launch {
-  background-color: var(--_lentel---color--accent);
-  color: var(--_lentel---color--dark);
 }
 
 .projects_card-body {
@@ -18279,7 +18251,7 @@ figcaption {
   gap: 5px;
   font-size: 12px;
   line-height: 1.3;
-  color: rgba(255, 253, 248, 0.82);
+  color: rgba(255, 253, 248, 0.84);
   margin: 0 0 4px;
 }
 
@@ -18296,12 +18268,18 @@ figcaption {
   line-height: 1.18;
   font-weight: var(--_lentel---font-weight--regular);
   color: var(--_lentel---color--surface-light);
-  margin: 0 0 12px;
+  margin: 0 0 6px;
 }
 
-.projects_card-desc,
-.projects_specs {
-  display: none;
+.projects_card-desc {
+  font-size: 13px;
+  line-height: 1.48;
+  color: rgba(255, 253, 248, 0.8);
+  margin: 0 0 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .projects_card-cta {
@@ -18375,5 +18353,241 @@ figcaption {
     grid-row: 2;
     justify-self: start;
     margin-left: 6px;
+  }
+}
+
+/* Trust & Legacy Section (static architectural layout) */
+.legacy_section {
+  background-color: var(--_lentel---color--background);
+  color: var(--_lentel---color--text);
+  padding: clamp(64px, 7.5vw, 112px) var(--_lentel---spacing--gutter);
+  border-top: 1px solid var(--_lentel---color--border);
+}
+
+.legacy_inner {
+  width: 100%;
+  max-width: var(--_lentel---size--container);
+  margin: 0 auto;
+}
+
+.legacy_grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 60px);
+  align-items: center;
+}
+
+.legacy_content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.legacy_eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--_lentel---radius--round);
+  background-color: var(--_lentel---color--accent-soft);
+  color: var(--_lentel---color--deep);
+  margin-bottom: 16px;
+}
+
+.legacy_heading {
+  font-family: var(--_lentel---font-family--display);
+  font-size: clamp(28px, 3.2vw, 48px);
+  line-height: 1.14;
+  font-weight: var(--_lentel---font-weight--regular);
+  letter-spacing: var(--_lentel---letter-spacing--tight);
+  margin: 0 0 20px;
+}
+
+.legacy_copy {
+  display: grid;
+  gap: 12px;
+  max-width: 48ch;
+  color: var(--_lentel---color--text-muted);
+  font-size: var(--_lentel---font-size--body);
+  line-height: var(--_lentel---line-height--body);
+}
+
+.legacy_copy p {
+  margin: 0;
+}
+
+.legacy_foundation {
+  margin-top: clamp(22px, 2.5vw, 32px);
+  padding: 14px 20px;
+  border-radius: var(--_lentel---radius--medium);
+  background-color: var(--_lentel---color--surface-light);
+  border: 1px solid var(--_lentel---color--border);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.legacy_foundation-year {
+  font-family: var(--_lentel---font-family--display);
+  font-size: clamp(26px, 2.4vw, 34px);
+  line-height: 1;
+  color: var(--_lentel---color--deep);
+}
+
+.legacy_foundation-label {
+  font-size: var(--_lentel---font-size--small);
+  color: var(--_lentel---color--text-muted);
+}
+
+.legacy_gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 18px);
+}
+
+.legacy_photo {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--_lentel---radius--medium);
+  overflow: hidden;
+  background-color: var(--_lentel---color--surface);
+  border: 1px solid var(--_lentel---color--border);
+}
+
+.legacy_photo--main {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.legacy_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.legacy_stats {
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-top: clamp(24px, 3vw, 36px);
+  border-top: 1px solid var(--_lentel---color--border);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 24px);
+}
+
+.legacy_stat {
+  padding: clamp(18px, 2vw, 26px);
+  border-radius: var(--_lentel---radius--medium);
+  background-color: var(--_lentel---color--surface-light);
+  border: 1px solid var(--_lentel---color--border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.legacy_stat-num {
+  font-family: var(--_lentel---font-family--display);
+  font-size: clamp(28px, 2.8vw, 42px);
+  line-height: 1.05;
+  color: var(--_lentel---color--deep);
+}
+
+.legacy_stat-label {
+  font-size: var(--_lentel---font-size--small);
+  color: var(--_lentel---color--text-muted);
+}
+
+/* Hyderabad Portfolio / Communities & Locations Section */
+.portfolio_section {
+  background-color: var(--_lentel---color--surface-light);
+  color: var(--_lentel---color--text);
+  padding: clamp(64px, 7.5vw, 108px) var(--_lentel---spacing--gutter);
+  border-top: 1px solid var(--_lentel---color--border);
+}
+
+.portfolio_inner {
+  width: 100%;
+  max-width: var(--_lentel---size--container);
+  margin: 0 auto;
+}
+
+.portfolio_header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-bottom: clamp(24px, 3vw, 40px);
+  border-bottom: 1px solid var(--_lentel---color--border);
+}
+
+.portfolio_eyebrow {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: var(--_lentel---radius--round);
+  background-color: var(--_lentel---color--accent-soft);
+  color: var(--_lentel---color--deep);
+  margin-bottom: 14px;
+}
+
+.portfolio_heading {
+  font-family: var(--_lentel---font-family--display);
+  font-size: var(--_lentel---font-size--h2);
+  line-height: var(--_lentel---line-height--heading);
+  font-weight: var(--_lentel---font-weight--regular);
+  letter-spacing: var(--_lentel---letter-spacing--tight);
+  margin: 0;
+  max-width: 18ch;
+}
+
+.portfolio_groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin-top: clamp(28px, 3.5vw, 44px);
+}
+
+.portfolio_group {
+  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: var(--_lentel---radius--medium);
+  background-color: var(--_lentel---color--surface);
+  border: 1px solid var(--_lentel---color--border);
+}
+
+.portfolio_group-label {
+  color: var(--_lentel---color--deep);
+  margin: 0 0 16px;
+}
+
+.portfolio_list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portfolio_item {
+  padding: 9px 16px;
+  border-radius: var(--_lentel---radius--round);
+  background-color: var(--_lentel---color--surface-light);
+  border: 1px solid var(--_lentel---color--border);
+  font-family: var(--_lentel---font-family--body);
+  font-size: var(--_lentel---font-size--small);
+  font-weight: var(--_lentel---font-weight--medium);
+  color: var(--_lentel---color--text);
+}
+
+@media screen and (max-width: 991px) {
+  .legacy_grid,
+  .portfolio_groups {
+    grid-template-columns: 1fr;
+  }
+
+  .legacy_stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .legacy_stats {
+    grid-template-columns: 1fr;
   }
 }
