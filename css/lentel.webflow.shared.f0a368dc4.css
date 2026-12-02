@@ -18372,11 +18372,11 @@ figcaption {
   }
 }
 
-/* Trust & Legacy Section (static architectural layout) */
+/* Trust & Legacy Section (2026-2027 Editorial Bento) */
 .legacy_section {
   background-color: var(--_lentel---color--background);
   color: var(--_lentel---color--text);
-  padding: clamp(64px, 7.5vw, 112px) var(--_lentel---spacing--gutter);
+  padding: clamp(68px, 8vw, 116px) var(--_lentel---spacing--gutter);
   border-top: 1px solid var(--_lentel---color--border);
 }
 
@@ -18386,17 +18386,23 @@ figcaption {
   margin: 0 auto;
 }
 
-.legacy_grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: clamp(28px, 4vw, 60px);
-  align-items: center;
-}
-
-.legacy_content {
+.legacy_header {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding-bottom: clamp(24px, 3vw, 40px);
+  margin-bottom: clamp(28px, 3.5vw, 44px);
+  border-bottom: 1px solid var(--_lentel---color--border);
+}
+
+.legacy_header-main {
+  width: 100%;
+  max-width: 1120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .legacy_eyebrow {
@@ -18406,70 +18412,56 @@ figcaption {
   background-color: var(--_lentel---color--accent-soft);
   color: var(--_lentel---color--deep);
   margin-bottom: 16px;
+  white-space: nowrap;
 }
 
 .legacy_heading {
   font-family: var(--_lentel---font-family--display);
-  font-size: clamp(28px, 3.2vw, 48px);
-  line-height: 1.14;
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.1;
   font-weight: var(--_lentel---font-weight--regular);
   letter-spacing: var(--_lentel---letter-spacing--tight);
-  margin: 0 0 20px;
-}
-
-.legacy_copy {
-  display: grid;
-  gap: 12px;
-  max-width: 48ch;
-  color: var(--_lentel---color--text-muted);
-  font-size: var(--_lentel---font-size--body);
-  line-height: var(--_lentel---line-height--body);
-}
-
-.legacy_copy p {
+  text-wrap: balance;
   margin: 0;
 }
 
-.legacy_foundation {
-  margin-top: clamp(22px, 2.5vw, 32px);
-  padding: 14px 20px;
-  border-radius: var(--_lentel---radius--medium);
-  background-color: var(--_lentel---color--surface-light);
-  border: 1px solid var(--_lentel---color--border);
-  display: inline-flex;
-  align-items: baseline;
-  gap: 14px;
-}
-
-.legacy_foundation-year {
+.legacy_watermark {
   font-family: var(--_lentel---font-family--display);
-  font-size: clamp(26px, 2.4vw, 34px);
-  line-height: 1;
-  color: var(--_lentel---color--deep);
+  font-size: clamp(48px, 6.5vw, 96px);
+  line-height: 0.9;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(20, 50, 74, 0.28);
+  user-select: none;
 }
 
-.legacy_foundation-label {
-  font-size: var(--_lentel---font-size--small);
-  color: var(--_lentel---color--text-muted);
-}
-
-.legacy_gallery {
+.legacy_bento {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(12px, 1.4vw, 18px);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 22px);
 }
 
-.legacy_photo {
-  aspect-ratio: 4 / 3;
+.legacy_bento-hero {
+  grid-column: span 5;
+  grid-row: span 2;
+  position: relative;
+  margin: 0;
+  min-height: 440px;
   border-radius: var(--_lentel---radius--medium);
   overflow: hidden;
-  background-color: var(--_lentel---color--surface);
-  border: 1px solid var(--_lentel---color--border);
+  background-color: var(--_lentel---color--dark);
 }
 
-.legacy_photo--main {
-  grid-column: 1 / -1;
-  aspect-ratio: 16 / 9;
+.legacy_bento-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 13, 11, 0.85) 0%,
+    rgba(14, 13, 11, 0.15) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
 .legacy_img {
@@ -18479,49 +18471,182 @@ figcaption {
   display: block;
 }
 
-.legacy_stats {
-  margin-top: clamp(32px, 4vw, 52px);
-  padding-top: clamp(24px, 3vw, 36px);
-  border-top: 1px solid var(--_lentel---color--border);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(12px, 1.8vw, 24px);
+.legacy_bento-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: clamp(18px, 2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: var(--_lentel---color--surface-light);
 }
 
-.legacy_stat {
+.legacy_caption-tag {
+  color: var(--_lentel---color--accent);
+}
+
+.legacy_caption-title {
+  font-family: var(--_lentel---font-family--display);
+  font-size: clamp(22px, 1.8vw, 28px);
+  line-height: 1.15;
+}
+
+.legacy_caption-meta {
+  font-size: 13px;
+  color: rgba(255, 253, 248, 0.78);
+}
+
+.legacy_bento-navy {
+  grid-column: span 4;
+  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: var(--_lentel---radius--medium);
+  background-color: var(--_lentel---color--deep);
+  color: var(--_lentel---color--surface-light);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.legacy_navy-label {
+  display: block;
+  color: var(--_lentel---color--accent);
+  margin-bottom: 12px;
+}
+
+.legacy_navy-num {
+  display: block;
+  font-family: var(--_lentel---font-family--display);
+  font-size: clamp(38px, 3.6vw, 56px);
+  line-height: 1;
+  color: var(--_lentel---color--surface-light);
+  margin-bottom: 8px;
+}
+
+.legacy_navy-sub {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(255, 253, 248, 0.85);
+}
+
+.legacy_navy-copy {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 253, 248, 0.16);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 253, 248, 0.74);
+}
+
+.legacy_bento-card {
+  grid-column: span 3;
+  padding: clamp(22px, 2.2vw, 30px);
+  border-radius: var(--_lentel---radius--medium);
+  background-color: var(--_lentel---color--surface-light);
+  border: 1px solid var(--_lentel---color--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.legacy_vm-label {
+  display: block;
+  color: var(--_lentel---color--deep);
+  margin-bottom: 6px;
+}
+
+.legacy_vm-text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--_lentel---color--text-muted);
+}
+
+.legacy_vm-divider {
+  height: 1px;
+  background-color: var(--_lentel---color--border);
+}
+
+.legacy_bento-split {
+  grid-column: span 7;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.legacy_bento-photo {
+  border-radius: var(--_lentel---radius--medium);
+  overflow: hidden;
+  min-height: 220px;
+  background-color: var(--_lentel---color--surface);
+  border: 1px solid var(--_lentel---color--border);
+}
+
+.legacy_bento-metrics {
   padding: clamp(18px, 2vw, 26px);
   border-radius: var(--_lentel---radius--medium);
   background-color: var(--_lentel---color--surface-light);
   border: 1px solid var(--_lentel---color--border);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
 }
 
-.legacy_stat-num {
+.legacy_metric-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--_lentel---color--border);
+}
+
+.legacy_metric-row:first-child {
+  padding-top: 0;
+}
+
+.legacy_metric-row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.legacy_metric-num {
   font-family: var(--_lentel---font-family--display);
-  font-size: clamp(28px, 2.8vw, 42px);
-  line-height: 1.05;
+  font-size: clamp(26px, 2.3vw, 34px);
+  line-height: 1;
   color: var(--_lentel---color--deep);
 }
 
-.legacy_stat-label {
-  font-size: var(--_lentel---font-size--small);
+.legacy_metric-label {
+  font-size: 13px;
   color: var(--_lentel---color--text-muted);
+  text-align: right;
 }
 
-/* Hyderabad Portfolio / Communities & Locations Section */
+/* Hyderabad Footprint / Since 2007 (Dual Counter-Scrolling Architectural Ribbons) */
 .portfolio_section {
-  background-color: var(--_lentel---color--surface-light);
-  color: var(--_lentel---color--text);
-  padding: clamp(64px, 7.5vw, 108px) var(--_lentel---spacing--gutter);
-  border-top: 1px solid var(--_lentel---color--border);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(20, 50, 74, 0.72) 0%,
+      rgba(14, 13, 11, 0) 60%
+    ),
+    var(--_lentel---color--dark);
+  color: var(--_lentel---color--surface-light);
+  padding: clamp(68px, 8vw, 112px) 0;
+  overflow: hidden;
 }
 
 .portfolio_inner {
   width: 100%;
   max-width: var(--_lentel---size--container);
   margin: 0 auto;
+  padding: 0 var(--_lentel---spacing--gutter);
 }
 
 .portfolio_header {
@@ -18529,81 +18654,204 @@ figcaption {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding-bottom: clamp(24px, 3vw, 40px);
-  border-bottom: 1px solid var(--_lentel---color--border);
+  gap: 14px;
+  margin-bottom: clamp(32px, 4vw, 52px);
 }
 
 .portfolio_eyebrow {
   display: inline-block;
   padding: 6px 14px;
   border-radius: var(--_lentel---radius--round);
-  background-color: var(--_lentel---color--accent-soft);
-  color: var(--_lentel---color--deep);
-  margin-bottom: 14px;
+  background-color: rgba(237, 187, 120, 0.16);
+  color: var(--_lentel---color--accent);
+  white-space: nowrap;
 }
 
 .portfolio_heading {
   font-family: var(--_lentel---font-family--display);
   font-size: var(--_lentel---font-size--h2);
-  line-height: var(--_lentel---line-height--heading);
+  line-height: 1.08;
   font-weight: var(--_lentel---font-weight--regular);
   letter-spacing: var(--_lentel---letter-spacing--tight);
+  color: var(--_lentel---color--surface-light);
+  text-wrap: balance;
   margin: 0;
-  max-width: 18ch;
+  max-width: 24ch;
 }
 
-.portfolio_groups {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 40px);
-  margin-top: clamp(28px, 3.5vw, 44px);
-}
-
-.portfolio_group {
-  padding: clamp(22px, 2.4vw, 32px);
-  border-radius: var(--_lentel---radius--medium);
-  background-color: var(--_lentel---color--surface);
-  border: 1px solid var(--_lentel---color--border);
-}
-
-.portfolio_group-label {
-  color: var(--_lentel---color--deep);
-  margin: 0 0 16px;
-}
-
-.portfolio_list {
-  list-style: none;
+.portfolio_sub {
   margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.portfolio_item {
-  padding: 9px 16px;
-  border-radius: var(--_lentel---radius--round);
-  background-color: var(--_lentel---color--surface-light);
-  border: 1px solid var(--_lentel---color--border);
-  font-family: var(--_lentel---font-family--body);
+  max-width: 54ch;
   font-size: var(--_lentel---font-size--small);
-  font-weight: var(--_lentel---font-weight--medium);
-  color: var(--_lentel---color--text);
+  line-height: 1.6;
+  color: var(--_lentel---color--text-soft);
 }
 
-@media screen and (max-width: 991px) {
-  .legacy_grid,
-  .portfolio_groups {
-    grid-template-columns: 1fr;
-  }
+.portfolio_ribbons {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 1.8vw, 24px);
+}
 
-  .legacy_stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.portfolio_ribbon {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 7%,
+    #000 93%,
+    transparent 100%
+  );
+}
+
+.portfolio_ribbon-track {
+  display: flex;
+  width: max-content;
+  animation: portfolioRibbonLeft 42s linear infinite;
+}
+
+.portfolio_ribbon--reverse .portfolio_ribbon-track {
+  animation-name: portfolioRibbonRight;
+  animation-duration: 46s;
+}
+
+.portfolio_ribbon:hover .portfolio_ribbon-track {
+  animation-play-state: paused;
+}
+
+.portfolio_ribbon-set {
+  display: flex;
+  gap: clamp(14px, 1.5vw, 22px);
+  padding-right: clamp(14px, 1.5vw, 22px);
+}
+
+.portfolio_tile {
+  position: relative;
+  margin: 0;
+  width: clamp(260px, 24vw, 370px);
+  aspect-ratio: 16 / 10;
+  border-radius: var(--_lentel---radius--medium);
+  overflow: hidden;
+  border: 1px solid rgba(255, 253, 248, 0.14);
+  background-color: #161513;
+  flex-shrink: 0;
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease;
+}
+
+.portfolio_tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--_lentel---color--accent);
+}
+
+.portfolio_tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(14, 13, 11, 0.88) 0%,
+    rgba(14, 13, 11, 0.18) 55%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.portfolio_tile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.portfolio_tile:hover .portfolio_tile-img {
+  transform: scale(1.06);
+}
+
+.portfolio_tile-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.portfolio_tile-name {
+  font-family: var(--_lentel---font-family--display);
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.15;
+  color: var(--_lentel---color--surface-light);
+}
+
+.portfolio_tile-loc {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--_lentel---color--accent);
+}
+
+@keyframes portfolioRibbonLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 
-@media screen and (max-width: 479px) {
-  .legacy_stats {
+@keyframes portfolioRibbonRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio_ribbon-track {
+    animation: none;
+  }
+}
+
+@media screen and (max-width: 1120px) {
+  .legacy_bento-hero {
+    grid-column: span 12;
+    grid-row: span 1;
+    min-height: 320px;
+  }
+
+  .legacy_bento-navy,
+  .legacy_bento-card {
+    grid-column: span 6;
+  }
+
+  .legacy_bento-split {
+    grid-column: span 12;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .legacy_bento-navy,
+  .legacy_bento-card,
+  .legacy_bento-split {
+    grid-column: span 12;
+  }
+
+  .legacy_bento-split {
     grid-template-columns: 1fr;
   }
 }
@@ -18651,3 +18899,5 @@ figcaption {
 .projects_card[hidden] {
   display: none;
 }
+
+
