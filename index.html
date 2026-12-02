@@ -213,6 +213,48 @@
       .button {
         line-height: 1.1;
       }
+
+      /* Footer single-line title & aligned grid */
+      .footer_main {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .footer_intro {
+        grid-column: 1 / -1;
+        grid-row: auto;
+        display: block;
+        padding-bottom: var(--_lentel---spacing--small);
+        border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      }
+      .footer_title {
+        font-size: clamp(22px, 5.4vw, 82px);
+        line-height: 1.08;
+        white-space: nowrap;
+      }
+      .footer_right-cta {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: var(--_lentel---spacing--medium);
+      }
+      .footer_right-cta .footer_cta {
+        margin-top: 0;
+      }
+      @media screen and (max-width: 767px) {
+        .footer_main {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media screen and (max-width: 479px) {
+        .footer_main {
+          grid-template-columns: 1fr;
+        }
+        .footer_title {
+          white-space: normal;
+        }
+      }
     </style>
     <script src="js/webfont.js" type="text/javascript"></script>
     <script type="text/javascript">
@@ -1537,11 +1579,7 @@
         </div>
         <div class="footer_main">
           <div class="footer_intro">
-            <h2 class="footer_title">
-              <span style="display: block">Find your</span
-              ><span style="display: block">Ananda</span
-              ><span style="display: block; font-size: 1.22em">home.</span>
-            </h2>
+            <h2 class="footer_title">Find your Ananda home.</h2>
           </div>
           <div class="footer_col">
             <p class="label">Company</p>
