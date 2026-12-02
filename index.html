@@ -5,7 +5,7 @@
   data-wf-page="6b034c4a9157c78bef93d055"
   data-wf-site="6b034c489157c78bef93d051"
   lang="en"
-  class="w-mod-js"
+  class="w-mod-js is-loading"
 >
   <head>
     <meta charset="utf-8" />
@@ -62,13 +62,7 @@
           [data-wf-target*='["6b034c4a9157c78bef93d055","aa3c6618-44cb-a0c6-f423-a07944562251"]'],
           [data-wf-target*='["6b034c4a9157c78bef93d055","aa3c6618-44cb-a0c6-f423-a07944562250"]'],
           [data-wf-target*='["6b034c4a9157c78bef93d055","aa3c6618-44cb-a0c6-f423-a07944562257"]'],
-          [data-wf-target*='["6b034c4a9157c78bef93d055","aa3c6618-44cb-a0c6-f423-a07944562256"]'],
-          .homek_loader-bar,
-          .homek_loader-post-left,
-          .homek_loader-post-right,
-          .homek_loader-beam,
-          .homek_loader-word,
-          .homek_loader-dot
+          [data-wf-target*='["6b034c4a9157c78bef93d055","aa3c6618-44cb-a0c6-f423-a07944562256"]']
         ) {
         visibility: hidden !important;
       }
@@ -123,8 +117,7 @@
             .homek_logo-oak,
             .homek_logo-mero,
             .home_axon-layer,
-            .home_step-number,
-            .homek_loader
+            .home_step-number
           ) {
           visibility: hidden !important;
         }
@@ -147,10 +140,27 @@
           }
         }
       }
-      @media (prefers-reduced-motion: reduce) {
-        html.w-mod-js:not(.w-mod-ix3) :is(.homek_loader) {
-          visibility: hidden !important;
-        }
+      html.is-loading {
+        overflow: hidden;
+      }
+      .homek_loader {
+        display: flex !important;
+        visibility: visible !important;
+        opacity: 1;
+        pointer-events: auto;
+        transition: opacity 0.55s ease;
+      }
+      .homek_loader .homek_loader-bar {
+        visibility: visible !important;
+        transform-origin: left center;
+        transform: scaleX(0.18);
+        transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .homek_loader.is-done {
+        display: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
       }
     </style>
     <link href="https://fonts.googleapis.com" rel="preconnect" />
@@ -353,6 +363,11 @@
           <div class="nav_backing-pill is-menu"></div>
         </div>
         <header role="none" class="nav">
+          <div class="nav_pill-links nav_pill-links--left">
+            <a href="#top" class="nav_pill-link">Home</a>
+            <a href="#projects" class="nav_pill-link">Projects</a>
+            <a href="#studio" class="nav_pill-link">About Us</a>
+          </div>
           <a
             aria-label="Ananda Homes"
             href="#top"
@@ -366,6 +381,11 @@
               class="nav_logo-svg nav_logo-img"
             /></a
           >
+          <div class="nav_pill-links nav_pill-links--right">
+            <a href="#" class="nav_pill-link">Blog</a>
+            <a href="#" class="nav_pill-link">Channel Partner</a>
+            <a href="#" class="nav_pill-link">Contact Us</a>
+          </div>
           <div class="nav_menu-button is-native w-nav-button">
             <div class="nav_menu-inner">
               <span class="nav_menu-label">
@@ -1702,6 +1722,43 @@
         CustomEase,
       );
 
+      (function () {
+        const loader = document.querySelector(".homek_loader");
+        const bar = loader ? loader.querySelector(".homek_loader-bar") : null;
+        if (!loader) {
+          document.documentElement.classList.remove("is-loading");
+          return;
+        }
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (bar) {
+          requestAnimationFrame(() => {
+            bar.style.transform = "scaleX(0.75)";
+          });
+        }
+        let finished = false;
+        const finishLoader = () => {
+          if (finished) return;
+          finished = true;
+          if (bar) bar.style.transform = "scaleX(1)";
+          setTimeout(() => {
+            loader.style.opacity = "0";
+            document.documentElement.classList.remove("is-loading");
+            if (typeof ScrollTrigger !== "undefined") {
+              ScrollTrigger.refresh();
+            }
+            setTimeout(() => {
+              loader.classList.add("is-done");
+            }, reduced ? 0 : 550);
+          }, reduced ? 0 : 350);
+        };
+        if (document.readyState === "complete") {
+          finishLoader();
+        } else {
+          window.addEventListener("load", finishLoader, { once: true });
+          setTimeout(finishLoader, 4500);
+        }
+      })();
+
       if (
         !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
         document.querySelector(".why_section")
@@ -1872,18 +1929,30 @@
         );
       }
 
+      const navEl = document.querySelector(".nav");
       const menuBtn = document.querySelector(".nav_menu-button");
       const menuEl = document.getElementById("menu");
+
+      if (navEl) {
+        const updateNavScroll = () => {
+          navEl.classList.toggle("is-scrolled", window.scrollY > 40);
+        };
+        updateNavScroll();
+        window.addEventListener("scroll", updateNavScroll, { passive: true });
+      }
+
       if (menuBtn && menuEl) {
         const reducedMotion = window.matchMedia(
           "(prefers-reduced-motion: reduce)",
         ).matches;
         let wasOpen = menuBtn.classList.contains("w--open");
+        if (navEl) navEl.classList.toggle("is-menu-open", wasOpen);
 
         new MutationObserver(() => {
           const isOpen = menuBtn.classList.contains("w--open");
           if (isOpen === wasOpen) return;
           wasOpen = isOpen;
+          if (navEl) navEl.classList.toggle("is-menu-open", isOpen);
           if (!isOpen || reducedMotion) return;
 
           const targets = menuEl.querySelectorAll(
