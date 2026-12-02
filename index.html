@@ -822,16 +822,46 @@
         >
           <div class="projects_inner">
             <div class="projects_header">
-              <div class="projects_header-left">
-                <span class="projects_eyebrow label">Key Projects</span>
-                <h2 class="projects_heading">
-                  Signature Residences Across Hyderabad
-                </h2>
-              </div>
-              <a href="#" class="projects_all-link"
-                ><span>All projects</span>
-                <span aria-hidden="true">→</span></a
+              <h2 class="projects_heading">
+                Hyderabad’s Finest<br />Real Estate Developer
+              </h2>
+              <p class="projects_lead">
+                We have exceptionally developed properties across Hyderabad. With
+                more than 20+ completed projects.
+              </p>
+              <div
+                role="tablist"
+                aria-label="Filter projects by status"
+                class="projects_filters"
               >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="true"
+                  data-filter="ongoing"
+                  class="projects_filter-btn is-active"
+                >
+                  ON GOING
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="completed"
+                  class="projects_filter-btn"
+                >
+                  COMPLETED
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected="false"
+                  data-filter="upcoming"
+                  class="projects_filter-btn"
+                >
+                  UPCOMING
+                </button>
+              </div>
             </div>
             <div class="projects_carousel">
               <button
@@ -858,7 +888,7 @@
                 aria-label="Ananda Homes properties"
                 class="projects_track"
               >
-                <article role="listitem" class="projects_card">
+                <article role="listitem" data-status="ongoing" class="projects_card">
                   <div class="projects_card-media">
                     <img
                       src="images/ananda-legacey-4.webp"
@@ -868,114 +898,71 @@
                     />
                   </div>
                   <div class="projects_card-body">
-                    <p class="projects_location">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
+                    <div class="projects_card-info">
+                      <h3 class="projects_card-title">The Legacey</h3>
+                      <p class="projects_location">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
+                          />
+                          <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        <span>Manikonda</span>
+                      </p>
+                    </div>
+                    <div class="projects_card-status">
+                      <span class="projects_status-label">Status</span>
+                      <span class="projects_status-value"
+                        >Under Construction</span
                       >
-                        <path
-                          d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
-                        />
-                        <circle cx="12" cy="10" r="2.5" />
-                      </svg>
-                      <span>Manikonda, Hyderabad</span>
-                    </p>
-                    <h3 class="projects_card-title">The Legacey</h3>
-                    <p class="projects_card-desc">
-                      Ultra-modern G+22 high-rise gated community across 12
-                      towers with landscaped podiums and clubhouse.
-                    </p>
-                    <a href="#" class="projects_card-cta">
-                      <span>View property</span>
-                      <span aria-hidden="true" class="projects_card-cta-arrow"
-                        >→</span
-                      >
-                    </a>
+                    </div>
                   </div>
                 </article>
 
-                <article role="listitem" class="projects_card">
-                  <div class="projects_card-media">
-                    <img
-                      src="images/ananda-sky49-3.webp"
-                      loading="lazy"
-                      alt="The Sky 49 luxury residences at Osman Nagar, Tellapur"
-                      class="projects_card-img"
-                    />
-                  </div>
-                  <div class="projects_card-body">
-                    <p class="projects_location">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
-                        />
-                        <circle cx="12" cy="10" r="2.5" />
-                      </svg>
-                      <span>Osman Nagar · Tellapur</span>
-                    </p>
-                    <h3 class="projects_card-title">The Sky 49</h3>
-                    <p class="projects_card-desc">
-                      Ultra-luxury corner residences featuring panoramic views
-                      and a signature 36th-floor sky lounge.
-                    </p>
-                    <a href="#" class="projects_card-cta">
-                      <span>View property</span>
-                      <span aria-hidden="true" class="projects_card-cta-arrow"
-                        >→</span
-                      >
-                    </a>
-                  </div>
-                </article>
-
-                <article role="listitem" class="projects_card">
+                <article role="listitem" data-status="ongoing" class="projects_card">
                   <div class="projects_card-media">
                     <img
                       src="images/ananda-proj-a.webp"
                       loading="lazy"
-                      alt="The Drizzle lakeside gated community in Alkapoor Township, Manikonda"
+                      alt="The Drizzle lakeside gated community in Manikonda"
                       class="projects_card-img"
                     />
                   </div>
                   <div class="projects_card-body">
-                    <p class="projects_location">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
+                    <div class="projects_card-info">
+                      <h3 class="projects_card-title">The Drizzle</h3>
+                      <p class="projects_location">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
+                          />
+                          <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        <span>Manikonda</span>
+                      </p>
+                    </div>
+                    <div class="projects_card-status">
+                      <span class="projects_status-label">Status</span>
+                      <span class="projects_status-value"
+                        >Under Construction</span
                       >
-                        <path
-                          d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
-                        />
-                        <circle cx="12" cy="10" r="2.5" />
-                      </svg>
-                      <span>Alkapoor Twp · Manikonda</span>
-                    </p>
-                    <h3 class="projects_card-title">The Drizzle</h3>
-                    <p class="projects_card-desc">
-                      Luxury high-rise gated community overlooking a serene
-                      captive lake and landscaped waterside park.
-                    </p>
-                    <a href="#" class="projects_card-cta">
-                      <span>View property</span>
-                      <span aria-hidden="true" class="projects_card-cta-arrow"
-                        >→</span
-                      >
-                    </a>
+                    </div>
                   </div>
                 </article>
 
-                <article role="listitem" class="projects_card">
+                <article role="listitem" data-status="ongoing" class="projects_card">
                   <div class="projects_card-media">
                     <img
                       src="images/ananda-proj-c.webp"
@@ -985,36 +972,67 @@
                     />
                   </div>
                   <div class="projects_card-body">
-                    <p class="projects_location">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
-                        />
-                        <circle cx="12" cy="10" r="2.5" />
-                      </svg>
-                      <span>Osman Nagar · Tellapur</span>
-                    </p>
-                    <h3 class="projects_card-title">The Ozone Heights</h3>
-                    <p class="projects_card-desc">
-                      Ready-to-move gated community right off the ORR near the
-                      Gachibowli Financial District.
-                    </p>
-                    <a href="#" class="projects_card-cta">
-                      <span>View property</span>
-                      <span aria-hidden="true" class="projects_card-cta-arrow"
-                        >→</span
-                      >
-                    </a>
+                    <div class="projects_card-info">
+                      <h3 class="projects_card-title">The Ozone Heights</h3>
+                      <p class="projects_location">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
+                          />
+                          <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        <span>Osman Nagar</span>
+                      </p>
+                    </div>
+                    <div class="projects_card-status">
+                      <span class="projects_status-label">Status</span>
+                      <span class="projects_status-value">Ready to Move</span>
+                    </div>
                   </div>
                 </article>
 
-                <article role="listitem" class="projects_card">
+                <article role="listitem" data-status="upcoming" class="projects_card" hidden>
+                  <div class="projects_card-media">
+                    <img
+                      src="images/ananda-sky49-3.webp"
+                      loading="lazy"
+                      alt="The Sky 49 luxury residences at Osman Nagar, Tellapur"
+                      class="projects_card-img"
+                    />
+                  </div>
+                  <div class="projects_card-body">
+                    <div class="projects_card-info">
+                      <h3 class="projects_card-title">The Sky 49</h3>
+                      <p class="projects_location">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
+                          />
+                          <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        <span>Osman Nagar</span>
+                      </p>
+                    </div>
+                    <div class="projects_card-status">
+                      <span class="projects_status-label">Status</span>
+                      <span class="projects_status-value">New Launch</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article role="listitem" data-status="completed" class="projects_card" hidden>
                   <div class="projects_card-media">
                     <img
                       src="images/ananda-proj-bc.webp"
@@ -1024,36 +1042,32 @@
                     />
                   </div>
                   <div class="projects_card-body">
-                    <p class="projects_location">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
-                        />
-                        <circle cx="12" cy="10" r="2.5" />
-                      </svg>
-                      <span>Narsingi, Hyderabad</span>
-                    </p>
-                    <h3 class="projects_card-title">Bayhills</h3>
-                    <p class="projects_card-desc">
-                      Landscaped gated community blending modern residences with
-                      structured greens and clubhouse amenities.
-                    </p>
-                    <a href="#" class="projects_card-cta">
-                      <span>View property</span>
-                      <span aria-hidden="true" class="projects_card-cta-arrow"
-                        >→</span
-                      >
-                    </a>
+                    <div class="projects_card-info">
+                      <h3 class="projects_card-title">Bayhills</h3>
+                      <p class="projects_location">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
+                          />
+                          <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        <span>Narsingi</span>
+                      </p>
+                    </div>
+                    <div class="projects_card-status">
+                      <span class="projects_status-label">Status</span>
+                      <span class="projects_status-value">Completed</span>
+                    </div>
                   </div>
                 </article>
 
-                <article role="listitem" class="projects_card">
+                <article role="listitem" data-status="completed" class="projects_card" hidden>
                   <div class="projects_card-media">
                     <img
                       src="images/ananda-proj-d.webp"
@@ -1063,32 +1077,28 @@
                     />
                   </div>
                   <div class="projects_card-body">
-                    <p class="projects_location">
-                      <svg
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        aria-hidden="true"
-                      >
-                        <path
-                          d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
-                        />
-                        <circle cx="12" cy="10" r="2.5" />
-                      </svg>
-                      <span>Narsingi, Hyderabad</span>
-                    </p>
-                    <h3 class="projects_card-title">Poetree</h3>
-                    <p class="projects_card-desc">
-                      Serene residential address in the Narsingi growth corridor
-                      designed for calm family living.
-                    </p>
-                    <a href="#" class="projects_card-cta">
-                      <span>View property</span>
-                      <span aria-hidden="true" class="projects_card-cta-arrow"
-                        >→</span
-                      >
-                    </a>
+                    <div class="projects_card-info">
+                      <h3 class="projects_card-title">Poetree</h3>
+                      <p class="projects_location">
+                        <svg
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          aria-hidden="true"
+                        >
+                          <path
+                            d="M12 21s-7-5.686-7-11a7 7 0 1114 0c0 5.314-7 11-7 11z"
+                          />
+                          <circle cx="12" cy="10" r="2.5" />
+                        </svg>
+                        <span>Narsingi</span>
+                      </p>
+                    </div>
+                    <div class="projects_card-status">
+                      <span class="projects_status-label">Status</span>
+                      <span class="projects_status-value">Completed</span>
+                    </div>
                   </div>
                 </article>
               </div>
@@ -1109,6 +1119,9 @@
                   <path d="M9 18l6-6-6-6" />
                 </svg>
               </button>
+            </div>
+            <div class="projects_footer">
+              <a href="#" class="projects_all-link">EXPLORE ALL PROJECTS</a>
             </div>
           </div>
         </section>
@@ -1749,7 +1762,7 @@
         if (!track || !prevBtn || !nextBtn) return;
 
         const getStep = () => {
-          const card = track.querySelector(".projects_card");
+          const card = track.querySelector(".projects_card:not([hidden])");
           if (!card) return track.clientWidth;
           const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 20;
           return card.getBoundingClientRect().width + gap;
@@ -1779,6 +1792,29 @@
         track.addEventListener("scroll", syncButtons, { passive: true });
         window.addEventListener("resize", syncButtons, { passive: true });
         syncButtons();
+
+        const section = carousel.closest(".projects_section");
+        const filterBtns = section
+          ? section.querySelectorAll(".projects_filter-btn")
+          : [];
+        const cards = track.querySelectorAll(".projects_card");
+        filterBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const filter = btn.dataset.filter || "all";
+            filterBtns.forEach((b) => {
+              const active = b === btn;
+              b.classList.toggle("is-active", active);
+              b.setAttribute("aria-selected", active ? "true" : "false");
+            });
+            cards.forEach((card) => {
+              const show =
+                filter === "all" || card.dataset.status === filter;
+              card.hidden = !show;
+            });
+            track.scrollTo({ left: 0, behavior: "auto" });
+            syncButtons();
+          });
+        });
       });
     </script>
   </body>
