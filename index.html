@@ -1543,26 +1543,28 @@
         document.querySelector(".why_section")
       ) {
         gsap.to(".why_cloud-layer--back", {
-          yPercent: -10,
-          scale: 1.05,
+          yPercent: -22,
+          xPercent: -2,
+          scale: 1.04,
           ease: "none",
           scrollTrigger: {
             trigger: ".why_section",
             start: "top bottom",
-            end: "top 40%",
-            scrub: 1,
+            end: "top 15%",
+            scrub: 0.8,
           },
         });
 
         gsap.to(".why_cloud-layer--front", {
-          yPercent: -18,
-          scale: 1.08,
+          yPercent: -30,
+          xPercent: 2,
+          scale: 1.06,
           ease: "none",
           scrollTrigger: {
             trigger: ".why_section",
             start: "top bottom",
-            end: "top 40%",
-            scrub: 1,
+            end: "top 15%",
+            scrub: 0.8,
           },
         });
 
@@ -1594,19 +1596,8 @@
         const whyTl = gsap.timeline({
           scrollTrigger: {
             trigger: ".why_section",
-            start: "top 75%",
+            start: "top 90%",
             once: true,
-          },
-        });
-
-        whyTl.to(".why_cloud-bridge", {
-          opacity: 0,
-          y: -24,
-          duration: 0.55,
-          ease: "power2.out",
-          onComplete: () => {
-            const bridge = document.querySelector(".why_cloud-bridge");
-            if (bridge) bridge.style.display = "none";
           },
         });
 
@@ -1614,7 +1605,7 @@
           ".why_kicker",
           { y: 18, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
-          "-=0.4",
+          0,
         );
 
         whyTl.fromTo(
