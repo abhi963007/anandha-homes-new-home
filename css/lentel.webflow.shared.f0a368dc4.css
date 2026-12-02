@@ -17271,12 +17271,13 @@ figcaption {
 .nav_logo {
   background: transparent;
   padding: 0;
+  margin-left: clamp(8px, 1.5vw, 24px);
   display: inline-flex;
   align-items: center;
 }
 
 .nav_logo-img {
-  height: clamp(42px, 3.6vw, 56px);
+  height: clamp(54px, 5vw, 76px);
   width: auto;
   display: block;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.32));
