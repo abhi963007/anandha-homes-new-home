@@ -2259,6 +2259,7 @@
             modalDialog.classList.remove("is-dragging");
           }
           modal.hidden = false;
+          document.documentElement.style.overflow = "hidden";
           document.body.style.overflow = "hidden";
 
           if (reducedMotion) {
@@ -2300,6 +2301,7 @@
             modalDialog.style.transform = "";
             modalDialog.classList.remove("is-dragging");
           }
+          document.documentElement.style.overflow = "";
           document.body.style.overflow = "";
           if (lastTrigger && typeof lastTrigger.focus === "function") {
             lastTrigger.focus({ preventScroll: true });
