@@ -2067,173 +2067,192 @@
           return "inset(34% 33% 34% 33% round 16px)";
         };
 
-        const zoomDuration = 1.0;
-        const firstHold = 0.45;
-        const slideStep = 1.15;
-        const wipeDuration = 0.72;
-        const switchThresholds = [0];
-        const slideRestTimes = [1.22];
+        let jumpToSlide = () => {};
+        const mm = gsap.matchMedia();
 
-        const projectsTl = gsap.timeline({ paused: true });
-
-        projectsTl.fromTo(
-          viewport,
-          { clipPath: () => getInitialInset() },
+        mm.add(
           {
-            clipPath: "inset(0% 0% 0% 0% round 0px)",
-            duration: zoomDuration,
-            ease: "power2.inOut",
+            isDesktop: "(min-width: 992px)",
+            isTablet: "(min-width: 640px) and (max-width: 991px)",
+            isMobile: "(max-width: 639px)",
           },
-          0,
-        );
+          () => {
+            const zoomDuration = 1.0;
+            const firstHold = 0.45;
+            const slideStep = 1.15;
+            const wipeDuration = 0.72;
+            const switchThresholds = [0];
+            const slideRestTimes = [1.22];
 
-        if (mosaic) {
-          projectsTl.to(
-            mosaic,
-            { scale: 1.16, opacity: 0, duration: 0.85, ease: "power2.in" },
-            0.05,
-          );
-        }
-        if (rowTop) {
-          projectsTl.to(
-            rowTop,
-            { yPercent: -55, duration: 0.9, ease: "power2.in" },
-            0,
-          );
-        }
-        if (rowBot) {
-          projectsTl.to(
-            rowBot,
-            { yPercent: 55, duration: 0.9, ease: "power2.in" },
-            0,
-          );
-        }
-        if (tileLeft) {
-          projectsTl.to(
-            tileLeft,
-            { xPercent: -70, duration: 0.9, ease: "power2.in" },
-            0,
-          );
-        }
-        if (tileRight) {
-          projectsTl.to(
-            tileRight,
-            { xPercent: 70, duration: 0.9, ease: "power2.in" },
-            0,
-          );
-        }
+            const projectsTl = gsap.timeline({ paused: true });
 
-        const baseImg = slides[0].querySelector(".projects_slide-img");
-        if (baseImg) {
-          projectsTl.fromTo(
-            baseImg,
-            { scale: 1.08 },
-            { scale: 1.0, duration: zoomDuration, ease: "power2.out" },
-            0,
-          );
-        }
-
-        if (scrim) {
-          projectsTl.fromTo(
-            scrim,
-            { opacity: 0 },
-            { opacity: 1, duration: 0.45, ease: "power1.out" },
-            0.72,
-          );
-        }
-
-        if (overlay) {
-          projectsTl.fromTo(
-            overlay,
-            { opacity: 0, y: 18 },
-            { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
-            0.78,
-          );
-        }
-
-        if (hud) {
-          projectsTl.fromTo(
-            hud,
-            { opacity: 0 },
-            { opacity: 1, duration: 0.35, ease: "power1.out" },
-            0.84,
-          );
-        }
-
-        for (let i = 1; i < slides.length; i++) {
-          const wipeStart = zoomDuration + firstHold + (i - 1) * slideStep;
-          switchThresholds.push(wipeStart + wipeDuration * 0.54);
-          slideRestTimes.push(wipeStart + wipeDuration + 0.14);
-
-          projectsTl.fromTo(
-            slides[i],
-            { clipPath: "inset(100% 0% 0% 0%)" },
-            {
-              clipPath: "inset(0% 0% 0% 0%)",
-              duration: wipeDuration,
-              ease: "none",
-            },
-            wipeStart,
-          );
-
-          const curImg = slides[i].querySelector(".projects_slide-img");
-          if (curImg) {
             projectsTl.fromTo(
-              curImg,
-              { scale: 1.07 },
-              { scale: 1.0, duration: wipeDuration + 0.18, ease: "power1.out" },
-              wipeStart,
-            );
-          }
-
-          const prevImg = slides[i - 1].querySelector(".projects_slide-img");
-          if (prevImg) {
-            projectsTl.to(
-              prevImg,
+              viewport,
+              { clipPath: getInitialInset() },
               {
-                scale: 1.03,
-                filter: "brightness(0.75)",
-                duration: wipeDuration,
-                ease: "none",
+                clipPath: "inset(0% 0% 0% 0% round 0px)",
+                duration: zoomDuration,
+                ease: "power2.inOut",
               },
-              wipeStart,
+              0,
             );
-          }
-        }
 
-        const totalTime =
-          zoomDuration + firstHold + (slides.length - 1) * slideStep + 0.35;
-        projectsTl.to({}, { duration: 0.01 }, totalTime);
+            if (mosaic) {
+              projectsTl.to(
+                mosaic,
+                { scale: 1.16, opacity: 0, duration: 0.85, ease: "power2.in" },
+                0.05,
+              );
+            }
+            if (rowTop) {
+              projectsTl.to(
+                rowTop,
+                { yPercent: -55, duration: 0.9, ease: "power2.in" },
+                0,
+              );
+            }
+            if (rowBot) {
+              projectsTl.to(
+                rowBot,
+                { yPercent: 55, duration: 0.9, ease: "power2.in" },
+                0,
+              );
+            }
+            if (tileLeft) {
+              projectsTl.to(
+                tileLeft,
+                { xPercent: -70, duration: 0.9, ease: "power2.in" },
+                0,
+              );
+            }
+            if (tileRight) {
+              projectsTl.to(
+                tileRight,
+                { xPercent: 70, duration: 0.9, ease: "power2.in" },
+                0,
+              );
+            }
 
-        const st = ScrollTrigger.create({
-          trigger: runway,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.4,
-          animation: projectsTl,
-          invalidateOnRefresh: true,
-          onUpdate: (self) => {
-            const t = self.progress * projectsTl.duration();
-            let targetIdx = 0;
-            for (let i = 1; i < switchThresholds.length; i++) {
-              if (t >= switchThresholds[i]) {
-                targetIdx = i;
+            const baseImg = slides[0].querySelector(".projects_slide-img");
+            if (baseImg) {
+              projectsTl.fromTo(
+                baseImg,
+                { scale: 1.08 },
+                { scale: 1.0, duration: zoomDuration, ease: "power2.out" },
+                0,
+              );
+            }
+
+            if (scrim) {
+              projectsTl.fromTo(
+                scrim,
+                { opacity: 0 },
+                { opacity: 1, duration: 0.45, ease: "power1.out" },
+                0.72,
+              );
+            }
+
+            if (overlay) {
+              projectsTl.fromTo(
+                overlay,
+                { opacity: 0, y: 18 },
+                { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" },
+                0.78,
+              );
+            }
+
+            if (hud) {
+              projectsTl.fromTo(
+                hud,
+                { opacity: 0 },
+                { opacity: 1, duration: 0.35, ease: "power1.out" },
+                0.84,
+              );
+            }
+
+            for (let i = 1; i < slides.length; i++) {
+              const wipeStart = zoomDuration + firstHold + (i - 1) * slideStep;
+              switchThresholds.push(wipeStart + wipeDuration * 0.54);
+              slideRestTimes.push(wipeStart + wipeDuration + 0.14);
+
+              projectsTl.fromTo(
+                slides[i],
+                { clipPath: "inset(100% 0% 0% 0%)" },
+                {
+                  clipPath: "inset(0% 0% 0% 0%)",
+                  duration: wipeDuration,
+                  ease: "none",
+                },
+                wipeStart,
+              );
+
+              const curImg = slides[i].querySelector(".projects_slide-img");
+              if (curImg) {
+                projectsTl.fromTo(
+                  curImg,
+                  { scale: 1.07 },
+                  {
+                    scale: 1.0,
+                    duration: wipeDuration + 0.18,
+                    ease: "power1.out",
+                  },
+                  wipeStart,
+                );
+              }
+
+              const prevImg = slides[i - 1].querySelector(".projects_slide-img");
+              if (prevImg) {
+                projectsTl.to(
+                  prevImg,
+                  {
+                    scale: 1.03,
+                    filter: "brightness(0.75)",
+                    duration: wipeDuration,
+                    ease: "none",
+                  },
+                  wipeStart,
+                );
               }
             }
-            setActiveSlide(targetIdx, activeIndex !== -1);
-          },
-        });
 
-        const jumpToSlide = (idx) => {
-          const clamped = Math.max(0, Math.min(slides.length - 1, idx));
-          const progress = slideRestTimes[clamped] / projectsTl.duration();
-          const targetY = st.start + (st.end - st.start) * progress;
-          gsap.to(window, {
-            scrollTo: { y: targetY, autoKill: true },
-            duration: 0.85,
-            ease: "power3.inOut",
-          });
-        };
+            const totalTime =
+              zoomDuration +
+              firstHold +
+              (slides.length - 1) * slideStep +
+              0.35;
+            projectsTl.to({}, { duration: 0.01 }, totalTime);
+
+            const st = ScrollTrigger.create({
+              trigger: runway,
+              start: "top top",
+              end: "bottom bottom",
+              scrub: 0.4,
+              animation: projectsTl,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const t = self.progress * projectsTl.duration();
+                let targetIdx = 0;
+                for (let i = 1; i < switchThresholds.length; i++) {
+                  if (t >= switchThresholds[i]) {
+                    targetIdx = i;
+                  }
+                }
+                setActiveSlide(targetIdx, activeIndex !== -1);
+              },
+            });
+
+            jumpToSlide = (idx) => {
+              const clamped = Math.max(0, Math.min(slides.length - 1, idx));
+              const progress = slideRestTimes[clamped] / projectsTl.duration();
+              const targetY = st.start + (st.end - st.start) * progress;
+              gsap.to(window, {
+                scrollTo: { y: targetY, autoKill: true },
+                duration: 0.85,
+                ease: "power3.inOut",
+              });
+            };
+          },
+        );
 
         allTabs.forEach((tab) => {
           tab.addEventListener("click", () => {
