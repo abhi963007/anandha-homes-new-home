@@ -18971,7 +18971,8 @@ figcaption {
 }
 
 .projects_modal-cta--primary {
-  padding: 14px 28px;
+  gap: 9px;
+  padding: 14px 26px;
   border-radius: 999px;
   background-color: #FFFDF8;
   border: 1px solid #FFFDF8;
@@ -18979,11 +18980,23 @@ figcaption {
   box-shadow: 0 10px 26px rgba(10, 22, 34, 0.24);
 }
 
+.projects_modal-cta-arrow {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .projects_modal-cta--primary:hover {
   background-color: #EDBB78;
   border-color: #EDBB78;
   color: #22201C;
   transform: translateY(-1px);
+}
+
+.projects_modal-cta--primary:hover .projects_modal-cta-arrow,
+.projects_modal-cta--primary:focus-visible .projects_modal-cta-arrow {
+  transform: translate(2px, -2px);
 }
 
 .projects_modal-cta--ghost {

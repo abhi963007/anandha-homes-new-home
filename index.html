@@ -44,7 +44,7 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta content="Webflow" name="generator" />
     <link
-      href="css/lentel.webflow.shared.f0a368dc4.css?v=20261203m"
+      href="css/lentel.webflow.shared.f0a368dc4.css?v=20261203n"
       rel="stylesheet"
       type="text/css"
       crossorigin="anonymous"
@@ -167,11 +167,12 @@
       crossorigin="anonymous"
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap"
       rel="stylesheet"
     />
     <style>
       :root {
+        --ananda-brand-font: "Jost", "Futura", sans-serif;
         --_lentel---font-family--body: "Lora", Georgia, serif;
         --_lentel---font-family--display: "Lora", Georgia, serif;
         --_lentel---font-size--display: clamp(44px, 6.8vw, 112px);
@@ -191,13 +192,30 @@
         --_lentel---letter-spacing--label: 0.12em;
       }
 
-      /* Per-section Lora spacing & rhythm adjustments */
+      /* Ananda Homes Futura-inspired geometric brand display font for Hero & loader */
       .home_hero-title {
-        font-size: clamp(38px, 5.8vw, 96px);
-        line-height: 1.08;
+        font-family: var(--ananda-brand-font);
+        font-feature-settings: "ss01" 1;
+        font-size: clamp(36px, 5.4vw, 86px);
+        font-weight: 600;
+        line-height: 1.06;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        text-wrap: balance;
       }
       .home_hero-eyebrow {
+        font-family: var(--ananda-brand-font);
+        font-feature-settings: "ss01" 1;
+        font-weight: 500;
+        letter-spacing: 0.22em;
         margin-bottom: 18px;
+      }
+      .homek_loader-word {
+        font-family: var(--ananda-brand-font);
+        font-feature-settings: "ss01" 1;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
       }
       .why_metric-value {
         line-height: 1.08;
@@ -225,7 +243,10 @@
     <script type="text/javascript">
       WebFont.load({
         google: {
-          families: ["Lora:400,500,600,700,400italic,500italic,600italic"],
+          families: [
+            "Jost:400,500,600,700",
+            "Lora:400,500,600,700,400italic,500italic,600italic",
+          ],
         },
       });
     </script>
@@ -1519,7 +1540,21 @@
             <a
               href="#contact"
               class="projects_modal-cta projects_modal-cta--primary"
-            ></a>
+            >
+              <span class="projects_modal-cta-label"></span>
+              <svg
+                class="projects_modal-cta-arrow"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 17L17 7M9 7h8v8" />
+              </svg>
+            </a>
             <button
               type="button"
               class="projects_modal-cta projects_modal-cta--ghost"
@@ -2239,7 +2274,18 @@
             if (url) {
               modalPrimary.hidden = false;
               modalPrimary.href = url;
-              modalPrimary.textContent = data.urlLabel || "Visit Website ↗";
+              const labelText = (data.urlLabel || "Visit Website").replace(
+                /\s*[↗→]+$/,
+                "",
+              );
+              const primaryLabelEl = modalPrimary.querySelector(
+                ".projects_modal-cta-label",
+              );
+              if (primaryLabelEl) {
+                primaryLabelEl.textContent = labelText;
+              } else {
+                modalPrimary.textContent = labelText;
+              }
               if (isExternal) {
                 modalPrimary.setAttribute("target", "_blank");
                 modalPrimary.setAttribute("rel", "noopener noreferrer");
