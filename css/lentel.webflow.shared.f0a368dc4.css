@@ -5653,9 +5653,60 @@ figcaption {
   margin-bottom: 0;
 }
 
-.home_work {
-  height: 240vh;
+.home_work-section {
   position: relative;
+  height: 440vh;
+}
+
+.home_work {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 240vh;
+  pointer-events: none;
+}
+
+.home_work-after {
+  position: absolute;
+  top: 240vh;
+  left: 0;
+  right: 0;
+  height: 200vh;
+  pointer-events: none;
+}
+
+.home_work-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  clip-path: inset(100% 0% 0% 0%);
+  will-change: clip-path;
+}
+
+.home_work-layer--drizzle {
+  z-index: 2;
+}
+
+.home_work-layer--sky49 {
+  z-index: 3;
+}
+
+.home_card-main .home_card-shade {
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home_work-section {
+    height: auto;
+  }
+
+  .home_work,
+  .home_work-after,
+  .home_work-layer {
+    display: none;
+  }
 }
 
 .home_work-stick {
@@ -18244,7 +18295,7 @@ figcaption {
 
 .projects_runway {
   position: relative;
-  height: 260vh;
+  height: 340vh;
 }
 
 .projects_stage {
