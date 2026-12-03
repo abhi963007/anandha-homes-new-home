@@ -14470,99 +14470,6 @@ figcaption {
   overflow: hidden;
 }
 
-.homek_loader {
-  z-index: 2000;
-  background-color: var(--_lentel---color--dark);
-  pointer-events: none;
-  color: var(--_lentel---color--surface-light);
-  justify-content: center;
-  align-items: center;
-  display: none;
-  position: fixed;
-  inset: 0;
-}
-
-.homek_loader-inner {
-  flex-direction: column;
-  align-items: center;
-  row-gap: 28px;
-  display: flex;
-}
-
-.homek_loader-mark {
-  width: 96px;
-  height: 74px;
-  position: relative;
-}
-
-.homek_loader-beam {
-  background-color: var(--_lentel---color--surface-light);
-  transform-origin: 0%;
-  width: 96px;
-  height: 13px;
-  position: absolute;
-  top: 0;
-  left: 0;
-}
-
-.homek_loader-post-left {
-  background-color: var(--_lentel---color--surface-light);
-  transform-origin: 50% 100%;
-  width: 13px;
-  height: 61px;
-  position: absolute;
-  top: 13px;
-  left: 15px;
-}
-
-.homek_loader-post-right {
-  background-color: var(--_lentel---color--surface-light);
-  transform-origin: 50% 100%;
-  width: 13px;
-  height: 61px;
-  position: absolute;
-  top: 13px;
-  left: 68px;
-}
-
-.homek_loader-dot {
-  background-color: var(--_lentel---color--accent);
-  border-radius: 50%;
-  width: 15px;
-  height: 15px;
-  position: absolute;
-  top: 45px;
-  left: 41px;
-}
-
-.homek_loader-word-wrap {
-  overflow: hidden;
-}
-
-.homek_loader-word {
-  font-family: var(--_lentel---font-family--body);
-  letter-spacing: 0.42em;
-  text-transform: uppercase;
-  padding-left: 0.42em;
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.homek_loader-track {
-  background-color: #fffdf82e;
-  width: 120px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.homek_loader-bar {
-  background-color: var(--_lentel---color--accent);
-  transform-origin: 0%;
-  width: 100%;
-  height: 100%;
-}
-
 .home_rail-link {
   cursor: pointer;
   display: block;
@@ -17611,18 +17518,6 @@ figcaption {
   color: var(--_lentel---color--surface-light);
   padding: 8px 16px;
 }
-
-.homek_loader-logo {
-  width: clamp(110px, 12vw, 160px);
-  height: auto;
-  display: block;
-}
-
-.homek_loader-mark,
-.homek_loader-word-wrap {
-  display: none;
-}
-
 
 /* Upgraded Full-Screen Hamburger Menu */
 .menu {
