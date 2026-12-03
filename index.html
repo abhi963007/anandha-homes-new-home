@@ -1666,19 +1666,19 @@
           const whyTl = gsap.timeline({
             scrollTrigger: {
               trigger: ".why_section",
-              start: "top 82%",
+              start: "top 86%",
               once: true,
             },
           });
 
           whyTl
             .fromTo(
-              ".why_label",
-              { y: 12, opacity: 0 },
+              ".why_kicker",
+              { y: 18, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.45,
+                duration: 0.55,
                 ease: "power3.out",
                 force3D: true,
                 clearProps: "transform",
@@ -1686,13 +1686,12 @@
               0,
             )
             .fromTo(
-              ".why_line",
-              { y: 26, opacity: 0 },
+              ".why_intro",
+              { y: 20, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.62,
-                stagger: 0.14,
+                duration: 0.55,
                 ease: "power3.out",
                 force3D: true,
                 clearProps: "transform",
@@ -1700,44 +1699,47 @@
               0.08,
             )
             .fromTo(
-              ".why_rera-note",
-              { y: 10, opacity: 0 },
+              ".why_metric",
+              { y: 16, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
                 duration: 0.48,
+                stagger: 0.06,
                 ease: "power2.out",
                 force3D: true,
                 clearProps: "transform",
               },
-              0.68,
+              0.16,
             )
             .fromTo(
-              ".why_row",
-              { y: 24, opacity: 0 },
+              ".why_card",
+              { y: 22, opacity: 0 },
               {
                 y: 0,
                 opacity: 1,
-                duration: 0.55,
-                stagger: 0.08,
+                duration: 0.52,
+                stagger: 0.07,
                 ease: "power2.out",
                 force3D: true,
-                clearProps: "transform,opacity",
+                clearProps: "transform",
               },
-              0.24,
+              0.14,
             );
 
-          document.querySelectorAll(".why_stat-num[data-count]").forEach((el) => {
-            const target = parseInt(el.dataset.count, 10);
-            if (isNaN(target)) return;
-            const suffix = el.dataset.suffix || "";
-            const useComma = el.dataset.comma === "true";
+          document.querySelectorAll(".why_metric-value").forEach((el) => {
+            const raw = el.textContent.trim();
+            const match = raw.match(/^([\d,]+)(.*)$/);
+            if (!match) return;
+            const target = parseInt(match[1].replace(/,/g, ""), 10);
+            const suffix = match[2] || "";
+            const useComma = match[1].includes(",");
             const counter = { val: 0 };
             whyTl.to(
               counter,
               {
                 val: target,
-                duration: 0.95,
+                duration: 0.9,
                 ease: "power2.out",
                 onUpdate: () => {
                   const n = Math.round(counter.val);
@@ -1745,7 +1747,7 @@
                     (useComma ? n.toLocaleString("en-US") : n) + suffix;
                 },
               },
-              0.16,
+              0.18,
             );
           });
         }
