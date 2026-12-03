@@ -17187,7 +17187,7 @@ figcaption {
   margin: 28px auto 0;
   max-width: 1100px;
   font-family: "Lora", Georgia, serif;
-  font-size: clamp(36px, 4.4vw, 72px);
+  font-size: clamp(28px, 3.65vw, 54px);
   line-height: 1.15;
   font-weight: 400;
   letter-spacing: -0.015em;
@@ -17197,6 +17197,7 @@ figcaption {
 
 .why_line {
   display: block;
+  white-space: nowrap;
   will-change: transform, opacity;
 }
 
@@ -17252,6 +17253,7 @@ figcaption {
 
   .why_line {
     display: inline;
+    white-space: normal;
   }
 }
 
@@ -18390,7 +18392,7 @@ figcaption {
 
 .projects_runway {
   position: relative;
-  height: 340vh;
+  height: 260vh;
 }
 
 .projects_stage {
