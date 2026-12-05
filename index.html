@@ -881,7 +881,6 @@
                   <figure class="why_shot"><img src="images/ananda-legacey-hd-gate.webp" loading="lazy" alt="The Legacey entrance gate" style="object-position: 70% 50%" /><figcaption class="label">The Legacey</figcaption></figure>
                   <figure class="why_shot"><img src="images/ananda-drizzle-lake-day.webp" loading="lazy" alt="The Drizzle seen across the lake" style="object-position: 50% 50%" /><figcaption class="label">The Drizzle</figcaption></figure>
                   <figure class="why_shot"><img src="images/ananda-legacey-hd-pool.webp" loading="lazy" alt="The Legacey poolside" style="object-position: 40% 50%" /><figcaption class="label">The Legacey</figcaption></figure>
-                  <div class="why_progress" aria-hidden="true"><span class="why_count">01</span><span class="why_bar"><span></span></span><span>04</span></div>
                 </div>
                 <div class="why_pillars">
                   <article class="why_card" tabindex="0" data-step="0">
@@ -962,9 +961,6 @@
             #studio .why_shot img { transform: scale(1.14); transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
             #studio .why_shot.is-on img { transform: scale(1); }
             #studio figcaption { position: absolute; left: 20px; top: 20px; padding: 8px 14px; border-radius: 99px; background: rgba(20, 50, 74, 0.78); color: #f6f1e7; }
-            #studio .why_progress { position: absolute; z-index: 2; left: 20px; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-radius: 99px; background: rgba(20, 50, 74, 0.78); color: #f6f1e7; font-variant-numeric: tabular-nums; }
-            #studio .why_bar { flex: 1; height: 2px; background: rgba(246, 241, 231, 0.25); }
-            #studio .why_bar span { display: block; height: 100%; background: #c8955a; transform-origin: 0 0; transform: scaleX(var(--why-p, 0)); }
             #studio .why_pillars { display: block; height: auto; margin: 0; }
             #studio .why_card { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 68vh; height: auto; padding: 32px 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
             #studio .why_card + .why_card { border-top: 1px solid var(--_lentel---color--border); }
@@ -1002,8 +998,6 @@
               var section = document.getElementById("studio");
               var cards = Array.prototype.slice.call(section.querySelectorAll(".why_card"));
               var shots = section.querySelectorAll(".why_shot");
-              var count = section.querySelector(".why_count");
-              var pillars = section.querySelector(".why_pillars");
               var queued = false;
               function update() {
                 queued = false;
@@ -1016,9 +1010,6 @@
                 });
                 cards.forEach(function (c, n) { c.classList.toggle("is-active", n === active); });
                 shots.forEach(function (s, n) { s.classList.toggle("is-on", n <= active); });
-                count.textContent = "0" + (active + 1);
-                var r = pillars.getBoundingClientRect();
-                section.style.setProperty("--why-p", Math.min(1, Math.max(0, (line - r.top) / r.height)).toFixed(4));
               }
               function request() {
                 if (!queued) { queued = true; window.requestAnimationFrame(update); }
