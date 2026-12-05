@@ -944,7 +944,10 @@
             </div>
           </div>
           <style>
-            #studio { overflow: clip; }
+            /* Smoke transition from the hero: keep its original size however tall this section is */
+            #studio .why_cloud-bridge { bottom: auto; height: calc(22vw + 690px); }
+            @media (max-width: 1050px) { #studio .why_cloud-bridge { height: calc(22vw + 935px); } }
+            @media (max-width: 767px) { #studio .why_cloud-bridge { height: calc(22vw + 1340px); } }
             #studio .why_stage { position: relative; z-index: 2; }
             #studio .why_head { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 88px); align-items: end; }
             #studio .why_intro { margin: 0; }
