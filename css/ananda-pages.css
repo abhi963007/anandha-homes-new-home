@@ -1458,3 +1458,39 @@ html.ap-js .ap_reveal.is-in {
     letter-spacing: 0.03em;
   }
 }
+
+/* Minimal hero: page name, small line beneath */
+.ap_title {
+  max-width: 18ch;
+  font-size: clamp(34px, 4.6vw, 76px);
+  letter-spacing: 0.06em;
+}
+
+.ap_title--sm {
+  max-width: 26ch;
+  font-size: clamp(24px, 3.2vw, 52px);
+  line-height: 1.12;
+}
+
+.ap_cap {
+  font-size: 1.18em;
+}
+
+.ap_hero-sub {
+  max-width: 44ch;
+  margin-top: clamp(12px, 1.4vw, 20px);
+  font-size: clamp(14px, 1.15vw, 18px);
+  letter-spacing: 0.04em;
+  color: rgba(255, 253, 248, 0.82);
+}
+
+.ap_hero--detail .ap_hero-inner {
+  display: flex;
+  grid-template-columns: none;
+}
+
+.ap_hero--detail .ap_hero-inner {
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
