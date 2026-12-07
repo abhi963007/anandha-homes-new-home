@@ -1494,3 +1494,25 @@ html.ap-js .ap_reveal.is-in {
   align-items: center;
   gap: 0;
 }
+
+/* Hero balance: bolder title, larger sub line set a little lower */
+.ap_title {
+  font-size: clamp(42px, 6vw, 100px);
+}
+
+.ap_title--sm {
+  font-size: clamp(28px, 3.8vw, 62px);
+}
+
+.ap_hero-sub {
+  max-width: 50ch;
+  margin-top: clamp(26px, 3.2vw, 46px);
+  font-size: clamp(17px, 1.6vw, 26px);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: rgba(255, 253, 248, 0.9);
+}
+
+.ap_hero-actions {
+  margin-top: clamp(26px, 3vw, 40px);
+}
