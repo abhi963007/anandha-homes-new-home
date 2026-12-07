@@ -75,7 +75,8 @@ html.ap-page body {
   isolation: isolate;
   display: flex;
   align-items: flex-end;
-  min-height: clamp(440px, 64vh, 660px);
+  min-height: 100vh;
+  min-height: 100svh;
   padding: clamp(150px, 17vw, 230px) max(var(--_lentel---spacing--gutter), 20px)
     clamp(44px, 5.5vw, 84px);
   background: var(--_lentel---color--dark);
@@ -84,7 +85,8 @@ html.ap-page body {
 }
 
 .ap_hero--short {
-  min-height: clamp(360px, 46vh, 480px);
+  min-height: 100vh;
+  min-height: 100svh;
 }
 
 .ap_hero-media {
