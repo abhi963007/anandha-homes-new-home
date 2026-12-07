@@ -1,0 +1,50 @@
+      :root {
+        --font-brand: "Jost", Futura, sans-serif;
+        --_lentel---font-family--body: "Lora", Georgia, serif;
+        --_lentel---font-family--display: "Lora", Georgia, serif;
+        --_lentel---font-size--display: clamp(44px, 6.8vw, 112px);
+        --_lentel---font-size--h1: clamp(38px, 5.4vw, 88px);
+        --_lentel---font-size--h2: clamp(32px, 4.4vw, 68px);
+        --_lentel---font-size--h3: clamp(26px, 3.4vw, 52px);
+        --_lentel---font-size--h4: clamp(22px, 2.5vw, 38px);
+        --_lentel---font-size--h5: clamp(19px, 1.6vw, 25px);
+        --_lentel---font-size--body: clamp(15px, 1.05vw, 17px);
+        --_lentel---line-height--display: 1.06;
+        --_lentel---line-height--tight: 1.08;
+        --_lentel---line-height--heading: 1.14;
+        --_lentel---line-height--snug: 1.28;
+        --_lentel---line-height--body: 1.6;
+        --_lentel---letter-spacing--tight: -0.015em;
+        --_lentel---letter-spacing--sans-tight: -0.015em;
+        --_lentel---letter-spacing--label: 0.12em;
+      }
+
+      /* Per-section Lora spacing & Hero brand lockup */
+      .home_hero-title {
+        text-align: center;
+        line-height: 1;
+      }
+      .home_hero-eyebrow {
+        margin-bottom: 24px;
+      }
+      .why_metric-value {
+        line-height: 1.08;
+      }
+      .why_card-title {
+        min-height: 2.6em;
+        line-height: 1.28;
+      }
+      .home_step-number {
+        line-height: 1.05;
+      }
+      .homek_orbit-heading {
+        line-height: 1.12;
+      }
+      .homek_logo-vantor,
+      .homek_logo-tessa,
+      .homek_logo-ibex {
+        letter-spacing: -0.01em;
+      }
+      .button {
+        line-height: 1.1;
+      }

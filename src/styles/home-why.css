@@ -1,0 +1,51 @@
+            /* Smoke transition from the hero: keep its original size however tall this section is */
+            #studio .why_cloud-bridge { bottom: auto; height: calc(22vw + 690px); }
+            @media (max-width: 1050px) { #studio .why_cloud-bridge { height: calc(22vw + 935px); } }
+            @media (max-width: 767px) { #studio .why_cloud-bridge { height: calc(22vw + 1340px); } }
+            #studio .why_stage { position: relative; z-index: 2; }
+            #studio .why_head { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(24px, 5vw, 88px); align-items: end; }
+            #studio .why_intro { margin: 0; }
+            #studio .why_metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: clamp(24px, 5vh, 52px); border-block: 1px solid var(--_lentel---color--border); }
+            #studio .why_metric { border: 0; padding: 22px 20px; }
+            #studio .why_metric + .why_metric { border-left: 1px solid var(--_lentel---color--border); }
+            #studio .why_metric:first-child { padding-left: 0; }
+            #studio .why_journey { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(32px, 6vw, 104px); align-items: start; margin-top: clamp(32px, 6vh, 72px); }
+            #studio .why_visual { position: sticky; top: 118px; height: calc(100vh - 146px); min-height: 380px; border-radius: 28px; overflow: hidden; background: #14324a; }
+            #studio figure { margin: 0; }
+            #studio .why_shot { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 0.95s cubic-bezier(0.76, 0, 0.24, 1); }
+            #studio .why_shot.is-on { clip-path: inset(0); }
+            #studio .why_shot img, #studio .why_card-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+            #studio .why_shot img { transform: scale(1.14); transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1); }
+            #studio .why_shot.is-on img { transform: scale(1); }
+            #studio figcaption { position: absolute; left: 20px; top: 20px; padding: 8px 14px; border-radius: 99px; background: rgba(20, 50, 74, 0.78); color: #f6f1e7; }
+            #studio .why_pillars { display: block; height: auto; margin: 0; }
+            #studio .why_card { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 68vh; height: auto; padding: 32px 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+            #studio .why_card + .why_card { border-top: 1px solid var(--_lentel---color--border); }
+            #studio .why_card > :not(figure) { transition: opacity 0.5s ease, translate 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+            #studio .why_card:not(.is-active) > :not(figure) { opacity: 0.28; translate: 0 14px; }
+            #studio .why_card-photo { display: none; }
+            #studio .why_card-icon { width: 58px; height: 58px; margin-bottom: 28px; fill: none; stroke: #c8955a; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+            #studio .why_card-icon path { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+            #studio .why_card.is-active .why_card-icon path { animation: why-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) both; }
+            @keyframes why-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+            #studio .why_card-head { justify-content: flex-start; gap: 14px; margin-bottom: 16px; }
+            #studio .why_card-title { min-height: 0; margin: 0 0 14px; font-size: clamp(28px, 3.2vw, 48px); line-height: 1.12; }
+            #studio .why_card-desc { max-width: 36ch; font-size: clamp(16px, 1.25vw, 19px); }
+            @media (max-width: 991px) {
+              #studio .why_journey { display: block; }
+              #studio .why_visual { display: none; }
+              #studio .why_card { min-height: 0; padding: 36px 0; }
+              #studio .why_card:not(.is-active) > :not(figure) { opacity: 1; translate: none; }
+              #studio .why_card-photo { display: block; position: relative; aspect-ratio: 4 / 3; margin-bottom: 26px; border-radius: 20px; overflow: hidden; clip-path: inset(18% 0 0 0 round 20px); transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+              #studio .why_card.is-seen .why_card-photo { clip-path: inset(0 round 20px); }
+              #studio .why_card-icon { width: 44px; height: 44px; margin-bottom: 18px; }
+            }
+            @media (max-width: 767px) {
+              #studio .why_head { grid-template-columns: 1fr; gap: 14px; }
+              #studio .why_metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+              #studio .why_metric:nth-child(odd) { padding-left: 0; border-left: 0; }
+              #studio .why_metric:nth-child(n + 3) { border-top: 1px solid var(--_lentel---color--border); }
+            }
+            @media (prefers-reduced-motion: reduce) {
+              #studio * { transition: none !important; animation: none !important; }
+            }

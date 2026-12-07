@@ -1,0 +1,15 @@
+          <div className="menu_footer label">
+            <div className="menu_socials">
+              <a href="https://www.facebook.com/AnandaHomesHyderabad/" target="_blank" rel="noopener noreferrer" className="menu_mail">
+                Facebook
+              </a>
+              {" "}
+              <a href="https://www.instagram.com/ananda_homes_hyderabad/" target="_blank" rel="noopener noreferrer" className="menu_mail">
+                Instagram
+              </a>
+              {" "}
+              <a href="https://www.youtube.com/@Anandahomesofficial" target="_blank" rel="noopener noreferrer" className="menu_mail">
+                YouTube
+              </a>
+            </div>
+          </div>

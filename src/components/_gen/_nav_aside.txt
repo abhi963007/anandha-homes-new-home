@@ -1,0 +1,53 @@
+            <div className="menu_aside">
+              <Link className="menu_feature" to="/projects">
+                <img src="/images/ananda-legacey-3.webp" loading="lazy" alt="The Legacey by Ananda Homes in Manikonda, Hyderabad" className="menu_feature-img" />
+                <div className="menu_feature-overlay">
+                  <span className="label menu_feature-tag">
+                    Flagship Community
+                  </span>
+                  <p className="menu_feature-title">
+                    The Legacey · Manikonda
+                  </p>
+                  <p className="menu_feature-meta">
+                    18.1 Acres · G+22 · 2, 2.5 & 3 BHK
+                  </p>
+                </div>
+              </Link>
+              <div className="menu_details">
+                <div className="menu_office">
+                  <p className="label menu_office-label">
+                    Kokapet Office
+                  </p>
+                  <p className="menu_text">
+                    Dev n Dev Layout, Plot No.17 & 18
+                    <br />
+                    Beside Allu Studios, Hyderabad 500075
+                  </p>
+                </div>
+                <div className="menu_office">
+                  <p className="label menu_office-label">
+                    Flagship
+                  </p>
+                  <p className="menu_text">
+                    The Legacey, Manikonda
+                    <br />
+                    The Sky 49, Osman Nagar / Tellapur
+                  </p>
+                </div>
+              </div>
+              <div className="menu_actions">
+                <Link className="menu_cta" to="/contact">
+                  <span>
+                    Schedule a visit
+                  </span>
+                  {" "}
+                  <span aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+                {" "}
+                <a href="https://anandahomes.co.in" target="_blank" rel="noopener noreferrer" className="menu_mail">
+                  anandahomes.co.in ↗
+                </a>
+              </div>
+            </div>

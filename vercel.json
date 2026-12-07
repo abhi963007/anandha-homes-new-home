@@ -1,0 +1,176 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about.html",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/projects.html",
+      "destination": "/projects",
+      "permanent": true
+    },
+    {
+      "source": "/blog.html",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/terms.html",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/privacy.html",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/drizzle.html",
+      "destination": "/projects/drizzle",
+      "permanent": true
+    },
+    {
+      "source": "/ozone-heights.html",
+      "destination": "/projects/ozone-heights",
+      "permanent": true
+    },
+    {
+      "source": "/bayhills.html",
+      "destination": "/projects/bayhills",
+      "permanent": true
+    },
+    {
+      "source": "/vinewood.html",
+      "destination": "/projects/vinewood",
+      "permanent": true
+    },
+    {
+      "source": "/pine-tree.html",
+      "destination": "/projects/pine-tree",
+      "permanent": true
+    },
+    {
+      "source": "/grasshopper.html",
+      "destination": "/projects/grasshopper",
+      "permanent": true
+    },
+    {
+      "source": "/springdale.html",
+      "destination": "/projects/springdale",
+      "permanent": true
+    },
+    {
+      "source": "/lilly.html",
+      "destination": "/projects/lilly",
+      "permanent": true
+    },
+    {
+      "source": "/butterfly.html",
+      "destination": "/projects/butterfly",
+      "permanent": true
+    },
+    {
+      "source": "/palm-spring.html",
+      "destination": "/projects/palm-spring",
+      "permanent": true
+    },
+    {
+      "source": "/eucalyptus.html",
+      "destination": "/projects/eucalyptus",
+      "permanent": true
+    },
+    {
+      "source": "/florina.html",
+      "destination": "/projects/florina",
+      "permanent": true
+    },
+    {
+      "source": "/oak-tree.html",
+      "destination": "/projects/oak-tree",
+      "permanent": true
+    },
+    {
+      "source": "/huma-enclave.html",
+      "destination": "/projects/huma-enclave",
+      "permanent": true
+    },
+    {
+      "source": "/urbansdale.html",
+      "destination": "/projects/urbansdale",
+      "permanent": true
+    },
+    {
+      "source": "/poetree.html",
+      "destination": "/projects/poetree",
+      "permanent": true
+    },
+    {
+      "source": "/blog-:slug.html",
+      "destination": "/blog/:slug",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/(images|videos)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    },
+    {
+      "source": "/(sitemap.xml|robots.txt|llms.txt)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        }
+      ]
+    }
+  ]
+}

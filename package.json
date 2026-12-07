@@ -1,0 +1,31 @@
+{
+  "name": "ananda-homes",
+  "version": "1.0.0",
+  "description": "Ananda Homes website (React + Vite)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:client": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhi963007/anandha-homes-new-home.git"
+  },
+  "bugs": {
+    "url": "https://github.com/abhi963007/anandha-homes-new-home/issues"
+  },
+  "homepage": "https://github.com/abhi963007/anandha-homes-new-home#readme",
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  },
+  "private": true,
+  "type": "module"
+}

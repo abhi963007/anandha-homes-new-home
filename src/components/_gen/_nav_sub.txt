@@ -1,0 +1,21 @@
+            <div className="menu_sublinks" style={{ display: "flex", flexWrap: "wrap", gap: "8px", padding: "4px 0 10px 36px" }}>
+              <Link className="menu_mail" style={{ fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", opacity: ".82" }} to="/projects#ongoing">
+                Ongoing
+              </Link>
+              {" "}
+              <span aria-hidden="true" style={{ opacity: ".35" }}>
+                ·
+              </span>
+              {" "}
+              <Link className="menu_mail" style={{ fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", opacity: ".82" }} to="/projects#completed">
+                Completed
+              </Link>
+              {" "}
+              <span aria-hidden="true" style={{ opacity: ".35" }}>
+                ·
+              </span>
+              {" "}
+              <a href="https://anandahomes.co.in" target="_blank" rel="noopener noreferrer" className="menu_mail" style={{ fontSize: "11px", letterSpacing: ".1em", textTransform: "uppercase", opacity: ".82" }}>
+                Upcoming ↗
+              </a>
+            </div>
