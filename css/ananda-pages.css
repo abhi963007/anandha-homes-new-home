@@ -17,7 +17,8 @@
   --_lentel---font-size--body: clamp(15px, 1.05vw, 17px);
   --_lentel---line-height--body: 1.6;
   --_lentel---letter-spacing--label: 0.12em;
-  --ap-max: 1240px;
+  --ap-max: 1680px;
+  --ap-pad: clamp(20px, 2.6vw, 44px);
   --ap-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --ap-line: rgba(34, 32, 28, 0.16);
   --ap-card: #fffdf8;
@@ -1243,4 +1244,217 @@ html.ap-js .ap_reveal.is-in {
 .ap_grid[hidden],
 .ap_pcard[hidden] {
   display: none !important;
+}
+
+/* ==========================================================================
+   Layout v2 — edge-to-edge like the home page, centred hero & section heads,
+   Ananda Homes brand font (Jost) on hero titles, optional hero video.
+   ========================================================================== */
+
+.ap_section,
+.ap_hero {
+  padding-left: var(--ap-pad);
+  padding-right: var(--ap-pad);
+}
+
+/* Hero: full screen, centred */
+.ap_hero {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: clamp(110px, 12vw, 160px);
+  padding-bottom: clamp(60px, 8vw, 110px);
+}
+
+.ap_hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.ap_hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ap_hero--detail .ap_hero-media img {
+  filter: none;
+  transform: none;
+}
+
+.ap_hero::after {
+  background:
+    radial-gradient(
+      70% 60% at 50% 50%,
+      rgba(14, 13, 11, 0.28) 0%,
+      rgba(14, 13, 11, 0) 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(14, 13, 11, 0.62) 0%,
+      rgba(14, 13, 11, 0.38) 45%,
+      rgba(14, 13, 11, 0.82) 100%
+    );
+}
+
+.ap_title {
+  max-width: 16ch;
+  margin: 0;
+  font-family: var(--font-brand);
+  font-weight: 600;
+  font-size: clamp(40px, 7.2vw, 118px);
+  line-height: 1.02;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
+}
+
+.ap_title--sm {
+  max-width: 22ch;
+  font-size: clamp(30px, 4.6vw, 76px);
+  line-height: 1.08;
+}
+
+.ap_cap {
+  font-size: 1.22em;
+  line-height: 0.9;
+}
+
+.ap_hero-sub {
+  max-width: 52ch;
+  margin: clamp(18px, 2vw, 28px) auto 0;
+  font-size: clamp(16px, 1.35vw, 21px);
+}
+
+.ap_hero-actions {
+  justify-content: center;
+}
+
+/* Section heads centred */
+.ap_head {
+  display: block;
+  max-width: 980px;
+  margin: 0 auto clamp(36px, 4.5vw, 64px);
+  text-align: center;
+}
+
+.ap_head .ap_h2 {
+  max-width: 22ch;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ap_head .ap_lead {
+  margin: 20px auto 0;
+  max-width: 62ch;
+}
+
+.ap_lead {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ap_filters {
+  justify-content: center;
+}
+
+.ap_group-title {
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 0;
+  text-align: center;
+}
+
+.ap_group-title h2 {
+  font-size: var(--_lentel---font-size--h3);
+}
+
+/* Overview + sheet card: single centred column */
+.ap_two {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+  gap: clamp(28px, 4vw, 56px);
+}
+
+.ap_two > * {
+  width: 100%;
+  max-width: 880px;
+}
+
+.ap_two .ap_h2 {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ap_two .ap_hero-actions {
+  justify-content: center;
+}
+
+/* Spec strips and metrics stay full width; centre their text */
+.ap_spec,
+.ap_metric {
+  text-align: center;
+  align-items: center;
+}
+
+/* CTA band centred */
+.ap_cta {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+
+.ap_cta h2,
+.ap_cta p {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 24ch;
+}
+
+.ap_cta p {
+  max-width: 52ch;
+}
+
+.ap_cta-actions {
+  justify-content: center;
+}
+
+/* Contact: list + form side by side, edge to edge */
+.ap_contact {
+  grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+}
+
+.ap_info {
+  margin-top: 0;
+}
+
+.ap_pager,
+.ap_article {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ap_group-title:first-of-type {
+  margin-top: 0;
+}
+
+@media screen and (max-width: 991px) {
+  .ap_contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 560px) {
+  .ap_title {
+    letter-spacing: 0.03em;
+  }
 }
