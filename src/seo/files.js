@@ -12,6 +12,7 @@ export function allRoutes(buildDate) {
     ["/about", PAGE_META.about, 0.8, "monthly"],
     ["/projects", PAGE_META.projects, 0.9, "weekly"],
     ["/blog", PAGE_META.blog, 0.7, "weekly"],
+    ["/channel-partner", PAGE_META.channelPartner, 0.7, "monthly"],
     ["/contact", PAGE_META.contact, 0.8, "yearly"],
     ["/faq", PAGE_META.faq, 0.6, "monthly"],
     ["/terms", PAGE_META.terms, 0.2, "yearly"],
@@ -106,6 +107,7 @@ export function buildLlms() {
 - [About Us](${abs("/about")}): Vision, mission, milestones and the team's approach
 - [Projects](${abs("/projects")}): Ongoing and completed communities in Hyderabad
 - [Blog & Updates](${abs("/blog")}): Manikonda real estate market notes and project spotlights
+- [Channel Partner](${abs("/channel-partner")}): Partner programme for RERA-registered agents: benefits, process, eligibility and application
 - [FAQ](${abs("/faq")}): Short answers about projects, RERA, home sizes and site visits
 - [Contact](${abs("/contact")}): Office address, phone, email and enquiry form
 

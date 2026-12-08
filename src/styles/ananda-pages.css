@@ -1535,3 +1535,8 @@ html.ap-js .ap_reveal.is-in {
 .ap_crumbs--page li[aria-current="page"] {
   color: var(--ap-ink);
 }
+
+/* Channel partner FAQ list */
+.ap_prose .ap_faq-item { margin: 0 0 28px; }
+.ap_prose .ap_faq-item h3 { font-size: 20px; line-height: 1.3; margin: 0 0 8px; }
+.ap_prose .ap_faq-item p { margin: 0; }

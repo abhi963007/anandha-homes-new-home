@@ -41,6 +41,11 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link className="ah_footer-link" to="/channel-partner">
+                    Channel Partner
+                  </Link>
+                </li>
+                <li>
                   <Link className="ah_footer-link" to="/faq">
                     FAQ
                   </Link>

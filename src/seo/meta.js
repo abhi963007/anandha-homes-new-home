@@ -1,9 +1,11 @@
 import { BRAND, DEFAULT_IMAGE } from "./config";
 import { FAQS } from "../data/faq";
+import { CP_FAQS } from "../data/channelPartner";
 import {
   aboutSchemas,
   blogSchemas,
   breadcrumbs,
+  channelPartnerSchemas,
   contactSchemas,
   faqSchemas,
   homeSchemas,
@@ -74,6 +76,14 @@ const raw = {
     path: "/contact",
     image: "ananda-legacey-hd-gate.webp",
   },
+  channelPartner: {
+    title: `Channel Partner Programme | ${BRAND}, Hyderabad`,
+    description:
+      "Become an Ananda Homes channel partner: RERA-compliant gated communities in Manikonda, Narsingi and Tellapur, clear lead rules and written brokerage terms.",
+    keywords: [...BASE_KEYWORDS, "channel partner Hyderabad", "real estate channel partner program", "Ananda Homes channel partner", "become a real estate channel partner", "builder channel partner Hyderabad", "RERA agent Hyderabad"],
+    path: "/channel-partner",
+    image: "ananda-drizzle-lake-dusk.webp",
+  },
   faq: {
     title: `FAQs | Buying a Home with ${BRAND}, Hyderabad`,
     description:
@@ -104,6 +114,7 @@ export const PAGE_META = {
   projects: finish(raw.projects, [{ name: "Projects", path: "/projects" }], projectsSchemas(raw.projects)),
   blog: finish(raw.blog, [{ name: "Blog", path: "/blog" }], blogSchemas(raw.blog)),
   contact: finish(raw.contact, [{ name: "Contact Us", path: "/contact" }], contactSchemas(raw.contact)),
+  channelPartner: finish(raw.channelPartner, [{ name: "Channel Partner", path: "/channel-partner" }], channelPartnerSchemas(raw.channelPartner, CP_FAQS)),
   faq: finish(raw.faq, [{ name: "FAQ", path: "/faq" }], faqSchemas(raw.faq, FAQS)),
   terms: finish(raw.terms, [{ name: "Terms & Conditions", path: "/terms" }], legalSchemas("/terms", raw.terms)),
   privacy: finish(raw.privacy, [{ name: "Privacy Policy", path: "/privacy" }], legalSchemas("/privacy", raw.privacy)),

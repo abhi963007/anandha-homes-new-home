@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Splash from "../components/home/Splash";
@@ -6,6 +7,8 @@ import Why from "../components/home/Why";
 import Work from "../components/home/Work";
 import News from "../components/home/News";
 import { ProjectModalProvider } from "../components/home/ProjectModal";
+import { initInteractions } from "../lib/ix";
+import { HOME_INTERACTIONS } from "../data/ix";
 import useScopedStyle from "../hooks/useScopedStyle";
 import useSeo from "../seo/head";
 import { PAGE_META } from "../seo/meta";
@@ -18,6 +21,19 @@ const HOME_CSS = [splashCss, overridesCss, whyCss].join("\n");
 export default function Home() {
   useScopedStyle(HOME_CSS, "home");
   useSeo(PAGE_META.home);
+
+  /* Webflow-authored scroll/load interactions of the home page (scattered photos, hero fog, captions…).
+     Registered after the sections have mounted, like the Webflow runtime did once the page was ready. */
+  useEffect(() => {
+    let stop = () => {};
+    const timer = window.setTimeout(() => {
+      stop = initInteractions(HOME_INTERACTIONS);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      stop();
+    };
+  }, []);
 
   return (
     <ProjectModalProvider>

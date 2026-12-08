@@ -8,6 +8,7 @@ import ProjectDetail from "./pages/ProjectDetail";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Contact from "./pages/Contact";
+import ChannelPartner from "./pages/ChannelPartner";
 import Faq from "./pages/Faq";
 import Legal from "./pages/Legal";
 import NotFound from "./pages/NotFound";
@@ -41,6 +42,7 @@ export default function App() {
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/channel-partner" element={<ChannelPartner />} />
         <Route path="/faq" element={<Faq />} />
         <Route path="/terms" element={<Legal kind="terms" />} />
         <Route path="/privacy" element={<Legal kind="privacy" />} />

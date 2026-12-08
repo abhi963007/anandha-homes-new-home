@@ -202,6 +202,26 @@ export const contactSchemas = (meta) => [
   webPage("ContactPage", { path: "/contact", name: meta.title, description: meta.description, image: meta.image }),
 ];
 
+export const channelPartnerSchemas = (meta, faqs) => [
+  organization(),
+  webPage("WebPage", {
+    path: "/channel-partner",
+    name: meta.title,
+    description: meta.description,
+    image: meta.image,
+    extra: {
+      mainEntity: {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    },
+  }),
+];
+
 export const legalSchemas = (path, meta) => [
   webPage("WebPage", { path, name: meta.title, description: meta.description, image: meta.image }),
 ];
