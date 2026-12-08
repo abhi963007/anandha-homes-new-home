@@ -153,16 +153,17 @@ export default function ChannelPartner() {
               Real estate agents who facilitate sales in a registered project must hold a RERA agent registration. Keep these ready for a quick empanelment.
             </p>
           </div>
-          <div className="ap_prose ap_reveal">
-            <ul>
-              {CP_REQUIREMENTS.map((r) => (
-                <li key={r}>{r}</li>
-              ))}
-            </ul>
-            <p className="ap_note">
-              Commission rates and payout timelines are project-specific and are shared with you during empanelment, not on this page.
-            </p>
-          </div>
+          <ul className="ap_checklist ap_reveal">
+            {CP_REQUIREMENTS.map((r) => (
+              <li key={r}>
+                <span aria-hidden="true">✓</span>
+                {r}
+              </li>
+            ))}
+          </ul>
+          <p className="ap_checklist-note ap_reveal">
+            Commission rates and payout timelines are project-specific and are shared with you during empanelment, not on this page.
+          </p>
         </div>
       </section>
 

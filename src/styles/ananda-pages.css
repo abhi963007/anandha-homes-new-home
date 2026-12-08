@@ -1540,3 +1540,10 @@ html.ap-js .ap_reveal.is-in {
 .ap_prose .ap_faq-item { margin: 0 0 28px; }
 .ap_prose .ap_faq-item h3 { font-size: 20px; line-height: 1.3; margin: 0 0 8px; }
 .ap_prose .ap_faq-item p { margin: 0; }
+
+/* Channel partner eligibility checklist */
+.ap_checklist { list-style: none; margin: 0 auto; padding: 0; max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.ap_checklist li { display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; background: #fbf8f2; border-radius: 16px; font-size: 16px; line-height: 1.5; text-align: left; }
+.ap_checklist li span { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #3a3a36; color: #fff; display: grid; place-items: center; font-size: 13px; margin-top: 1px; }
+.ap_checklist-note { text-align: center; font-size: 14px; opacity: .75; margin: 26px auto 0; max-width: 640px; }
+@media (max-width: 767px) { .ap_checklist { grid-template-columns: 1fr; } }
