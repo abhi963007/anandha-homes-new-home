@@ -14,6 +14,7 @@ const IDLE_STATUS = "Your email app opens with the application filled in, addres
 export default function ChannelPartner() {
   const formRef = useRef(null);
   const [status, setStatus] = useState(IDLE_STATUS);
+  const [openFaq, setOpenFaq] = useState(0);
 
   const onSubmit = (event) => {
     event.preventDefault();
@@ -255,24 +256,35 @@ export default function ChannelPartner() {
         </div>
       </section>
 
-      <section className="ap_section">
-        <div className="ap_container">
-          <div className="ap_head ap_reveal">
-            <div>
-              <p className="ap_eyebrow">Questions</p>
-              <h2 className="ap_h2">Channel partner FAQs.</h2>
-            </div>
-          </div>
-          <div className="ap_prose ap_reveal">
-            {CP_FAQS.map((f) => (
-              <div className="ap_faq-item" key={f.q}>
-                <h3>{f.q}</h3>
-                <p>{f.a}</p>
-              </div>
-            ))}
-            <p>
-              Looking to buy a home instead? See our <Link to="/projects">projects</Link> or <Link to="/contact">contact the sales team</Link>.
+      <section className="ap_section" id="faq">
+        <div className="ap_container ap_faq">
+          <div className="ap_faq-aside ap_reveal">
+            <p className="ap_eyebrow">Questions</p>
+            <h2 className="ap_h2">Channel partner FAQs.</h2>
+            <p className="ap_lead">
+              Everything partners ask before joining. Need something else? <Link to="/contact">Talk to our team</Link>.
             </p>
+          </div>
+          <div className="ap_faq-list ap_reveal">
+            {CP_FAQS.map((f, i) => {
+              const isOpen = openFaq === i;
+              return (
+                <div className={"ap_faq-item" + (isOpen ? " is-open" : "")} key={f.q}>
+                  <h3>
+                    <button type="button" id={`cp-faq-q${i}`} aria-expanded={isOpen} aria-controls={`cp-faq-a${i}`} onClick={() => setOpenFaq(isOpen ? -1 : i)}>
+                      <span className="ap_faq-num">{String(i + 1).padStart(2, "0")}</span>
+                      <span className="ap_faq-q">{f.q}</span>
+                      <span className="ap_faq-icon" aria-hidden="true"></span>
+                    </button>
+                  </h3>
+                  <div className="ap_faq-panel" id={`cp-faq-a${i}`} role="region" aria-labelledby={`cp-faq-q${i}`}>
+                    <div>
+                      <p>{f.a}</p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
