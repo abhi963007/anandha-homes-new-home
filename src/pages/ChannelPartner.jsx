@@ -177,7 +177,7 @@ export default function ChannelPartner() {
             <p className="ap_lead">Tell us about your business. Our team will verify your details and get back to you with the next steps.</p>
           </div>
         </div>
-        <div className="ap_container ap_contact">
+        <div className="ap_container ap_contact ap_contact--fill">
           <div className="ap_reveal">
             <ul className="ap_info">
               <li>

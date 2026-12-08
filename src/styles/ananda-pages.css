@@ -1547,3 +1547,11 @@ html.ap-js .ap_reveal.is-in {
 .ap_checklist li span { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #3a3a36; color: #fff; display: grid; place-items: center; font-size: 13px; margin-top: 1px; }
 .ap_checklist-note { text-align: center; font-size: 14px; opacity: .75; margin: 26px auto 0; max-width: 640px; }
 @media (max-width: 767px) { .ap_checklist { grid-template-columns: 1fr; } }
+
+/* Channel partner apply: left info column stretches so both columns end on the same line as the form */
+@media (min-width: 992px) {
+  .ap_contact--fill { align-items: stretch; }
+  .ap_contact--fill > div:first-child { display: flex; }
+  .ap_contact--fill .ap_info { flex: 1; grid-auto-rows: 1fr; align-content: stretch; }
+  .ap_contact--fill .ap_info li { display: flex; flex-direction: column; justify-content: center; }
+}
