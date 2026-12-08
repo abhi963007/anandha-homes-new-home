@@ -66,7 +66,7 @@ export default function Contact() {
             </div>
           </div>
         </div>
-        <div className="ap_container ap_contact">
+        <div className="ap_container ap_contact ap_contact--fill">
           <div className="ap_reveal">
             <ul className="ap_info">
               <li>
