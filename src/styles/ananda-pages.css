@@ -1580,3 +1580,41 @@ html.ap-js .ap_reveal.is-in {
   .ap_faq-item button { grid-template-columns: 34px minmax(0, 1fr) 28px; padding: 20px 0; }
   .ap_faq-panel p { padding: 0 8px 22px 46px; }
 }
+
+/* Editorial hero: small line above, page name very large along the bottom edge (serif, centred) */
+.ap_hero:not(.ap_hero--detail) {
+  align-items: flex-end;
+  padding-top: clamp(110px, 12vw, 160px);
+  padding-bottom: clamp(36px, 4.4vw, 68px);
+}
+.ap_hero:not(.ap_hero--detail) .ap_hero-inner { width: 100%; max-width: none; }
+.ap_hero:not(.ap_hero--detail) .ap_hero-sub {
+  order: 1;
+  max-width: 62ch;
+  margin: 0 auto clamp(6px, 1vw, 16px);
+  font-family: var(--_lentel---font-family--display);
+  font-size: clamp(16px, 1.55vw, 24px);
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  color: rgba(255, 253, 248, 0.92);
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+}
+.ap_hero:not(.ap_hero--detail) .ap_title {
+  order: 2;
+  max-width: none;
+  font-family: var(--_lentel---font-family--display);
+  font-weight: 400;
+  font-size: clamp(40px, 7.4vw, 128px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+.ap_hero:not(.ap_hero--detail) .ap_title--short { font-size: clamp(48px, 13vw, 220px); }
+.ap_hero:not(.ap_hero--detail) .ap_title--sm { font-size: clamp(28px, 4.6vw, 76px); line-height: 1.08; }
+.ap_hero:not(.ap_hero--detail) .ap_cap { font-size: 1em; line-height: inherit; }
+.ap_hero:not(.ap_hero--detail) .ap_hero-actions { order: 3; margin-top: clamp(20px, 2.4vw, 32px); }
+@media (max-width: 767px) {
+  .ap_hero:not(.ap_hero--detail) .ap_title { font-size: clamp(34px, 11vw, 60px); }
+  .ap_hero:not(.ap_hero--detail) .ap_title--short { font-size: clamp(44px, 15vw, 72px); }
+  .ap_hero:not(.ap_hero--detail) .ap_title--sm { font-size: clamp(26px, 8vw, 40px); }
+}

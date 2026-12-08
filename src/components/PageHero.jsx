@@ -30,7 +30,7 @@ export default function PageHero({ title, sub, img, alt, vslug, small, plain, de
         </figure>
       )}
       <div className="ap_hero-inner">
-        <h1 className={"ap_title" + (small ? " ap_title--sm" : "")}>
+        <h1 className={"ap_title" + (small ? " ap_title--sm" : title.length <= 9 ? " ap_title--short" : title.length <= 16 ? " ap_title--mid" : "")}>
           <TitleLockup text={title} />
         </h1>
         {sub ? <p className="ap_hero-sub">{sub}</p> : null}
