@@ -1,5 +1,6 @@
 /* News & updates shown on the home page (and in the pop-up when opened). */
 export const NEWS = [
+  /* Hidden per client review (film production blog) – kept here so it can be restored if needed.
   {
     "ariaLabel": "Read update: Ananda Group Launches Film Production Venture in Hyderabad",
     "title": "Ananda Group Launches Film Production Venture in Hyderabad",
@@ -19,6 +20,7 @@ export const NEWS = [
       "specs": "Film Production Venture|Kokapet Headquarters|Creative Expansion|Ananda Group"
     }
   },
+  */
   {
     "ariaLabel": "Read update: Construction Progress Across Legacy, Drizzle and Sky 49",
     "title": "Construction Progress Across Legacy, Drizzle & Sky 49",

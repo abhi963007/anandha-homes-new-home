@@ -48,3 +48,44 @@
       .button {
         line-height: 1.1;
       }
+
+      /* Hero: clean visuals only, project name in the bottom-left corner */
+      .home_hero-content {
+        align-items: flex-start;
+        text-align: left;
+        pointer-events: none;
+      }
+      .home_hero-sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+      .home_hero-project {
+        margin: 0 0 0 clamp(8px, 1.5vw, 24px);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .home_hero-project::before {
+        content: "";
+        width: 34px;
+        height: 1px;
+        background: #c8955a;
+      }
+      .home_hero-project-name {
+        font-family: var(--font-brand, "Jost", Futura, sans-serif);
+        font-size: clamp(15px, 1.35vw, 20px);
+        font-weight: 500;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: #fffdf8;
+      }
+      @media (max-width: 767px) {
+        .home_hero-project::before { width: 24px; }
+      }

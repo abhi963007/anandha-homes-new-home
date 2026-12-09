@@ -26,25 +26,9 @@ export default function Hero() {
       requestAnimationFrame(() => ScrollTrigger.refresh());
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
-      const eyebrow = document.querySelector(".home_hero-eyebrow");
-      const lines = document.querySelectorAll(".home_hero-line");
-      const desc = document.querySelector(".home_hero-desc");
-      const links = document.querySelector(".home_hero-links");
-      if (eyebrow) {
-        gsap.fromTo(eyebrow, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out", overwrite: true });
-      }
-      if (lines.length) {
-        gsap.fromTo(
-          lines,
-          { opacity: 0, y: "100%" },
-          { opacity: 1, y: "0%", duration: 0.9, stagger: 0.1, delay: 0.08, ease: "power3.out", overwrite: true },
-        );
-      }
-      if (desc) {
-        gsap.fromTo(desc, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.75, delay: 0.25, ease: "power3.out", overwrite: true });
-      }
-      if (links) {
-        gsap.fromTo(links, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, delay: 0.35, ease: "power3.out", overwrite: true });
+      const label = document.querySelector(".home_hero-project");
+      if (label) {
+        gsap.fromTo(label, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.2, ease: "power3.out", overwrite: true });
       }
     };
 
@@ -94,53 +78,11 @@ export default function Hero() {
         <div className="home_hero-veil">
         </div>
         <div className="home_hero-content">
-          <div className="home_hero-inner">
-            <p className="label home_hero-eyebrow">
-              Hyderabad Real Estate • Est. 2007
-            </p>
-            <h1 className="home_hero-title">
-              <span className="home_line-mask">
-                <span className="home_hero-line">
-                  <svg className="brand-lockup" viewBox="0 0 880 268" role="img" aria-label="Ananda Homes — luxury apartments and gated communities in Hyderabad">
-                    <text x="30" y="170" fontWeight="600" textLength="798" lengthAdjust="spacing">
-                      <tspan fontSize="200">
-                        A
-                      </tspan>
-                      <tspan fontSize="156">
-                        NAND
-                      </tspan>
-                      <tspan fontSize="200">
-                        A
-                      </tspan>
-                    </text>
-                    <text x="278" y="255" fontSize="79" fontWeight="500" textLength="302" lengthAdjust="spacing">
-                      HOMES
-                    </text>
-                  </svg>
-                </span>
-              </span>
-            </h1>
-            <p className="home_hero-desc">
-              Because Just a House wasn’t an option. Experience modern high-rise gated living at The Legacey in Manikonda and The Sky 49 in Osman Nagar.
-            </p>
-            <div className="home_hero-links">
-              <a data-wf--button--variant="primary" href="#projects" className="button">
-                <div className="button_text">
-                  Explore projects
-                </div>
-              </a>
-              <a data-wf--button--variant="primary" href="#" className="button">
-                <div className="button_text">
-                  Download brochure
-                </div>
-              </a>
-              <a data-wf--button--variant="primary" href="#" className="button">
-                <div className="button_text">
-                  Book a site visit
-                </div>
-              </a>
-            </div>
-          </div>
+          {/* Centre title, subtitle and buttons removed (client review). The h1 stays in the page, visually hidden, for SEO and screen readers. */}
+          <h1 className="home_hero-sr">Ananda Homes — luxury apartments and gated communities in Hyderabad</h1>
+          <p className="home_hero-project">
+            <span className="home_hero-project-name">The Legacey</span>
+          </p>
         </div>
         <div aria-hidden="true" className="home_fog-back">
           <img src="/images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp" loading="lazy" width="1600" height="920" alt="" srcSet={" images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-500.webp 500w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-800.webp 800w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-1080.webp 1080w, images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp 1600w "} sizes="(max-width: 1600px) 100vw, 1600px" className="home_fog-img" />

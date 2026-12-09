@@ -3,23 +3,21 @@ import gsap from "../../lib/gsap";
 
 export default function Why() {
   useEffect(() => {
-    /* sticky-photo journey: highlights the card nearest the reading line */
+    /* pinned "Why choose us": scrolling cycles the single visible point (01 → 04) before the page moves on */
     const section = document.getElementById("studio");
+    const scroller = section.querySelector(".why_scroll");
     const cards = Array.prototype.slice.call(section.querySelectorAll(".why_card"));
-    const shots = section.querySelectorAll(".why_shot");
+    const bars = section.querySelectorAll(".why_progress-bar");
     let queued = false;
     let raf = 0;
     function update() {
       queued = false;
-      const line = window.innerHeight * 0.6;
-      let active = 0;
-      cards.forEach((c, n) => {
-        const top = c.getBoundingClientRect().top;
-        if (top < line) active = n;
-        if (top < window.innerHeight * 0.85) c.classList.add("is-seen");
-      });
+      const rect = scroller.getBoundingClientRect();
+      const span = Math.max(1, rect.height - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / span));
+      const active = Math.min(cards.length - 1, Math.floor(progress * cards.length));
       cards.forEach((c, n) => c.classList.toggle("is-active", n === active));
-      shots.forEach((s, n) => s.classList.toggle("is-on", n <= active));
+      bars.forEach((bar, n) => bar.classList.toggle("is-on", n <= active));
     }
     function request() {
       if (!queued) {
@@ -80,12 +78,7 @@ export default function Why() {
           { y: 0, opacity: 1, duration: 0.48, stagger: 0.06, ease: "power2.out", force3D: true, clearProps: "transform" },
           0.16,
         )
-        .fromTo(
-          ".why_card",
-          { y: 22, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.52, stagger: 0.07, ease: "power2.out", force3D: true, clearProps: "transform" },
-          0.14,
-        );
+        .fromTo(".why_right", { y: 22, opacity: 0 }, { ...rise, duration: 0.55 }, 0.14);
 
       document.querySelectorAll(".why_metric-value").forEach((el) => {
         const raw = el.textContent.trim();
@@ -131,99 +124,70 @@ export default function Why() {
         </div>
         <div className="why_stage">
           <div className="why_container">
-            <div className="why_head">
-              <div className="why_kicker">
-                <span className="why_tag label">
-                  Est. 2007 · Hyderabad
-                </span>
-                <h2 className="why_title">
-                  Why choose us
-                </h2>
-              </div>
-              <div className="why_intro">
-                <p className="why_heading">
-                  <span className="why_heading-text">
-                    Established in 2007, Ananda Homes pairs seasoned engineers with evolving technology to craft enduring residences across Hyderabad.
-                  </span>
-                </p>
-                <p className="why_lead">
-                  From clear TS-RERA titles to thoughtful spatial planning, every community is engineered for generations to come.
-                </p>
-              </div>
-            </div>
-            <div className="why_metrics" role="list" aria-label="Key milestones">
-              <div className="why_metric" role="listitem">
-                <span className="why_metric-value">
-                  2,500+
-                </span>
-                {" "}
-                <span className="why_metric-label">
-                  Happy families
-                </span>
-              </div>
-              <div className="why_metric" role="listitem">
-                <span className="why_metric-value">
-                  20+
-                </span>
-                {" "}
-                <span className="why_metric-label">
-                  Completed projects
-                </span>
-              </div>
-              <div className="why_metric" role="listitem">
-                <span className="why_metric-value">
-                  18+
-                </span>
-                {" "}
-                <span className="why_metric-label">
-                  Years of Legacy · Since 2007
-                </span>
-              </div>
-              <div className="why_metric" role="listitem">
-                <span className="why_metric-value">
-                  100%
-                </span>
-                {" "}
-                <span className="why_metric-label">
-                  TS-RERA compliant
-                </span>
-              </div>
-            </div>
-            <div className="why_journey">
-              <div className="why_visual">
-                <figure className="why_shot is-on">
-                  <img src="/images/why-quality.webp" loading="lazy" alt="Two civil engineers reviewing building plans at a construction site" style={{ objectPosition: "50% 45%" }} />
-                  <figcaption className="label">
-                    Quality
-                  </figcaption>
-                </figure>
-                <figure className="why_shot">
-                  <img src="/images/why-trust.webp" loading="lazy" alt="RERA Act book beside a judge’s gavel and reading glasses" style={{ objectPosition: "45% 60%" }} />
-                  <figcaption className="label">
-                    Trust
-                  </figcaption>
-                </figure>
-                <figure className="why_shot">
-                  <img src="/images/why-location.webp" loading="lazy" alt="West Hyderabad towers, roads and lake at blue hour" style={{ objectPosition: "55% 55%" }} />
-                  <figcaption className="label">
-                    Location
-                  </figcaption>
-                </figure>
-                <figure className="why_shot">
-                  <img src="/images/why-living.webp" loading="lazy" alt="Double-height luxury living room at sunset" style={{ objectPosition: "50% 65%" }} />
-                  <figcaption className="label">
-                    Living
-                  </figcaption>
-                </figure>
-              </div>
-              <div className="why_pillars">
-                <article className="why_card" tabIndex="0" data-step="0">
-                  <figure className="why_card-photo">
-                    <img src="/images/why-quality.webp" loading="lazy" alt="Two civil engineers reviewing building plans at a construction site" style={{ objectPosition: "50% 45%" }} />
-                    <figcaption className="label">
-                      Quality
-                    </figcaption>
-                  </figure>
+            <div className="why_scroll">
+              <div className="why_sticky">
+                <div className="why_head">
+                  <div className="why_kicker">
+                    <span className="why_tag label">
+                      Est. 2007 · Hyderabad
+                    </span>
+                    <h2 className="why_title">
+                      Why choose us
+                    </h2>
+                  </div>
+                  <div className="why_intro">
+                    <p className="why_heading">
+                      <span className="why_heading-text">
+                        Established in 2007, Ananda Homes pairs seasoned engineers with evolving technology to craft enduring residences across Hyderabad.
+                      </span>
+                    </p>
+                    <p className="why_lead">
+                      From clear TS-RERA titles to thoughtful spatial planning, every community is engineered for generations to come.
+                    </p>
+                  </div>
+                </div>
+                <div className="why_body">
+                  <div className="why_metrics" role="list" aria-label="Key milestones">
+                    <div className="why_metric" role="listitem">
+                      <span className="why_metric-value">
+                        2,500+
+                      </span>
+                      {" "}
+                      <span className="why_metric-label">
+                        Happy families
+                      </span>
+                    </div>
+                    <div className="why_metric" role="listitem">
+                      <span className="why_metric-value">
+                        20+
+                      </span>
+                      {" "}
+                      <span className="why_metric-label">
+                        Completed projects
+                      </span>
+                    </div>
+                    <div className="why_metric" role="listitem">
+                      <span className="why_metric-value">
+                        18+
+                      </span>
+                      {" "}
+                      <span className="why_metric-label">
+                        Years of Legacy · Since 2007
+                      </span>
+                    </div>
+                    <div className="why_metric" role="listitem">
+                      <span className="why_metric-value">
+                        100%
+                      </span>
+                      {" "}
+                      <span className="why_metric-label">
+                        TS RERA Compliant
+                      </span>
+                    </div>
+                  </div>
+                  <div className="why_right">
+                    <div className="why_pillars">
+<article className="why_card is-active" tabIndex="0" data-step="0">
                   <svg className="why_card-icon" viewBox="0 0 64 64" aria-hidden="true">
                     <path pathLength="1" d="M8 56h48" />
                     <path pathLength="1" d="M14 56V16h24v40" />
@@ -246,13 +210,7 @@ export default function Why() {
                     Led by seasoned civil engineers using modern construction methods for lasting structural integrity.
                   </p>
                 </article>
-                <article className="why_card" tabIndex="0" data-step="1">
-                  <figure className="why_card-photo">
-                    <img src="/images/why-trust.webp" loading="lazy" alt="RERA Act book beside a judge’s gavel and reading glasses" style={{ objectPosition: "45% 60%" }} />
-                    <figcaption className="label">
-                      Trust
-                    </figcaption>
-                  </figure>
+<article className="why_card" tabIndex="0" data-step="1">
                   <svg className="why_card-icon" viewBox="0 0 64 64" aria-hidden="true">
                     <path pathLength="1" d="M32 6l20 8v16c0 14-9 23-20 28C21 53 12 44 12 30V14z" />
                     <path pathLength="1" d="M22 31l7 7 14-15" />
@@ -273,13 +231,7 @@ export default function Why() {
                     Clear legal titles, honest pricing, and dependable handover timelines you can plan around.
                   </p>
                 </article>
-                <article className="why_card" tabIndex="0" data-step="2">
-                  <figure className="why_card-photo">
-                    <img src="/images/why-location.webp" loading="lazy" alt="West Hyderabad towers, roads and lake at blue hour" style={{ objectPosition: "55% 55%" }} />
-                    <figcaption className="label">
-                      Location
-                    </figcaption>
-                  </figure>
+<article className="why_card" tabIndex="0" data-step="2">
                   <svg className="why_card-icon" viewBox="0 0 64 64" aria-hidden="true">
                     <path pathLength="1" d="M32 58S14 40 14 25a18 18 0 0136 0c0 15-18 33-18 33z" />
                     <path pathLength="1" d="M32 18a7 7 0 100 14 7 7 0 000-14z" />
@@ -300,13 +252,7 @@ export default function Why() {
                     Thoughtfully chosen addresses across Manikonda, Osman Nagar, and Kokapet with strong connectivity.
                   </p>
                 </article>
-                <article className="why_card" tabIndex="0" data-step="3">
-                  <figure className="why_card-photo">
-                    <img src="/images/why-living.webp" loading="lazy" alt="Double-height luxury living room at sunset" style={{ objectPosition: "50% 65%" }} />
-                    <figcaption className="label">
-                      Living
-                    </figcaption>
-                  </figure>
+<article className="why_card" tabIndex="0" data-step="3">
                   <svg className="why_card-icon" viewBox="0 0 64 64" aria-hidden="true">
                     <path pathLength="1" d="M8 30L32 10l24 20" />
                     <path pathLength="1" d="M14 26v30h36V26" />
@@ -328,6 +274,15 @@ export default function Why() {
                     Generous natural light, cross-ventilation, Vastu-aligned layouts, and vibrant community clubhouses.
                   </p>
                 </article>
+                    </div>
+                    <div className="why_progress" aria-hidden="true">
+                      <span className="why_progress-bar is-on"></span>
+                      <span className="why_progress-bar"></span>
+                      <span className="why_progress-bar"></span>
+                      <span className="why_progress-bar"></span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

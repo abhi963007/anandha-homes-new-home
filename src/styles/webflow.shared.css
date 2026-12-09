@@ -17424,12 +17424,15 @@ figcaption {
 
 @media screen and (min-width: 992px) {
   .nav.is-scrolled:not(.is-menu-open) {
-    max-width: min(94vw, 980px);
-    padding: 8px 28px;
+    /* compact pill, centred with equal space on both sides (no stretched empty edges) */
+    width: fit-content;
+    max-width: min(94vw, 820px);
+    padding: 8px 34px;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto auto auto;
     align-items: center;
-    column-gap: clamp(20px, 3vw, 44px);
+    justify-content: center;
+    column-gap: clamp(22px, 2.6vw, 38px);
   }
 
   .nav.is-scrolled:not(.is-menu-open) .nav_pill-links {
@@ -17439,7 +17442,7 @@ figcaption {
   }
 
   .nav.is-scrolled:not(.is-menu-open) .nav_pill-links--left {
-    justify-self: end;
+    justify-self: center;
   }
 
   .nav.is-scrolled:not(.is-menu-open) .nav_logo {
@@ -17448,7 +17451,7 @@ figcaption {
   }
 
   .nav.is-scrolled:not(.is-menu-open) .nav_pill-links--right {
-    justify-self: start;
+    justify-self: center;
   }
 
   .nav.is-scrolled:not(.is-menu-open) .nav_menu-button {
