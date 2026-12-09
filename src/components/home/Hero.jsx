@@ -27,6 +27,10 @@ export default function Hero() {
       requestAnimationFrame(() => ScrollTrigger.refresh());
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
+      const card = document.querySelector(".home_hero-card");
+      if (card) {
+        gsap.fromTo(card, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.3, ease: "power3.out", overwrite: true });
+      }
     };
 
     if (window.__anandaSplashDone || !document.getElementById("splash")) {
@@ -39,20 +43,9 @@ export default function Hero() {
     /* scroll-linked hero → next section transition */
     const ctx = gsap.context(() => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      /* project card: appears bottom-left at the end of the hero runway (where the scroll video will finish) */
-      if (document.querySelector(".home_hero-runway") && document.querySelector(".home_hero-card")) {
-        gsap.fromTo(
-          ".home_hero-card",
-          { opacity: 0, y: 36 },
-          {
-            opacity: 1,
-            y: 0,
-            ease: "power2.out",
-            force3D: true,
-            scrollTrigger: { trigger: ".home_hero-runway", start: "top 40%", end: "top 6%", scrub: 0.4, invalidateOnRefresh: true },
-          },
-        );
-      }
+      /* When the scroll video arrives: re-enable <div className="home_hero-runway"> in Home.jsx and reveal
+         ".home_hero-card" with a scrubbed ScrollTrigger (trigger ".home_hero-runway", start "top 40%", end "top 6%")
+         so the card appears where the video ends. Until then the card is simply shown on load. */
       if (document.querySelector(".home_hero") && document.querySelector(".home_over")) {
         gsap
           .timeline({
