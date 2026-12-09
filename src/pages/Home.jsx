@@ -41,6 +41,8 @@ export default function Home() {
       <Navbar section="/" />
       <main id="top" className="home_main">
         <Hero />
+        {/* scroll runway: the hero stays pinned for one more screen, the project card appears at its end */}
+        <div className="home_hero-runway" aria-hidden="true"></div>
         <div className="home_over">
           <Why />
           <span id="projects"></span>

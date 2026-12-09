@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import gsap, { ScrollTrigger } from "../../lib/gsap";
 
 export default function Hero() {
@@ -26,10 +27,6 @@ export default function Hero() {
       requestAnimationFrame(() => ScrollTrigger.refresh());
       const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduced) return;
-      const label = document.querySelector(".home_hero-project");
-      if (label) {
-        gsap.fromTo(label, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.8, delay: 0.2, ease: "power3.out", overwrite: true });
-      }
     };
 
     if (window.__anandaSplashDone || !document.getElementById("splash")) {
@@ -42,6 +39,20 @@ export default function Hero() {
     /* scroll-linked hero → next section transition */
     const ctx = gsap.context(() => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      /* project card: appears bottom-left at the end of the hero runway (where the scroll video will finish) */
+      if (document.querySelector(".home_hero-runway") && document.querySelector(".home_hero-card")) {
+        gsap.fromTo(
+          ".home_hero-card",
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: "power2.out",
+            force3D: true,
+            scrollTrigger: { trigger: ".home_hero-runway", start: "top 40%", end: "top 6%", scrub: 0.4, invalidateOnRefresh: true },
+          },
+        );
+      }
       if (document.querySelector(".home_hero") && document.querySelector(".home_over")) {
         gsap
           .timeline({
@@ -80,9 +91,25 @@ export default function Hero() {
         <div className="home_hero-content">
           {/* Centre title, subtitle and buttons removed (client review). The h1 stays in the page, visually hidden, for SEO and screen readers. */}
           <h1 className="home_hero-sr">Ananda Homes — luxury apartments and gated communities in Hyderabad</h1>
-          <p className="home_hero-project">
-            <span className="home_hero-project-name">The Legacey</span>
-          </p>
+          <div className="home_hero-card">
+            <div className="home_hero-card-text">
+              <p className="home_hero-card-eyebrow">
+                <span className="home_hero-card-dot" aria-hidden="true"></span>
+                Ongoing
+              </p>
+              <h2 className="home_hero-card-title">The Legacey</h2>
+              <p className="home_hero-card-loc">Manikonda, Hyderabad</p>
+            </div>
+            <div className="home_hero-card-actions">
+              <Link to="/projects/legacey" className="home_hero-card-btn is-primary">
+                View Project
+                <span className="home_hero-card-arrow" aria-hidden="true">→</span>
+              </Link>
+              <Link to="/contact" className="home_hero-card-btn is-secondary">
+                Enquire Now
+              </Link>
+            </div>
+          </div>
         </div>
         <div aria-hidden="true" className="home_fog-back">
           <img src="/images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp" loading="lazy" width="1600" height="920" alt="" srcSet={" images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-500.webp 500w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-800.webp 800w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-1080.webp 1080w, images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp 1600w "} sizes="(max-width: 1600px) 100vw, 1600px" className="home_fog-img" />
