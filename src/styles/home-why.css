@@ -6,10 +6,11 @@
             /* Compact "Why choose us": heading + intro on top, stats left, one cycling point right */
             #studio .why_scroll { position: relative; height: 320vh; }
             #studio .why_sticky { position: sticky; top: 0; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: center; padding: clamp(92px, 12vh, 120px) 0 clamp(28px, 5vh, 56px); }
-            #studio .why_head { display: block; max-width: 760px; }
+            #studio .why_head { display: block; max-width: 800px; margin-inline: auto; text-align: center; }
+            #studio .why_kicker { align-items: center; }
             #studio .why_intro { margin: clamp(12px, 2vh, 18px) 0 0; }
-            #studio .why_lead { max-width: 56ch; }
-            #studio .why_body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 84px); align-items: center; margin-top: clamp(22px, 4vh, 44px); }
+            #studio .why_lead { max-width: 56ch; margin-inline: auto; }
+            #studio .why_body { width: 100%; max-width: 1180px; margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 84px); align-items: center; margin-top: clamp(22px, 4vh, 44px); }
             #studio .why_metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; border: 0; }
             #studio .why_metric { padding: clamp(16px, 2.2vh, 22px) clamp(16px, 1.6vw, 22px); border: 1px solid var(--_lentel---color--border); border-radius: 18px; background: var(--_lentel---color--surface); }
             #studio .why_right { position: relative; min-width: 0; }
