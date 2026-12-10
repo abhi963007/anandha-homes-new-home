@@ -9,7 +9,8 @@ const PILLS_LEFT = [
   ["/projects", "Projects", "projects"],
 ];
 const PILLS_RIGHT = [
-  ["/blog", "Blog", "blog"],
+  // Hidden per client request – restore to show Blog in the navbar
+  // ["/blog", "Blog", "blog"],
   ["/channel-partner", "Channel Partner", "channel-partner"],
   ["/contact", "Contact Us", "contact"],
 ];
@@ -175,9 +176,11 @@ export default function Navbar({ section }) {
                 Upcoming ↗
               </a>
             </div>
+                {/* Hidden per client request – restore to show Blog in the menu
                 <MenuLink index="04" to="/blog" label="Blog & Updates" current={section} onNavigate={onNavigate} />
-                <MenuLink index="05" to="/channel-partner" label="Channel Partner" current={section} onNavigate={onNavigate} />
-                <MenuLink index="06" to="/contact" label="Contact Us" current={section} onNavigate={onNavigate} />
+                */}
+                <MenuLink index="04" to="/channel-partner" label="Channel Partner" current={section} onNavigate={onNavigate} />
+                <MenuLink index="05" to="/contact" label="Contact Us" current={section} onNavigate={onNavigate} />
               </div>
             </div>
             <div className="menu_aside">

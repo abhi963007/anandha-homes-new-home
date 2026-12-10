@@ -5,7 +5,7 @@ import Splash from "../components/home/Splash";
 import Hero from "../components/home/Hero";
 import Why from "../components/home/Why";
 import Work from "../components/home/Work";
-import News from "../components/home/News";
+// import News from "../components/home/News"; // hidden per client request
 import { ProjectModalProvider } from "../components/home/ProjectModal";
 import { initInteractions } from "../lib/ix";
 import { HOME_INTERACTIONS } from "../data/ix";
@@ -47,7 +47,9 @@ export default function Home() {
           <Why />
           <span id="projects"></span>
           <Work />
+          {/* Hidden per client request – restore to show the Blogs & Updates section
           <News />
+          */}
         </div>
       </main>
       <Footer />
