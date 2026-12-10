@@ -2,13 +2,182 @@ import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import gsap, { ScrollTrigger } from "../../lib/gsap";
 
+/* Scroll-scrubbed hero video (same technique as the Saanvi hero): the video never plays, its currentTime follows
+   the scroll position through the ".home_hero-runway" spacer. The bottom-left card appears when the video ends. */
+const VIDEO_DESKTOP = "/videos/ananda-hero-scrub.mp4";
+const VIDEO_MOBILE = "/videos/ananda-hero-scrub-mobile.mp4";
+const MOBILE_QUERY = "(max-width: 767px)";
+const TAIL_TRIM_SEC = 0.05;
+const EASE_FACTOR = 0.12;
+const SEEK_THRESHOLD_SEC = 0.02;
+const CARD_FADE_START = 0.8;
+const CARD_FADE_END = 0.94;
+const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+
 export default function Hero() {
   useEffect(() => {
+    const hero = document.querySelector(".home_hero");
+    const runway = document.querySelector(".home_hero-runway");
     const heroVideo = document.querySelector(".home_hero-video");
-    if (heroVideo && heroVideo.readyState < 2) {
-      try {
-        heroVideo.load();
-      } catch (e) {}
+    const heroFallback = document.querySelector(".home_hero-fallback");
+    const card = document.querySelector(".home_hero-card");
+    const hint = document.querySelector(".home_hero-hint");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---- scroll-scrubbed video ---- */
+    let disposed = false;
+    let rafId = 0;
+    let isFallback = false;
+    let isInView = true;
+    let hasMetadata = false;
+    let duration = 0;
+    let smoothedTime = 0;
+    let lastNow = performance.now();
+    let objectUrl = null;
+    const abortController = new AbortController();
+    let observer = null;
+
+    const setCard = (opacity) => {
+      if (!card) return;
+      const o = clamp01(opacity);
+      card.style.opacity = String(o);
+      card.style.transform = `translate3d(0, ${((1 - o) * 36).toFixed(2)}px, 0)`;
+      card.style.visibility = o > 0.01 ? "visible" : "hidden";
+      card.style.pointerEvents = o > 0.5 ? "auto" : "none";
+      card.inert = o <= 0.5;
+    };
+    const setHint = (opacity) => {
+      if (!hint) return;
+      const o = clamp01(opacity);
+      hint.style.opacity = String(o);
+      hint.style.visibility = o > 0.01 ? "visible" : "hidden";
+    };
+
+    const activateStaticFallback = () => {
+      if (disposed || isFallback) return;
+      isFallback = true;
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      if (runway) runway.style.height = "0px";
+      if (heroVideo) heroVideo.style.display = "none";
+      if (heroFallback) heroFallback.style.display = "block";
+      if (card) {
+        card.style.opacity = "";
+        card.style.transform = "none";
+        card.style.visibility = "";
+        card.style.pointerEvents = "";
+        card.inert = false;
+      }
+      setHint(0);
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    };
+
+    const computeProgress = () => {
+      if (!runway || !hero) return 0;
+      const total = runway.offsetHeight;
+      if (total <= 0) return 0;
+      return clamp01((hero.offsetHeight - runway.getBoundingClientRect().top) / total);
+    };
+
+    const updateOverlays = (progress) => {
+      setHint(1 - progress / 0.03);
+      setCard((progress - CARD_FADE_START) / (CARD_FADE_END - CARD_FADE_START));
+    };
+
+    const tick = (now) => {
+      if (disposed || isFallback || !isInView) {
+        rafId = 0;
+        return;
+      }
+      const dt = Math.min(Math.max((now - lastNow) / 16.667, 0.25), 4);
+      lastNow = now;
+      const factor = 1 - Math.pow(1 - EASE_FACTOR, dt);
+      const progress = computeProgress();
+      const maxTime = duration > TAIL_TRIM_SEC ? duration - TAIL_TRIM_SEC : Math.max(0, duration);
+      smoothedTime += (progress * maxTime - smoothedTime) * factor;
+      if (
+        hasMetadata &&
+        !heroVideo.seeking &&
+        heroVideo.readyState >= 1 &&
+        Math.abs(heroVideo.currentTime - smoothedTime) > SEEK_THRESHOLD_SEC
+      ) {
+        heroVideo.currentTime = Math.min(Math.max(smoothedTime, 0), maxTime);
+      }
+      updateOverlays(progress);
+      rafId = requestAnimationFrame(tick);
+    };
+    const startLoop = () => {
+      if (disposed || isFallback || !isInView || rafId) return;
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(tick);
+    };
+    const stopLoop = () => {
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+    const onLoadedMetadata = () => {
+      if (disposed || isFallback) return;
+      duration = Number.isFinite(heroVideo.duration) ? heroVideo.duration : 0;
+      hasMetadata = duration > 0;
+      if (hasMetadata) {
+        const maxTime = duration > TAIL_TRIM_SEC ? duration - TAIL_TRIM_SEC : duration;
+        smoothedTime = computeProgress() * maxTime;
+        heroVideo.currentTime = smoothedTime;
+      }
+    };
+    const onVideoError = () => activateStaticFallback();
+    /* iOS only seeks a paused video reliably after it has been "unlocked" by a user gesture */
+    const onFirstTouch = () => {
+      if (disposed || isFallback) return;
+      const p = heroVideo.play();
+      if (p && typeof p.then === "function") p.then(() => !disposed && heroVideo.pause()).catch(() => {});
+      else heroVideo.pause();
+    };
+
+    if (heroVideo && runway && hero) {
+      if (reducedMotion) {
+        activateStaticFallback();
+      } else {
+        heroVideo.addEventListener("loadedmetadata", onLoadedMetadata);
+        heroVideo.addEventListener("error", onVideoError);
+        window.addEventListener("touchstart", onFirstTouch, { once: true, passive: true });
+        observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              isInView = entry.isIntersecting;
+              if (isInView) startLoop();
+              else stopLoop();
+            }
+          },
+          { threshold: 0, rootMargin: "120px 0px" }
+        );
+        observer.observe(runway);
+        observer.observe(hero);
+        updateOverlays(computeProgress());
+        startLoop();
+        /* fetch the whole file first so seeking never waits on range requests */
+        const videoUrl = window.matchMedia(MOBILE_QUERY).matches ? VIDEO_MOBILE : VIDEO_DESKTOP;
+        fetch(videoUrl, { signal: abortController.signal })
+          .then((res) => {
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            return res.blob();
+          })
+          .then((blob) => {
+            if (disposed || isFallback) return;
+            objectUrl = URL.createObjectURL(blob);
+            heroVideo.muted = true;
+            heroVideo.src = objectUrl;
+            heroVideo.load();
+          })
+          .catch((err) => {
+            if (err && err.name === "AbortError") return;
+            activateStaticFallback();
+          });
+      }
     }
 
     /* Reveals the hero copy once the splash is done (or immediately when it is skipped). */
@@ -18,19 +187,7 @@ export default function Hero() {
       heroRevealed = true;
       document.documentElement.classList.remove("is-splash-playing");
       document.documentElement.classList.add("w-mod-ix3");
-      if (heroVideo && heroVideo.paused) {
-        try {
-          const p = heroVideo.play();
-          if (p && typeof p.catch === "function") p.catch(() => {});
-        } catch (e) {}
-      }
       requestAnimationFrame(() => ScrollTrigger.refresh());
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduced) return;
-      const card = document.querySelector(".home_hero-card");
-      if (card) {
-        gsap.fromTo(card, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.9, delay: 0.3, ease: "power3.out", overwrite: true });
-      }
     };
 
     if (window.__anandaSplashDone || !document.getElementById("splash")) {
@@ -64,6 +221,20 @@ export default function Hero() {
     });
 
     return () => {
+      disposed = true;
+      abortController.abort();
+      stopLoop();
+      if (observer) observer.disconnect();
+      if (heroVideo) {
+        heroVideo.removeEventListener("loadedmetadata", onLoadedMetadata);
+        heroVideo.removeEventListener("error", onVideoError);
+        heroVideo.removeAttribute("src");
+        try {
+          heroVideo.load();
+        } catch (e) {}
+      }
+      window.removeEventListener("touchstart", onFirstTouch);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
       ctx.revert();
       delete window.__anandaStartHeroText;
     };
@@ -73,9 +244,9 @@ export default function Hero() {
     <>
       <section className="home_hero">
         <div className="home_hero-image">
-          <video className="home_img home_hero-video" autoPlay muted loop playsInline preload="auto" poster="/images/ananda-hero-legacey-v2-poster.webp" aria-label="The Legacey by Ananda Homes, luxury high-rise gated community in Manikonda, Hyderabad">
-            <source src="/videos/ananda-hero-legacey-v2.mp4" type="video/mp4" />
+          <video className="home_img home_hero-video" muted playsInline preload="auto" disablePictureInPicture poster="/images/ananda-hero-scrub-start.webp" aria-label="Ananda Homes luxury high-rise gated communities in Hyderabad rising above the clouds at sunrise">
           </video>
+          <img className="home_img home_hero-fallback" src="/images/ananda-hero-scrub-end.webp" alt="Ananda Homes luxury high-rise towers in Hyderabad" />
           <div className="home_hero-shade">
           </div>
         </div>
@@ -104,6 +275,10 @@ export default function Hero() {
             </div>
           </div>
         </div>
+        <button type="button" className="home_hero-hint" aria-label="Scroll down" onClick={() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" })}>
+          <span>Scroll</span>
+          <i></i>
+        </button>
         <div aria-hidden="true" className="home_fog-back">
           <img src="/images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp" loading="lazy" width="1600" height="920" alt="" srcSet={" images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-500.webp 500w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-800.webp 800w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-1080.webp 1080w, images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp 1600w "} sizes="(max-width: 1600px) 100vw, 1600px" className="home_fog-img" />
           <div className="home_fog-fill">

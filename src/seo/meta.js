@@ -42,7 +42,7 @@ const raw = {
     keywords: [...BASE_KEYWORDS, "luxury apartments in Hyderabad", "flats in Manikonda", "3 BHK apartments Hyderabad", "high-rise apartments Hyderabad", "The Legacey Manikonda", "The Sky 49 Tellapur", "The Drizzle Alkapoor"],
     path: "/",
     image: DEFAULT_IMAGE,
-    preloadImage: "ananda-hero-legacey-v2-poster.webp",
+    preloadImage: "ananda-hero-scrub-start.webp",
   },
   about: {
     title: `About ${BRAND} | Hyderabad Developer Since 2007`,

@@ -88,14 +88,14 @@ export const HOME_INTERACTIONS = [
   "trigger": {
    "type": "scroll",
    "clamp": false,
-   "start": "top top",
-   "end": "bottom top",
+   "start": "top bottom",
+   "end": "top top",
    "scrub": 1,
    "enter": "play",
    "leave": "none",
    "enterBack": "none",
    "leaveBack": "none",
-   "target": "home_hero"
+   "target": "home_over"
   },
   "conditions": [
    {
@@ -155,14 +155,14 @@ export const HOME_INTERACTIONS = [
   "trigger": {
    "type": "scroll",
    "clamp": false,
-   "start": "top top",
-   "end": "62% top",
+   "start": "top bottom",
+   "end": "top 38%",
    "scrub": 0.4,
    "enter": "play",
    "leave": "none",
    "enterBack": "none",
    "leaveBack": "none",
-   "target": "home_hero"
+   "target": "home_over"
   },
   "conditions": [
    {

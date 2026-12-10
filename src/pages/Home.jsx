@@ -41,8 +41,8 @@ export default function Home() {
       <Navbar section="/" />
       <main id="top" className="home_main">
         <Hero />
-        {/* Scroll runway for the upcoming hero scroll video (re-enable with the video):
-        <div className="home_hero-runway" aria-hidden="true"></div> */}
+        {/* Scroll runway that drives the hero scroll video */}
+        <div className="home_hero-runway" aria-hidden="true"></div>
         <div className="home_over">
           <Why />
           <span id="projects"></span>
