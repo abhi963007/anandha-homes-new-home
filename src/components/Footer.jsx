@@ -77,13 +77,11 @@ export default function Footer() {
                     The Sky 49
                   </a>
                 </li>
-                {/* Hidden per client request – restore to show Blogs & Updates in the footer
                 <li>
                   <Link className="ah_footer-link" to="/blog">
                     Blogs & Updates
                   </Link>
                 </li>
-                */}
               </ul>
             </div>
             <div className="ah_footer-col ah_footer-newsletter">
