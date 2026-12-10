@@ -1,18 +1,32 @@
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import gsap, { ScrollTrigger } from "../../lib/gsap";
+import { BY_SLUG, projectHref } from "../../data/projects";
 
 /* Scroll-scrubbed hero video (same technique as the Saanvi hero): the video never plays, its currentTime follows
-   the scroll position through the ".home_hero-runway" spacer. The bottom-left card appears when the video ends. */
+   the scroll position through the ".home_hero-runway" spacer. The video shows three projects one after another; each
+   one gets its own bottom-left card while it is on screen (timings below are seconds into the video). */
 const VIDEO_DESKTOP = "/videos/ananda-hero-scrub.mp4";
 const VIDEO_MOBILE = "/videos/ananda-hero-scrub-mobile.mp4";
 const MOBILE_QUERY = "(max-width: 767px)";
 const TAIL_TRIM_SEC = 0.05;
 const EASE_FACTOR = 0.12;
 const SEEK_THRESHOLD_SEC = 0.02;
-const CARD_FADE_START = 0.8;
-const CARD_FADE_END = 0.94;
+/* Video order: The Drizzle (lake) → The Legacey (five towers) → The Sky 49 (twin tower, the final shot).
+   Both video files share this timeline. `in` / `out` = [start, end] seconds of the card's fade; the last card stays. */
+const VIDEO_SPAN_SEC = 11.9167;
+const HERO_CARDS = [
+  { slug: "drizzle", in: [0.5, 1.0], out: [2.0, 2.5] },
+  { slug: "legacey", in: [4.6, 5.1], out: [6.8, 7.3] },
+  { slug: "sky49", in: [9.7, 10.3], out: null },
+];
 const clamp01 = (v) => Math.min(Math.max(v, 0), 1);
+const cardOpacity = (progress, c) => {
+  const t = progress * VIDEO_SPAN_SEC;
+  const fadeIn = clamp01((t - c.in[0]) / (c.in[1] - c.in[0]));
+  const fadeOut = c.out ? clamp01((t - c.out[0]) / (c.out[1] - c.out[0])) : 0;
+  return fadeIn * (1 - fadeOut);
+};
 
 export default function Hero() {
   useEffect(() => {
@@ -20,7 +34,7 @@ export default function Hero() {
     const runway = document.querySelector(".home_hero-runway");
     const heroVideo = document.querySelector(".home_hero-video");
     const heroFallback = document.querySelector(".home_hero-fallback");
-    const card = document.querySelector(".home_hero-card");
+    const cards = Array.from(document.querySelectorAll(".home_hero-card"));
     const hint = document.querySelector(".home_hero-hint");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -37,7 +51,7 @@ export default function Hero() {
     const abortController = new AbortController();
     let observer = null;
 
-    const setCard = (opacity) => {
+    const setCard = (card, opacity) => {
       if (!card) return;
       const o = clamp01(opacity);
       card.style.opacity = String(o);
@@ -63,13 +77,19 @@ export default function Hero() {
       if (runway) runway.style.height = "0px";
       if (heroVideo) heroVideo.style.display = "none";
       if (heroFallback) heroFallback.style.display = "block";
-      if (card) {
+      /* static fallback shows the final shot (The Sky 49), so only its card is kept */
+      cards.forEach((card, i) => {
+        if (i !== cards.length - 1) {
+          card.style.display = "none";
+          card.inert = true;
+          return;
+        }
         card.style.opacity = "";
         card.style.transform = "none";
         card.style.visibility = "";
         card.style.pointerEvents = "";
         card.inert = false;
-      }
+      });
       setHint(0);
       requestAnimationFrame(() => ScrollTrigger.refresh());
     };
@@ -83,7 +103,7 @@ export default function Hero() {
 
     const updateOverlays = (progress) => {
       setHint(1 - progress / 0.03);
-      setCard((progress - CARD_FADE_START) / (CARD_FADE_END - CARD_FADE_START));
+      cards.forEach((card, i) => setCard(card, cardOpacity(progress, HERO_CARDS[i])));
     };
 
     const tick = (now) => {
@@ -255,24 +275,35 @@ export default function Hero() {
         <div className="home_hero-content">
           {/* Centre title, subtitle and buttons removed (client review). The h1 stays in the page, visually hidden, for SEO and screen readers. */}
           <h1 className="home_hero-sr">Ananda Homes — luxury apartments and gated communities in Hyderabad</h1>
-          <div className="home_hero-card">
-            <div className="home_hero-card-text">
-              <p className="home_hero-card-eyebrow">
-                <span className="home_hero-card-dot" aria-hidden="true"></span>
-                Ongoing
-              </p>
-              <h2 className="home_hero-card-title">The Legacey</h2>
-              <p className="home_hero-card-loc">Manikonda, Hyderabad</p>
-            </div>
-            <div className="home_hero-card-actions">
-              <Link to="/projects/legacey" className="home_hero-card-btn is-primary">
-                View Project
-                <span className="home_hero-card-arrow" aria-hidden="true">→</span>
-              </Link>
-              <Link to="/contact" className="home_hero-card-btn is-secondary">
-                Enquire Now
-              </Link>
-            </div>
+          <div className="home_hero-cards">
+            {HERO_CARDS.map(({ slug }) => {
+              const p = BY_SLUG[slug];
+              const href = projectHref(p);
+              const external = /^https?:/.test(href);
+              const viewProps = external ? { href, target: "_blank", rel: "noopener noreferrer" } : { to: href };
+              const ViewTag = external ? "a" : Link;
+              return (
+                <div className="home_hero-card" key={slug}>
+                  <div className="home_hero-card-text">
+                    <p className="home_hero-card-eyebrow">
+                      <span className="home_hero-card-dot" aria-hidden="true"></span>
+                      Ongoing
+                    </p>
+                    <h2 className="home_hero-card-title">{p.name}</h2>
+                    <p className="home_hero-card-loc">{p.loc}</p>
+                  </div>
+                  <div className="home_hero-card-actions">
+                    <ViewTag {...viewProps} className="home_hero-card-btn is-primary">
+                      View Project
+                      <span className="home_hero-card-arrow" aria-hidden="true">→</span>
+                    </ViewTag>
+                    <Link to="/contact" className="home_hero-card-btn is-secondary">
+                      Enquire Now
+                    </Link>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
         <button type="button" className="home_hero-hint" aria-label="Scroll down" onClick={() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" })}>
