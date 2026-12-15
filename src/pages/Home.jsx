@@ -5,6 +5,8 @@ import Splash from "../components/home/Splash";
 import Hero from "../components/home/Hero";
 import Why from "../components/home/Why";
 import Work from "../components/home/Work";
+import ProjectHighlights from "../components/home/ProjectHighlights";
+import Testimonials from "../components/home/Testimonials";
 import News from "../components/home/News";
 import { ProjectModalProvider } from "../components/home/ProjectModal";
 import { initInteractions } from "../lib/ix";
@@ -15,8 +17,9 @@ import { PAGE_META } from "../seo/meta";
 import splashCss from "../styles/home-splash.css?inline";
 import overridesCss from "../styles/home-overrides.css?inline";
 import whyCss from "../styles/home-why.css?inline";
+import projectsCss from "../styles/home-projects.css?inline";
 
-const HOME_CSS = [splashCss, overridesCss, whyCss].join("\n");
+const HOME_CSS = [splashCss, overridesCss, whyCss, projectsCss].join("\n");
 
 export default function Home() {
   useScopedStyle(HOME_CSS, "home");
@@ -47,6 +50,8 @@ export default function Home() {
           <Why />
           <span id="projects"></span>
           <Work />
+          <ProjectHighlights />
+          <Testimonials />
           <News />
         </div>
       </main>
