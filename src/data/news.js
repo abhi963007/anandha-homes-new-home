@@ -33,11 +33,11 @@ export const NEWS = [
     "imageAlt": "Active superstructure construction progress at Ananda Homes",
     "imageBg": "/images/ananda-proj-a.webp",
     "detail": {
-      "title": "Construction Milestones: The Legacey, The Drizzle & The Sky 49",
+      "title": "Construction Milestones: The Legacy, The Drizzle & The Sky 49",
       "badge": "Construction Update",
       "meta": "Manikonda & Osman Nagar · November 2026",
-      "desc": "Superstructure slabs, sculptural clubhouse facades, and lakeside podium works are advancing smoothly across our three active Hyderabad developments—with dedicated quality audits at every pour across The Legacey (G+22), The Drizzle, and The Sky 49 (G+49).",
-      "specs": "The Legacey G+22|The Drizzle Lakeside|The Sky 49 G+49|On-Schedule Progress"
+      "desc": "Superstructure slabs, sculptural clubhouse facades, and lakeside podium works are advancing smoothly across our three active Hyderabad developments—with dedicated quality audits at every pour across The Legacy (G+22), The Drizzle, and The Sky 49 (G+49).",
+      "specs": "The Legacy G+22|The Drizzle Lakeside|The Sky 49 G+49|On-Schedule Progress"
     }
   },
   {
@@ -55,7 +55,7 @@ export const NEWS = [
       "title": "Ananda Homes Showcases Active Communities at Hyderabad Property Expos",
       "badge": "Events & Expos",
       "meta": "HITEX & West Hyderabad · October 2026",
-      "desc": "Homebuyers explored interactive architectural scale models, floor plans, and direct engineering walkthroughs of The Legacey, The Drizzle, and The Sky 49 at Hyderabad’s premier property expos.",
+      "desc": "Homebuyers explored interactive architectural scale models, floor plans, and direct engineering walkthroughs of The Legacy, The Drizzle, and The Sky 49 at Hyderabad’s premier property expos.",
       "specs": "Hyderabad Property Expo|Direct Developer Desk|Scale Models|RERA Walkthroughs"
     }
   },

@@ -16,10 +16,10 @@
       <img src="/images/ananda-sky49-towers.webp" loading="lazy" alt="The Sky 49 ultra-luxury high-rise towers" className="home_img" />
     </div>
     <div data-x=".31" data-r="5" data-y="-.29" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b97e\"],[]]]"} className="home_card-side home_card-pos-2">
-      <img src="/images/ananda-legacey-hd-gate.webp" loading="lazy" alt="The Legacey luxury residences by Ananda Homes" className="home_img" />
+      <img src="/images/ananda-legacey-hd-gate.webp" loading="lazy" alt="The Legacy luxury residences by Ananda Homes" className="home_img" />
     </div>
     <div data-x=".36" data-r="8" data-y=".05" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b981\"],[]]]"} className="home_card-side home_card-pos-3">
-      <img src="/images/ananda-legacey-hd-skyline.webp" loading="lazy" alt="The Legacey residential community in Manikonda" className="home_img" />
+      <img src="/images/ananda-legacey-hd-skyline.webp" loading="lazy" alt="The Legacy residential community in Manikonda" className="home_img" />
     </div>
     <div data-x="-.42" data-r="6" data-y=".27" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b984\"],[]]]"} className="home_card-side home_card-pos-4">
       <img src="/images/ananda-drizzle-entrance.webp" loading="lazy" alt="The Drizzle entrance in Narsingi" className="home_img" />
@@ -46,7 +46,7 @@
           Featured project
         </p>
         <h3 className="home_work-name">
-          The Legacey
+          The Legacy
         </h3>
       </div>
       <div className="home_work-actions">
@@ -55,7 +55,7 @@
         </p>
         <a href="https://thelegacey.com/" target="_blank" rel="noopener noreferrer" className="home_work-cta">
           <span>
-            Visit The Legacey
+            Visit The Legacy
           </span>
           {" "}
           <span aria-hidden="true">

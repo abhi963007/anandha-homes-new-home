@@ -154,13 +154,13 @@
             </div>
             <div className="menu_aside">
               <Link className="menu_feature" to="/projects">
-                <img src="/images/ananda-legacey-3.webp" loading="lazy" alt="The Legacey by Ananda Homes in Manikonda, Hyderabad" className="menu_feature-img" />
+                <img src="/images/ananda-legacey-3.webp" loading="lazy" alt="The Legacy by Ananda Homes in Manikonda, Hyderabad" className="menu_feature-img" />
                 <div className="menu_feature-overlay">
                   <span className="label menu_feature-tag">
                     Flagship Community
                   </span>
                   <p className="menu_feature-title">
-                    The Legacey · Manikonda
+                    The Legacy · Manikonda
                   </p>
                   <p className="menu_feature-meta">
                     18.1 Acres · G+22 · 2, 2.5 & 3 BHK
@@ -183,7 +183,7 @@
                     Flagship
                   </p>
                   <p className="menu_text">
-                    The Legacey, Manikonda
+                    The Legacy, Manikonda
                     <br />
                     The Sky 49, Osman Nagar / Tellapur
                   </p>

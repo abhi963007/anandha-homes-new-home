@@ -5,7 +5,7 @@ import PageHero from "../components/PageHero";
 import { SITE } from "../data/site";
 import { PAGE_META } from "../seo/meta";
 
-const PROJECT_OPTIONS = ["The Legacey", "The Drizzle", "The Sky 49", "The Ozone Heights"];
+const PROJECT_OPTIONS = ["The Legacy", "The Drizzle", "The Sky 49", "The Ozone Heights"];
 const BHK_OPTIONS = ["2", "2.5", "3", "3.5"];
 const BUDGET_OPTIONS = ["50 lacs – 80 lacs", "80 lacs – 1 cr", "1 cr – 1.5 cr"];
 const MAP_SRC =
@@ -54,7 +54,7 @@ export default function Contact() {
         title="Contact"
         sub="Let's talk about your next home"
         img="ananda-legacey-hd-gate.webp"
-        alt="The Legacey entrance gate"
+        alt="The Legacy entrance gate"
         vslug="contact"
       />
       <section className="ap_section">

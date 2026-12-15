@@ -1,12 +1,12 @@
 /* Photo galleries shown in the project pop-up, keyed by lower-cased project title. */
 export const MODAL_PROJECT_MEDIA = {
-  "the legacey": [
-    { src: "/images/ananda-legacey-hd-clubhouse.webp", alt: "The Legacey sculptural clubhouse and towers in Manikonda", pos: "52% 24%" },
-    { src: "/images/ananda-legacey-hd-skyline.webp", alt: "The Legacey dusk master elevation in Manikonda", pos: "50% 24%" },
-    { src: "/images/ananda-legacey-hd-courtyard.webp", alt: "The Legacey central courtyard and sports courts", pos: "50% 22%" },
-    { src: "/images/ananda-legacey-hd-gate.webp", alt: "The Legacey entrance gate", pos: "50% 50%" },
-    { src: "/images/ananda-legacey-hd-lawn.webp", alt: "The Legacey lawns and clubhouse", pos: "50% 50%" },
-    { src: "/images/ananda-legacey-hd-pool.webp", alt: "The Legacey swimming pool", pos: "50% 50%" },
+  "the legacy": [
+    { src: "/images/ananda-legacey-hd-clubhouse.webp", alt: "The Legacy sculptural clubhouse and towers in Manikonda", pos: "52% 24%" },
+    { src: "/images/ananda-legacey-hd-skyline.webp", alt: "The Legacy dusk master elevation in Manikonda", pos: "50% 24%" },
+    { src: "/images/ananda-legacey-hd-courtyard.webp", alt: "The Legacy central courtyard and sports courts", pos: "50% 22%" },
+    { src: "/images/ananda-legacey-hd-gate.webp", alt: "The Legacy entrance gate", pos: "50% 50%" },
+    { src: "/images/ananda-legacey-hd-lawn.webp", alt: "The Legacy lawns and clubhouse", pos: "50% 50%" },
+    { src: "/images/ananda-legacey-hd-pool.webp", alt: "The Legacy swimming pool", pos: "50% 50%" },
   ],
   "the drizzle": [
     { src: "/images/ananda-drizzle-lake-dusk.webp", alt: "The Drizzle lakeside towers at dusk", pos: "50% 50%" },

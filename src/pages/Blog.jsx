@@ -12,7 +12,7 @@ export default function Blog() {
         title="Blogs"
         sub="Notes on Manikonda & Hyderabad living"
         img="ananda-legacey-hd-evening.webp"
-        alt="The Legacey community at dusk"
+        alt="The Legacy community at dusk"
         vslug="blog"
       />
       <section className="ap_section">

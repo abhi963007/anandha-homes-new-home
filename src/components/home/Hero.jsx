@@ -12,7 +12,7 @@ const MOBILE_QUERY = "(max-width: 767px)";
 const TAIL_TRIM_SEC = 0.05;
 const EASE_FACTOR = 0.12;
 const SEEK_THRESHOLD_SEC = 0.02;
-/* Video order: The Drizzle (lake) → The Legacey (five towers) → The Sky 49 (twin tower, the final shot).
+/* Video order: The Drizzle (lake) → The Legacy (five towers) → The Sky 49 (twin tower, the final shot).
    Both video files share this timeline. `in` / `out` = [start, end] seconds of the card's fade; the last card stays. */
 const VIDEO_SPAN_SEC = 11.9167;
 const HERO_CARDS = [

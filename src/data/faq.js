@@ -13,7 +13,7 @@ export const FAQS = [
   },
   {
     q: "What are the ongoing projects by Ananda Homes?",
-    a: `Ananda Homes' ongoing communities are ${ONGOING.map((p) => `${p.name} (${p.loc})`).join(", ")}. The Legacey is an 18.1-acre G+22 community with 2, 2.5 and 3 BHK homes in Manikonda; The Drizzle is a 9.38-acre lakeside gated community in Alkapoor Township; The Sky 49 offers 3 and 4 BHK sky residences across G+49 floors at Osman Nagar, Tellapur.`,
+    a: `Ananda Homes' ongoing communities are ${ONGOING.map((p) => `${p.name} (${p.loc})`).join(", ")}. The Legacy is an 18.1-acre G+22 community with 2, 2.5 and 3 BHK homes in Manikonda; The Drizzle is a 9.38-acre lakeside gated community in Alkapoor Township; The Sky 49 offers 3 and 4 BHK sky residences across G+49 floors at Osman Nagar, Tellapur.`,
   },
   {
     q: "Which Ananda Homes projects are completed or ready to move?",
@@ -27,7 +27,7 @@ export const FAQS = [
   },
   {
     q: "What home sizes does Ananda Homes offer?",
-    a: "The Legacey offers 2, 2.5 and 3 BHK homes, and The Sky 49 offers 3 and 4 BHK residences. The enquiry form lets you choose 2, 2.5, 3 or 3.5 BHK so the team can share what is available.",
+    a: "The Legacy offers 2, 2.5 and 3 BHK homes, and The Sky 49 offers 3 and 4 BHK residences. The enquiry form lets you choose 2, 2.5, 3 or 3.5 BHK so the team can share what is available.",
   },
   {
     q: "How can I book a site visit with Ananda Homes?",

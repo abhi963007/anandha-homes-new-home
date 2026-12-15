@@ -11,7 +11,7 @@ export default function About() {
         title="About"
         sub="Crafting living excellence"
         img="ananda-legacey-hd-skyline.webp"
-        alt="The Legacey skyline in Manikonda, Hyderabad"
+        alt="The Legacy skyline in Manikonda, Hyderabad"
         vslug="about"
       />
       <section className="ap_section">

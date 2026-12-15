@@ -1,6 +1,6 @@
 <section className="home_hero">
   <div className="home_hero-image">
-    <video className="home_img home_hero-video" autoPlay muted loop playsInline preload="auto" poster="/images/ananda-hero-legacey-v2-poster.webp" aria-label="The Legacey by Ananda Homes, luxury high-rise gated community in Manikonda, Hyderabad">
+    <video className="home_img home_hero-video" autoPlay muted loop playsInline preload="auto" poster="/images/ananda-hero-legacey-v2-poster.webp" aria-label="The Legacy by Ananda Homes, luxury high-rise gated community in Manikonda, Hyderabad">
       <source src="/videos/ananda-hero-legacey-v2.mp4" type="video/mp4" />
     </video>
     <div className="home_hero-shade">
@@ -36,7 +36,7 @@
         </span>
       </h1>
       <p className="home_hero-desc">
-        Because Just a House wasn’t an option. Experience modern high-rise gated living at The Legacey in Manikonda and The Sky 49 in Osman Nagar.
+        Because Just a House wasn’t an option. Experience modern high-rise gated living at The Legacy in Manikonda and The Sky 49 in Osman Nagar.
       </p>
       <div className="home_hero-links">
         <a data-wf--button--variant="primary" href="#projects" className="button">

@@ -69,7 +69,7 @@ export default function BlogPost() {
       </section>
       <Cta
         title="Looking to buy in Manikonda?"
-        text="Speak to our team about The Legacey, The Drizzle and our other communities."
+        text="Speak to our team about The Legacy, The Drizzle and our other communities."
         secondary={["View projects", "/projects"]}
       />
     </InnerPage>

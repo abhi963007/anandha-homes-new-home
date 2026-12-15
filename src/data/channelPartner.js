@@ -72,7 +72,7 @@ export const CP_FAQS = [
   },
   {
     q: "Which projects can channel partners sell?",
-    a: "Channel partners can be empanelled for Ananda Homes' ongoing communities: The Legacey in Manikonda, The Drizzle in Alkapoor Township and The Sky 49 at Tellapur. The projects open to you are named in your agreement.",
+    a: "Channel partners can be empanelled for Ananda Homes' ongoing communities: The Legacy in Manikonda, The Drizzle in Alkapoor Township and The Sky 49 at Tellapur. The projects open to you are named in your agreement.",
   },
   {
     q: "How is brokerage paid?",

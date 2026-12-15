@@ -64,7 +64,7 @@ export default function Footer() {
               <ul role="list" className="ah_footer-list">
                 <li>
                   <a href="https://thelegacey.com/" target="_blank" rel="noopener noreferrer" className="ah_footer-link">
-                    The Legacey
+                    The Legacy
                   </a>
                 </li>
                 <li>

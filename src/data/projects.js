@@ -2,13 +2,13 @@
 export const PROJECTS = [
   {
     "slug": "legacey",
-    "name": "The Legacey",
+    "name": "The Legacy",
     "group": "ongoing",
     "status": "Under construction",
     "loc": "Manikonda, Hyderabad",
     "meta": "18.1 acres · G+22 floors · 2, 2.5 & 3 BHK",
     "img": "ananda-legacey-hd-clubhouse.webp",
-    "alt": "The Legacey gated community in Manikonda, Hyderabad",
+    "alt": "The Legacy gated community in Manikonda, Hyderabad",
     "ext": "https://thelegacey.com/"
   },
   {

@@ -54,7 +54,7 @@
             </span>
           </div>
         </article>
-        <article className="news_card" role="listitem" tabIndex="0" aria-label="Read update: Construction Progress Across Legacy, Drizzle and Sky 49" data-title="Construction Milestones: The Legacey, The Drizzle & The Sky 49" data-badge="Construction Update" data-meta="Manikonda & Osman Nagar · November 2026" data-desc="Superstructure slabs, sculptural clubhouse facades, and lakeside podium works are advancing smoothly across our three active Hyderabad developments—with dedicated quality audits at every pour across The Legacey (G+22), The Drizzle, and The Sky 49 (G+49)." data-specs="The Legacey G+22|The Drizzle Lakeside|The Sky 49 G+49|On-Schedule Progress">
+        <article className="news_card" role="listitem" tabIndex="0" aria-label="Read update: Construction Progress Across Legacy, Drizzle and Sky 49" data-title="Construction Milestones: The Legacy, The Drizzle & The Sky 49" data-badge="Construction Update" data-meta="Manikonda & Osman Nagar · November 2026" data-desc="Superstructure slabs, sculptural clubhouse facades, and lakeside podium works are advancing smoothly across our three active Hyderabad developments—with dedicated quality audits at every pour across The Legacy (G+22), The Drizzle, and The Sky 49 (G+49)." data-specs="The Legacy G+22|The Drizzle Lakeside|The Sky 49 G+49|On-Schedule Progress">
           <div className="news_card-media">
             <img src="/images/ananda-proj-a.webp" loading="lazy" alt="" aria-hidden="true" className="news_card-img-bg" />
             <img src="/images/ananda-proj-a.webp" loading="lazy" alt="Active superstructure construction progress at Ananda Homes" className="news_card-img" />
@@ -86,7 +86,7 @@
             </span>
           </div>
         </article>
-        <article className="news_card" role="listitem" tabIndex="0" aria-label="Read update: Showcasing Landmark Living at Hyderabad Property Expos" data-title="Ananda Homes Showcases Active Communities at Hyderabad Property Expos" data-badge="Events & Expos" data-meta="HITEX & West Hyderabad · October 2026" data-desc="Homebuyers explored interactive architectural scale models, floor plans, and direct engineering walkthroughs of The Legacey, The Drizzle, and The Sky 49 at Hyderabad’s premier property expos." data-specs="Hyderabad Property Expo|Direct Developer Desk|Scale Models|RERA Walkthroughs">
+        <article className="news_card" role="listitem" tabIndex="0" aria-label="Read update: Showcasing Landmark Living at Hyderabad Property Expos" data-title="Ananda Homes Showcases Active Communities at Hyderabad Property Expos" data-badge="Events & Expos" data-meta="HITEX & West Hyderabad · October 2026" data-desc="Homebuyers explored interactive architectural scale models, floor plans, and direct engineering walkthroughs of The Legacy, The Drizzle, and The Sky 49 at Hyderabad’s premier property expos." data-specs="Hyderabad Property Expo|Direct Developer Desk|Scale Models|RERA Walkthroughs">
           <div className="news_card-media">
             <img src="/images/ananda-sky49-3.webp" loading="lazy" alt="" aria-hidden="true" className="news_card-img-bg" />
             <img src="/images/ananda-sky49-3.webp" loading="lazy" alt="Ananda Homes architectural showcase at Hyderabad Property Expo" className="news_card-img" />

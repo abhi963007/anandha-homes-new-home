@@ -39,7 +39,7 @@ const raw = {
     title: `${BRAND} | Luxury Gated Communities in Hyderabad`,
     description:
       "Ananda Homes, established in 2007, builds luxury apartments in Manikonda, Tellapur and Narsingi. 20+ completed projects, 2,500+ happy families. Book a site visit.",
-    keywords: [...BASE_KEYWORDS, "luxury apartments in Hyderabad", "flats in Manikonda", "3 BHK apartments Hyderabad", "high-rise apartments Hyderabad", "The Legacey Manikonda", "The Sky 49 Tellapur", "The Drizzle Alkapoor"],
+    keywords: [...BASE_KEYWORDS, "luxury apartments in Hyderabad", "flats in Manikonda", "3 BHK apartments Hyderabad", "high-rise apartments Hyderabad", "The Legacy Manikonda", "The Sky 49 Tellapur", "The Drizzle Alkapoor"],
     path: "/",
     image: DEFAULT_IMAGE,
     preloadImage: "ananda-hero-scrub-start.webp",
@@ -55,7 +55,7 @@ const raw = {
   projects: {
     title: `${BRAND} Projects | Ongoing & Ready-to-Move in Hyderabad`,
     description:
-      "Explore Ananda Homes communities in Hyderabad: ongoing The Legacey, The Drizzle and The Sky 49, plus completed and ready-to-move gated communities and villas.",
+      "Explore Ananda Homes communities in Hyderabad: ongoing The Legacy, The Drizzle and The Sky 49, plus completed and ready-to-move gated communities and villas.",
     keywords: [...BASE_KEYWORDS, "new projects in Hyderabad", "ongoing projects Hyderabad", "ready to move apartments Hyderabad", "apartments in Manikonda", "apartments in Tellapur", "Narsingi gated community"],
     path: "/projects",
     image: "ananda-drizzle-lake-dusk.webp",

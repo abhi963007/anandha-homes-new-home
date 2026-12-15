@@ -7,7 +7,7 @@ export const POSTS = [
     "title": "What to Expect in Manikonda Real Estate in 2025",
     "excerpt": "Metro connectivity, a luxury housing boom and greener developments are set to shape Manikonda's market.",
     "img": "ananda-legacey-hd-skyline.webp",
-    "alt": "Manikonda skyline with The Legacey towers",
+    "alt": "Manikonda skyline with The Legacy towers",
     "sections": [
       {
         "heading": "Metro rail connectivity",
@@ -15,7 +15,7 @@ export const POSTS = [
       },
       {
         "heading": "A luxury housing boom",
-        "text": "Projects such as The Legacey and others will keep driving demand for high-end homes."
+        "text": "Projects such as The Legacy and others will keep driving demand for high-end homes."
       },
       {
         "heading": "Sustainable developments",
@@ -28,10 +28,10 @@ export const POSTS = [
     "slug": "spotlight-on-the-legacey-redefining-luxury-living-in-manikonda",
     "date": "December 19, 2024",
     "iso": "2024-12-19",
-    "title": "Spotlight on The Legacey: Redefining Luxury Living in Manikonda",
+    "title": "Spotlight on The Legacy: Redefining Luxury Living in Manikonda",
     "excerpt": "Panoramic views, 100+ premium amenities and easy access to schools, hospitals and IT hubs.",
     "img": "ananda-legacey-hd-clubhouse.webp",
-    "alt": "The Legacey clubhouse",
+    "alt": "The Legacy clubhouse",
     "sections": [
       {
         "heading": "Panoramic views",
@@ -46,7 +46,7 @@ export const POSTS = [
         "text": "Easy access to schools, hospitals and IT hubs."
       }
     ],
-    "closing": "The Legacey combines luxury with everyday convenience."
+    "closing": "The Legacy combines luxury with everyday convenience."
   },
   {
     "slug": "why-manikonda-is-the-perfect-investment-destination-for-2025",
@@ -55,12 +55,12 @@ export const POSTS = [
     "title": "Why Manikonda is the Perfect Investment Destination for 2025",
     "excerpt": "High returns, proximity to IT hubs and future-ready infrastructure make the case for Manikonda.",
     "img": "ananda-legacey-hd-gate.webp",
-    "alt": "The Legacey entrance gate",
+    "alt": "The Legacy entrance gate",
     "author": "Haripreeth",
     "sections": [
       {
         "heading": "High ROI",
-        "text": "Properties in gated communities such as The Legacey reportedly appreciated about 10% in 2024."
+        "text": "Properties in gated communities such as The Legacy reportedly appreciated about 10% in 2024."
       },
       {
         "heading": "Proximity to IT hubs",
@@ -80,7 +80,7 @@ export const POSTS = [
     "title": "Year-End Review: Manikonda Real Estate Market Performance in 2024",
     "excerpt": "Apartment prices rose about 5%, plots held steady and rentals stayed strong through 2024.",
     "img": "ananda-legacey-hd-evening.webp",
-    "alt": "The Legacey in the evening",
+    "alt": "The Legacy in the evening",
     "intro": "Manikonda grew notably in 2024 and is becoming an ever more desirable residential hub.",
     "figures": [
       {
@@ -105,7 +105,7 @@ export const POSTS = [
     "title": "Investment Opportunities in Manikonda: 2024 Edition",
     "excerpt": "Steady rental yields and new gated communities position Manikonda as a long-term investment hub.",
     "img": "ananda-legacey-hd-courtyard.webp",
-    "alt": "The Legacey courtyard",
+    "alt": "The Legacy courtyard",
     "sections": [
       {
         "heading": "Rental yields",
@@ -128,7 +128,7 @@ export const POSTS = [
     "title": "Why Manikonda is a Hotspot for IT Professionals?",
     "excerpt": "Short commutes to Gachibowli and HITEC City, with rents that stay within reach.",
     "img": "ananda-legacey-hd-lawn.webp",
-    "alt": "The Legacey lawn",
+    "alt": "The Legacy lawn",
     "author": "Haripreeth",
     "intro": "Manikonda sits close to IT hubs such as Gachibowli and HITEC City, which makes it a natural choice for working professionals.",
     "figures": [
@@ -154,7 +154,7 @@ export const POSTS = [
     "title": "Manikonda Real Estate Market Trends – November 2024",
     "excerpt": "Apartments at ₹7,200–₹7,600 per sq ft and plots averaging ₹95,000–₹1,05,000 per sq yd.",
     "img": "ananda-legacey-hd-pool.webp",
-    "alt": "The Legacey pool",
+    "alt": "The Legacy pool",
     "intro": "As of November 2024, Manikonda remains a sought-after location in Hyderabad's real estate market.",
     "figures": [
       {
