@@ -2,7 +2,8 @@ import { useLayoutEffect, useRef } from "react";
 import splashHtml from "../../assets/splash.html?raw";
 
 /**
- * Brand splash shown on the first visit of a session (sessionStorage flag `ah_splash_seen`).
+ * Brand splash shown on every full load / refresh of the home page (in-memory flag `window.__ahSplashDone`, which
+ * is reset by a reload, so client-side navigation back to Home does not replay it).
  * The SVG intro is imperative (it rebuilds <text> glyphs and animates them frame by frame), so it is
  * mounted into a host element React never touches and removes itself when finished.
  */
@@ -12,10 +13,7 @@ export default function Splash() {
   useLayoutEffect(() => {
     const host = hostRef.current;
     const root = document.documentElement;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("ah_splash_seen") === "1";
-    } catch (e) {}
+    const seen = window.__ahSplashDone === true;
     if (seen) {
       root.classList.remove("is-loading");
       root.classList.add("is-splash-skip");
@@ -28,10 +26,7 @@ export default function Splash() {
       const root = document.documentElement;
       host.innerHTML = splashHtml;
       const splash = document.getElementById("splash");
-      let skipped = false;
-      try {
-        skipped = sessionStorage.getItem("ah_splash_seen") === "1";
-      } catch (e) {}
+      const skipped = window.__ahSplashDone === true;
       if (!splash || skipped) {
         if (splash) splash.remove();
         root.classList.remove("is-loading", "is-splash-playing");
@@ -55,9 +50,7 @@ export default function Splash() {
         settled = true;
         if (rafId) cancelAnimationFrame(rafId);
         window.clearTimeout(fallbackTimer);
-        try {
-          sessionStorage.setItem("ah_splash_seen", "1");
-        } catch (e) {}
+        window.__ahSplashDone = true;
 
         const cleanupSplash = () => {
           if (splash && splash.parentNode) splash.remove();

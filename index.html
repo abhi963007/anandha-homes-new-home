@@ -11,13 +11,10 @@
         var n = c.documentElement;
         if ("ontouchstart" in o || (o.DocumentTouch && c instanceof DocumentTouch)) n.className += " w-mod-touch";
         if (o.location.pathname === "/") {
-          try {
-            if (o.sessionStorage.getItem("ah_splash_seen") === "1") n.className += " is-splash-skip";
-            else n.className += " is-loading is-splash-playing";
-          } catch (e) {
-            n.className += " is-loading is-splash-playing";
-          }
+          /* the brand splash plays on every full load / refresh of the home page */
+          n.className += " is-loading is-splash-playing";
         } else {
+          o.__ahSplashDone = true; /* landed on an inner page: do not splash when navigating to Home inside the app */
           n.className += " ap-page ap-js";
         }
       })(window, document);
