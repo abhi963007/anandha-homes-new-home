@@ -212,3 +212,11 @@
       .nav_centerpill-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
       .nav_centerpill-logo { display: inline-flex; align-items: center; }
       .nav_centerpill-logo img { display: block; height: clamp(54px, 4.8vw, 72px); width: auto; }
+
+      /* The (transparent, full-width) corner header must not sit over the centre pill and swallow its clicks:
+         the header itself lets clicks through, only its own visible logo / Menu button take them. */
+      .nav.is-split { pointer-events: none; }
+      .nav.is-split .nav_logo,
+      .nav.is-split .nav_menu-button { pointer-events: auto; }
+      .nav.is-split.is-menu-open { pointer-events: auto; }
+      .nav_centerpill { z-index: 51; }
