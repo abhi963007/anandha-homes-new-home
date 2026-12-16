@@ -261,19 +261,6 @@ export default function Hero() {
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
-    /* Clean hero (client review): the logo, menu and nav links stay hidden while the hero video and its scroll
-       runway are on screen; they appear once the next section (".home_over") has taken over the viewport. */
-    const rootEl = document.documentElement;
-    const over = document.querySelector(".home_over");
-    const updateNavReveal = () => {
-      if (!over) return;
-      const heroDone = over.getBoundingClientRect().top <= 80;
-      rootEl.classList.toggle("is-hero-clean", !heroDone);
-    };
-    updateNavReveal();
-    window.addEventListener("scroll", updateNavReveal, { passive: true });
-    window.addEventListener("resize", updateNavReveal);
-
     /* scroll-linked hero → next section transition */
     const ctx = gsap.context(() => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -313,9 +300,6 @@ export default function Hero() {
       window.removeEventListener("touchstart", onFirstTouch);
       window.removeEventListener("scroll", onIntroScroll);
       window.clearTimeout(introTimer);
-      window.removeEventListener("scroll", updateNavReveal);
-      window.removeEventListener("resize", updateNavReveal);
-      rootEl.classList.remove("is-hero-clean");
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       ctx.revert();
       delete window.__anandaStartHeroText;

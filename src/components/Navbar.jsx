@@ -51,6 +51,10 @@ export default function Navbar({ section }) {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  /* Home page only: logo + Menu stay in the corners at all times; the page-link pill is a separate centred bar
+     that appears once the hero (scroll video + runway) is behind us. */
+  const split = section === "/";
+  const [pastHero, setPastHero] = useState(false);
   const panelRef = useRef(null);
   const overlayRef = useRef(null);
   const [overlayHeight, setOverlayHeight] = useState(0);
@@ -60,6 +64,8 @@ export default function Navbar({ section }) {
     let ticking = false;
     const update = () => {
       setScrolled(window.scrollY > 40);
+      const over = document.querySelector(".home_over");
+      setPastHero(over ? over.getBoundingClientRect().top <= 80 : window.scrollY > 40);
       ticking = false;
     };
     update();
@@ -70,7 +76,11 @@ export default function Navbar({ section }) {
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   /* close the menu after every navigation (a full page load used to do this) */
@@ -269,8 +279,15 @@ export default function Navbar({ section }) {
           <div className="nav_backing-pill"></div>
           <div className="nav_backing-pill is-menu"></div>
         </div>
-        <header role="none" className={"nav" + (scrolled ? " is-scrolled" : "") + (open ? " is-menu-open" : "")}>
-          <div className="nav_pill-links nav_pill-links--left">{PILLS_LEFT.map(pill)}</div>
+        <header
+          role="none"
+          className={
+            "nav" +
+            (split ? " is-split" + (pastHero ? " is-split-scrolled" : "") : scrolled ? " is-scrolled" : "") +
+            (open ? " is-menu-open" : "")
+          }
+        >
+          {!split && <div className="nav_pill-links nav_pill-links--left">{PILLS_LEFT.map(pill)}</div>}
           <Link
             aria-label="Ananda Homes"
             to="/"
@@ -281,7 +298,7 @@ export default function Navbar({ section }) {
             <img src="/images/ananda-logo-white.webp" alt="Ananda Homes" width="176" height="144" className="nav_logo-svg nav_logo-img nav_logo-img--light" />
             <img src="/images/ananda-logo-dark.webp" alt="" aria-hidden="true" width="176" height="144" className="nav_logo-svg nav_logo-img nav_logo-img--dark" />
           </Link>
-          <div className="nav_pill-links nav_pill-links--right">{PILLS_RIGHT.map(pill)}</div>
+          {!split && <div className="nav_pill-links nav_pill-links--right">{PILLS_RIGHT.map(pill)}</div>}
           <div
             className={"nav_menu-button is-native w-nav-button" + (open ? " w--open" : "")}
             aria-label="menu"
@@ -310,6 +327,19 @@ export default function Navbar({ section }) {
             </div>
           </div>
         </header>
+        {split && (
+          <nav
+            aria-label="Pages"
+            className={"nav_centerpill" + (pastHero && !open ? " is-visible" : "")}
+            inert={!(pastHero && !open)}
+          >
+            {[...PILLS_LEFT, ...PILLS_RIGHT].map(([to, label]) => (
+              <Link key={label} to={to} className="nav_pill-link" onClick={to === "/" ? onNavigate : undefined}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
         {!open && panel}
         <div
           ref={overlayRef}

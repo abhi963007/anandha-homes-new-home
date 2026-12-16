@@ -55,10 +55,10 @@ export default function Testimonials() {
       <div className="tst_inner">
         <div className="tst_header">
           <span className="news_eyebrow">Client stories</span>
-          <h2 id="tst-title" className="home_hero-sr">
-            Client Testimonials
+          <h2 id="tst-title" className="news_heading tst_title">
+            <span className="home_hero-sr">Client Testimonials: </span>
+            Hear from the families who chose Ananda Homes.
           </h2>
-          <p className="news_sub">Hear from the families who chose Ananda Homes.</p>
         </div>
         <ul className="tst_track" ref={trackRef}>
           {TESTIMONIALS.map((item) => (
