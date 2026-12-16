@@ -20,7 +20,7 @@ export default function Work() {
           <img src="/images/ananda-legacey-hd-gate.webp" loading="lazy" alt="The Legacy luxury residences by Ananda Homes" className="home_img" />
         </div>
         <div data-x=".36" data-r="8" data-y=".05" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b981\"],[]]]"} className="home_card-side home_card-pos-3">
-          <img src="/images/ananda-legacey-hd-skyline.webp" loading="lazy" alt="The Legacy residential community in Manikonda" className="home_img" />
+          <img src="/images/ananda-legacey-hd-evening.webp" loading="lazy" alt="The Legacy clubhouse and towers at dusk in Manikonda" className="home_img" />
         </div>
         <div data-x="-.42" data-r="6" data-y=".27" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b984\"],[]]]"} className="home_card-side home_card-pos-4">
           <img src="/images/ananda-drizzle-entrance.webp" loading="lazy" alt="The Drizzle entrance in Narsingi" className="home_img" />
