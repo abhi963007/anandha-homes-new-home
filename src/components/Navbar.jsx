@@ -364,11 +364,24 @@ export default function Navbar({ section }) {
             className={"nav_centerpill" + (pastHero && !open ? " is-visible" : "")}
             inert={!(pastHero && !open)}
           >
-            {[...PILLS_LEFT, ...PILLS_RIGHT].map(([to, label]) => (
-              <Link key={label} to={to} className="nav_pill-link" onClick={to === "/" ? onNavigate : undefined}>
-                {label}
-              </Link>
-            ))}
+            {/* same layout as the original scrolled navbar: 3 links · logo · 3 links */}
+            <div className="nav_centerpill-links">
+              {PILLS_LEFT.map(([to, label]) => (
+                <Link key={label} to={to} className="nav_pill-link" onClick={to === "/" ? onNavigate : undefined}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+            <Link to="/" aria-label="Ananda Homes" className="nav_centerpill-logo" onClick={onNavigate}>
+              <img src="/images/ananda-logo-dark.webp" alt="" width="176" height="144" />
+            </Link>
+            <div className="nav_centerpill-links">
+              {PILLS_RIGHT.map(([to, label]) => (
+                <Link key={label} to={to} className="nav_pill-link">
+                  {label}
+                </Link>
+              ))}
+            </div>
           </nav>
         )}
         {!open && panel}

@@ -174,9 +174,9 @@
       .nav_centerpill { display: none; }
       @media screen and (min-width: 992px) {
         .nav_centerpill {
-          display: flex; align-items: center; gap: clamp(16px, 2vw, 28px);
-          position: fixed; top: 14px; left: 50%; z-index: 49;
-          padding: 14px 34px; border-radius: 999px;
+          display: grid; grid-template-columns: auto auto auto; align-items: center; column-gap: clamp(22px, 2.6vw, 38px);
+          position: fixed; top: 14px; left: 50%; z-index: 49; width: max-content; max-width: min(94vw, 820px);
+          padding: 8px 34px; border-radius: 999px;
           background: rgba(255, 253, 248, 0.92);
           -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
           box-shadow: 0 12px 36px -8px rgba(14, 13, 11, 0.2), 0 0 0 1px rgba(34, 32, 28, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
@@ -208,3 +208,7 @@
           opacity: 0; visibility: hidden; pointer-events: none;
         }
       }
+
+      .nav_centerpill-links { display: flex; align-items: center; gap: clamp(16px, 2vw, 28px); }
+      .nav_centerpill-logo { display: inline-flex; align-items: center; }
+      .nav_centerpill-logo img { display: block; height: clamp(54px, 4.8vw, 72px); width: auto; }
