@@ -217,6 +217,19 @@ export default function Hero() {
       document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
 
+    /* Clean hero (client review): the logo, menu and nav links stay hidden while the hero video and its scroll
+       runway are on screen; they appear once the next section (".home_over") has taken over the viewport. */
+    const rootEl = document.documentElement;
+    const over = document.querySelector(".home_over");
+    const updateNavReveal = () => {
+      if (!over) return;
+      const heroDone = over.getBoundingClientRect().top <= 80;
+      rootEl.classList.toggle("is-hero-clean", !heroDone);
+    };
+    updateNavReveal();
+    window.addEventListener("scroll", updateNavReveal, { passive: true });
+    window.addEventListener("resize", updateNavReveal);
+
     /* scroll-linked hero → next section transition */
     const ctx = gsap.context(() => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -254,6 +267,9 @@ export default function Hero() {
         } catch (e) {}
       }
       window.removeEventListener("touchstart", onFirstTouch);
+      window.removeEventListener("scroll", updateNavReveal);
+      window.removeEventListener("resize", updateNavReveal);
+      rootEl.classList.remove("is-hero-clean");
       if (objectUrl) URL.revokeObjectURL(objectUrl);
       ctx.revert();
       delete window.__anandaStartHeroText;
@@ -306,10 +322,6 @@ export default function Hero() {
             })}
           </div>
         </div>
-        <button type="button" className="home_hero-hint" aria-label="Scroll down" onClick={() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" })}>
-          <span>Scroll</span>
-          <i></i>
-        </button>
         <div aria-hidden="true" className="home_fog-back">
           <img src="/images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp" loading="lazy" width="1600" height="920" alt="" srcSet={" images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-500.webp 500w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-800.webp 800w, images/6b034f3043e49cf0af0a8a65_mist-bone-back-p-1080.webp 1080w, images/6b034f3043e49cf0af0a8a65_mist-bone-back.webp 1600w "} sizes="(max-width: 1600px) 100vw, 1600px" className="home_fog-img" />
           <div className="home_fog-fill">

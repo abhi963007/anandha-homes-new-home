@@ -29,9 +29,7 @@ export default function Work() {
           <img src="/images/ananda-sky49-2.webp" loading="lazy" alt="The Sky 49 architectural elevation" className="home_img" />
         </div>
         <div className="home_card-main">
-          <video className="home_img home_work-base-video" autoPlay muted loop playsInline preload="metadata" poster="/images/ananda-legacey-3.webp" aria-label="Drone flying between modern Ananda Homes buildings">
-            <source src="/videos/ananda-drone.mp4" type="video/mp4" />
-          </video>
+          <img src="/images/ananda-legacey-2.webp" loading="lazy" alt="The Legacy by Ananda Homes, tower elevation in Manikonda, Hyderabad" className="home_img home_work-base-img" />
           <div aria-hidden="true" className="home_card-shade">
           </div>
         </div>

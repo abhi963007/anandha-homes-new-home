@@ -55,7 +55,7 @@ export default function Testimonials() {
       <div className="tst_inner">
         <div className="tst_header">
           <span className="news_eyebrow">Client stories</span>
-          <h2 id="tst-title" className="news_heading">
+          <h2 id="tst-title" className="home_hero-sr">
             Client Testimonials
           </h2>
           <p className="news_sub">Hear from the families who chose Ananda Homes.</p>
