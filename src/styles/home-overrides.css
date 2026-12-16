@@ -197,3 +197,14 @@
         background-color: #1c1a17; color: #fffdf8;
         box-shadow: 0 10px 30px -10px rgba(14, 13, 11, 0.35), 0 0 0 1px rgba(255, 253, 248, 0.16);
       }
+
+      /* Home, desktop: once the centred page-link pill appears (after the hero), the corner logo and Menu button
+         fade out so only the pill is shown. On the hero they are visible; on mobile (no pill) they always stay. */
+      .nav.is-split .nav_logo,
+      .nav.is-split .nav_menu-button { transition: opacity 0.35s ease, visibility 0.35s; }
+      @media screen and (min-width: 992px) {
+        .nav.is-split.is-split-scrolled:not(.is-menu-open) .nav_logo,
+        .nav.is-split.is-split-scrolled:not(.is-menu-open) .nav_menu-button {
+          opacity: 0; visibility: hidden; pointer-events: none;
+        }
+      }
