@@ -42,6 +42,31 @@ function MenuLink({ index, to, label, current, onNavigate }) {
   );
 }
 
+/* Rough luminance (0..1) of a CSS colour string; null when transparent / unparsable. */
+function colourLuma(str) {
+  const nums = (str.match(/rgba?\(([^)]+)\)/g) || []).map((c) => c.match(/[\d.]+/g).map(Number));
+  for (let i = nums.length - 1; i >= 0; i--) {
+    const [r, g, b, a = 1] = nums[i];
+    if (a > 0.5) return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  }
+  return null;
+}
+
+/* Looks at what is painted behind the logo: returns "light" for a light backdrop, "dark" otherwise (photos count as dark). */
+function backdropTone(logoEl) {
+  if (!logoEl || typeof document.elementsFromPoint !== "function") return "dark";
+  const r = logoEl.getBoundingClientRect();
+  const stack = document.elementsFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  for (const el of stack) {
+    if (el.closest(".navbar")) continue;
+    if (el.tagName === "IMG" || el.tagName === "VIDEO") return "dark";
+    const cs = getComputedStyle(el);
+    const luma = colourLuma(cs.backgroundColor) ?? (cs.backgroundImage.includes("gradient") ? colourLuma(cs.backgroundImage) : null);
+    if (luma !== null) return luma > 0.55 ? "light" : "dark";
+  }
+  return "dark";
+}
+
 /**
  * Site navigation: floating pill bar + full-screen menu.
  * `section` is the top-level route the current page belongs to ("/", "/about", …).
@@ -55,6 +80,9 @@ export default function Navbar({ section }) {
      that appears once the hero (scroll video + runway) is behind us. */
   const split = section === "/";
   const [pastHero, setPastHero] = useState(false);
+  /* colour of whatever sits behind the logo: "dark" backdrop → light logo, "light" backdrop → dark logo */
+  const [logoTone, setLogoTone] = useState("dark");
+  const logoRef = useRef(null);
   const panelRef = useRef(null);
   const overlayRef = useRef(null);
   const [overlayHeight, setOverlayHeight] = useState(0);
@@ -65,7 +93,9 @@ export default function Navbar({ section }) {
     const update = () => {
       setScrolled(window.scrollY > 40);
       const over = document.querySelector(".home_over");
-      setPastHero(over ? over.getBoundingClientRect().top <= 80 : window.scrollY > 40);
+      const past = over ? over.getBoundingClientRect().top <= 80 : window.scrollY > 40;
+      setPastHero(past);
+      setLogoTone(past ? backdropTone(logoRef.current) : "dark");
       ticking = false;
     };
     update();
@@ -283,13 +313,14 @@ export default function Navbar({ section }) {
           role="none"
           className={
             "nav" +
-            (split ? " is-split" + (pastHero ? " is-split-scrolled" : "") : scrolled ? " is-scrolled" : "") +
+            (split ? " is-split" + (pastHero ? " is-split-scrolled" : "") + (logoTone === "light" ? " is-logo-dark" : "") : scrolled ? " is-scrolled" : "") +
             (open ? " is-menu-open" : "")
           }
         >
           {!split && <div className="nav_pill-links nav_pill-links--left">{PILLS_LEFT.map(pill)}</div>}
           <Link
             aria-label="Ananda Homes"
+            ref={logoRef}
             to="/"
             onClick={onNavigate}
             className={"nav_logo w-inline-block" + (section === "/" ? " w--current" : "")}

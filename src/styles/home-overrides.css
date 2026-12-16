@@ -185,16 +185,12 @@
         }
         .nav_centerpill.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
       }
-      /* once the hero is behind us: dark logo on a light capsule, dark Menu button (corners stay put) */
-      .nav.is-split.is-split-scrolled:not(.is-menu-open) .nav_logo {
-        background: rgba(255, 253, 248, 0.92); border-radius: 22px; padding: 2px 14px;
-        -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%);
-        box-shadow: 0 10px 30px -10px rgba(14, 13, 11, 0.25), 0 0 0 1px rgba(34, 32, 28, 0.08);
-        margin-left: clamp(8px, 1.5vw, 24px);
-      }
-      .nav.is-split.is-split-scrolled:not(.is-menu-open) .nav_logo-img { height: clamp(50px, 4.4vw, 66px); filter: none; }
-      .nav.is-split.is-split-scrolled:not(.is-menu-open) .nav_logo-img--light { display: none; }
-      .nav.is-split.is-split-scrolled:not(.is-menu-open) .nav_logo-img--dark { display: block; }
+      /* once the hero is behind us the logo has no backing: it simply switches between the white and the dark
+         version depending on the colour of the section behind it (Navbar.jsx), so it blends into every section */
+      .nav.is-split .nav_logo-img { transition: opacity 0.3s ease; }
+      .nav.is-split.is-logo-dark:not(.is-menu-open) .nav_logo-img { height: clamp(54px, 5vw, 76px); filter: none; }
+      .nav.is-split.is-logo-dark:not(.is-menu-open) .nav_logo-img--light { display: none; }
+      .nav.is-split.is-logo-dark:not(.is-menu-open) .nav_logo-img--dark { display: block; }
       .nav.is-split.is-split-scrolled:not(.is-menu-open) .nav_menu-button.is-native {
         background-color: #1c1a17; color: #fffdf8; padding: 10px 18px;
         box-shadow: 0 10px 30px -10px rgba(14, 13, 11, 0.35), 0 0 0 1px rgba(255, 253, 248, 0.16);
