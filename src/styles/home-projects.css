@@ -162,6 +162,26 @@
   outline-offset: 3px;
 }
 
+/* Stacking cards (client review): on desktop each project block pins below the nav while the next one scrolls up
+   and covers it, so the projects stack on top of each other as you scroll. Mobile / short screens / reduced motion
+   keep the normal flowing list. */
+@media (min-width: 992px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .phl_list {
+    gap: clamp(40px, 12vh, 120px);
+    padding-bottom: 4vh;
+  }
+  .phl_item {
+    position: sticky;
+    top: calc(96px + var(--phl-i, 0) * 18px);
+    box-shadow: 0 -18px 50px -18px rgba(14, 13, 11, 0.28), 0 24px 60px -30px rgba(14, 13, 11, 0.25);
+  }
+  .phl_item:nth-child(1) { --phl-i: 0; }
+  .phl_item:nth-child(2) { --phl-i: 1; }
+  .phl_item:nth-child(3) { --phl-i: 2; }
+  .phl_item:nth-child(4) { --phl-i: 3; }
+  .phl_item:nth-child(5) { --phl-i: 4; }
+}
+
 /* ── Section 5: client testimonial videos ── */
 .tst {
   position: relative;
