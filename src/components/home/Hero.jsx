@@ -8,6 +8,8 @@ import { BY_SLUG, projectHref } from "../../data/projects";
    one gets its own bottom-left card while it is on screen (timings below are seconds into the video). */
 const VIDEO_DESKTOP = "/videos/ananda-hero-scrub.mp4";
 const VIDEO_MOBILE = "/videos/ananda-hero-scrub-mobile.mp4";
+const INTRO_DESKTOP = "/videos/ananda-hero-intro.mp4";
+const INTRO_MOBILE = "/videos/ananda-hero-intro-mobile.mp4";
 const MOBILE_QUERY = "(max-width: 767px)";
 const TAIL_TRIM_SEC = 0.05;
 const EASE_FACTOR = 0.12;
@@ -34,6 +36,7 @@ export default function Hero() {
     const runway = document.querySelector(".home_hero-runway");
     const heroVideo = document.querySelector(".home_hero-video");
     const heroFallback = document.querySelector(".home_hero-fallback");
+    const intro = document.querySelector(".home_hero-intro");
     const cards = Array.from(document.querySelectorAll(".home_hero-card"));
     const hint = document.querySelector(".home_hero-hint");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,6 +80,7 @@ export default function Hero() {
       if (runway) runway.style.height = "0px";
       if (heroVideo) heroVideo.style.display = "none";
       if (heroFallback) heroFallback.style.display = "block";
+      if (intro) intro.style.display = "none";
       /* static fallback shows the final shot (The Sky 49), so only its card is kept */
       cards.forEach((card, i) => {
         if (i !== cards.length - 1) {
@@ -200,6 +204,46 @@ export default function Hero() {
       }
     }
 
+    /* Intro loop: the moment the page loads, a muted looping clip of the same shot (fixed camera, only the fog
+       rolls) plays on top of the scroll video. As soon as the visitor scrolls it fades out and the scroll video
+       (same framing) continues underneath; back at the very top it fades in again. */
+    let introTimer = 0;
+    let introSrcSet = false;
+    const setIntroActive = (active) => {
+      if (!intro || isFallback) return;
+      window.clearTimeout(introTimer);
+      if (active) {
+        intro.classList.remove("is-hidden");
+        const p = intro.play();
+        if (p && typeof p.catch === "function") p.catch(() => {});
+      } else {
+        intro.classList.add("is-hidden");
+        introTimer = window.setTimeout(() => intro.pause(), 800);
+      }
+    };
+    let introActive = true;
+    const onIntroScroll = () => {
+      const want = window.scrollY < 6;
+      if (want !== introActive) {
+        introActive = want;
+        setIntroActive(want);
+      }
+    };
+    if (intro && !reducedMotion) {
+      if (!introSrcSet) {
+        introSrcSet = true;
+        intro.muted = true;
+        intro.src = window.matchMedia(MOBILE_QUERY).matches ? INTRO_MOBILE : INTRO_DESKTOP;
+        intro.addEventListener("error", () => intro.classList.add("is-hidden"));
+      }
+      introActive = window.scrollY < 6;
+      if (introActive) setIntroActive(true);
+      else intro.classList.add("is-hidden");
+      window.addEventListener("scroll", onIntroScroll, { passive: true });
+    } else if (intro) {
+      intro.style.display = "none";
+    }
+
     /* Reveals the hero copy once the splash is done (or immediately when it is skipped). */
     let heroRevealed = false;
     window.__anandaStartHeroText = function () {
@@ -267,6 +311,8 @@ export default function Hero() {
         } catch (e) {}
       }
       window.removeEventListener("touchstart", onFirstTouch);
+      window.removeEventListener("scroll", onIntroScroll);
+      window.clearTimeout(introTimer);
       window.removeEventListener("scroll", updateNavReveal);
       window.removeEventListener("resize", updateNavReveal);
       rootEl.classList.remove("is-hero-clean");
@@ -281,6 +327,8 @@ export default function Hero() {
       <section className="home_hero">
         <div className="home_hero-image">
           <video className="home_img home_hero-video" muted playsInline preload="auto" disablePictureInPicture poster="/images/ananda-hero-scrub-start.webp" aria-label="Ananda Homes luxury high-rise gated communities in Hyderabad rising above the clouds at sunrise">
+          </video>
+          <video className="home_img home_hero-intro" muted loop playsInline autoPlay preload="auto" disablePictureInPicture aria-hidden="true" tabIndex={-1} poster="/images/ananda-hero-intro-poster.webp">
           </video>
           <img className="home_img home_hero-fallback" src="/images/ananda-hero-scrub-end.webp" alt="Ananda Homes luxury high-rise towers in Hyderabad" />
           <div className="home_hero-shade">

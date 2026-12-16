@@ -167,3 +167,8 @@
       /* Clean hero: no logo / menu / nav links over the scroll video; they fade in after the hero (see Hero.jsx) */
       .nav { transition: opacity 0.35s ease, visibility 0.35s ease, top 0.48s cubic-bezier(0.22, 1, 0.36, 1), max-width 0.48s cubic-bezier(0.22, 1, 0.36, 1), padding 0.48s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.48s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.42s ease, box-shadow 0.48s cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 0.42s ease; }
       html.is-hero-clean .nav { opacity: 0; visibility: hidden; pointer-events: none; }
+
+      /* Intro fog loop: sits exactly on top of the scroll video (same crop), fades out on first scroll */
+      .home_hero-intro { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 1; transition: opacity 0.7s ease; }
+      .home_hero-intro.is-hidden { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { .home_hero-intro { display: none; } }
