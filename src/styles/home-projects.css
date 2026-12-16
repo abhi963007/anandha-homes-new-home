@@ -175,6 +175,31 @@
     top: calc(96px + var(--phl-i, 0) * 18px);
     box-shadow: 0 -18px 50px -18px rgba(14, 13, 11, 0.28), 0 24px 60px -30px rgba(14, 13, 11, 0.25);
   }
+  /* each block fits inside one screen (100% view): compact content, photos fill the card height */
+  .phl_item {
+    height: calc(100vh - 150px);
+    min-height: 540px;
+    max-height: 760px;
+  }
+  .phl_media {
+    min-height: 0;
+    height: 100%;
+    padding: 6px;
+    gap: 6px;
+  }
+  .phl_body {
+    padding: clamp(20px, 4vh, 44px) clamp(28px, 3.2vw, 52px);
+    min-height: 0;
+  }
+  .phl_meta { margin-bottom: clamp(6px, 1.2vh, 10px); font-size: 13px; }
+  .phl_name { margin-bottom: clamp(8px, 1.4vh, 12px); font-size: clamp(30px, 5.2vh, 50px); }
+  .phl_intro { margin-bottom: clamp(12px, 2.4vh, 20px); font-size: 15px; line-height: 1.5; }
+  .phl_stats { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: clamp(12px, 2.4vh, 20px); }
+  .phl_stat { padding: clamp(8px, 1.6vh, 14px) 8px clamp(8px, 1.6vh, 14px) 0; }
+  .phl_stat dd { font-size: clamp(22px, 3.6vh, 32px); }
+  .phl_stat dt { font-size: 12px; }
+  .phl_points { gap: clamp(4px, 1vh, 8px); margin-bottom: clamp(14px, 2.6vh, 22px); font-size: 14.5px; line-height: 1.4; }
+  .phl_cta { padding: 12px 22px; }
   .phl_item:nth-child(1) { --phl-i: 0; }
   .phl_item:nth-child(2) { --phl-i: 1; }
   .phl_item:nth-child(3) { --phl-i: 2; }
