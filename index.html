@@ -5,6 +5,14 @@
     <title>Ananda Homes</title>
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta name="generator" content="Vite + React" />
+    <style>
+      /* Home loader (critical CSS, applies before any JS): the page stays hidden behind the dark splash colour from the very
+         first paint, so nothing flashes or reflows (fonts / hero) before the Ananda Homes loader is on screen. */
+      html.is-loading, html.is-loading body { background: #101A22; }
+      html.is-loading #root { visibility: hidden; animation: ah-failsafe 0s linear 9s forwards; }
+      html.is-loading #splash { visibility: visible; }
+      @keyframes ah-failsafe { to { visibility: visible; } }
+    </style>
     <script>
       /* Pre-paint state (same as the original static pages): touch flag, home splash or inner-page classes. */
       (function (o, c) {

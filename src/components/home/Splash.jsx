@@ -22,6 +22,24 @@ export default function Splash() {
     }
     window.__anandaSplashDone = false;
 
+    /* Warm up everything the home page shows first (web fonts + hero poster) while the loader plays, so the page that
+       appears when the loader fades is fully rendered: no font swap, no pop-in. */
+    const warmUp = (() => {
+      if (seen) return Promise.resolve();
+      const jobs = ["400 20px Lora", "500 20px Lora", "italic 400 20px Lora", "500 20px Jost", "600 20px Jost"].map((f) =>
+        document.fonts ? document.fonts.load(f).catch(() => {}) : Promise.resolve(),
+      );
+      jobs.push(
+        new Promise((resolve) => {
+          const img = new Image();
+          img.onload = img.onerror = resolve;
+          img.src = "/images/ananda-hero-intro-poster.webp";
+        }),
+      );
+      jobs.push(document.fonts && document.fonts.ready ? document.fonts.ready.catch(() => {}) : Promise.resolve());
+      return Promise.all(jobs);
+    })();
+
     const stop = (() => {
       const root = document.documentElement;
       host.innerHTML = splashHtml;
@@ -82,7 +100,7 @@ export default function Splash() {
         }
       };
 
-      const fallbackTimer = window.setTimeout(() => finishSplash(false), 7000);
+      const fallbackTimer = window.setTimeout(() => finishSplash(false), 8000);
 
       async function setup() {
         try {
@@ -205,7 +223,8 @@ export default function Splash() {
           if (t < 4.75) {
             rafId = requestAnimationFrame(step);
           } else {
-            finishSplash(false);
+            /* hold the finished loader a moment longer if fonts / hero image are still arriving (max 2.5 s) */
+            Promise.race([warmUp, new Promise((r) => window.setTimeout(r, 2500))]).then(() => finishSplash(false));
           }
         };
         rafId = requestAnimationFrame(step);
