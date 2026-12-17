@@ -43,8 +43,11 @@ export default function Work() {
 
   return (
     <section id="work" ref={ref} aria-label="Selected work" className="wk6">
+      <span className="wk6_arc wk6_arc--l" aria-hidden="true" />
+      <span className="wk6_arc wk6_arc--r" aria-hidden="true" />
       <div className="wk6_title">
         <h2 className="wk6_heading">Twenty-plus projects, one promise</h2>
+        <span className="wk6_rule" aria-hidden="true" />
         <p className="wk6_sub">Luxury isn’t just lived — it’s felt.</p>
       </div>
       {LEFT.map(card("l"))}
