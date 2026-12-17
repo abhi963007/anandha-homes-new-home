@@ -59,9 +59,9 @@ export default function Work() {
       <span className="wk6_arc wk6_arc--l" aria-hidden="true" />
       <span className="wk6_arc wk6_arc--r" aria-hidden="true" />
       <div className="wk6_title">
-        <h2 className="wk6_heading" aria-label="20+ projects, one promise">
+        <h2 className="wk6_heading" aria-label="20+ projects one promise">
           <span className="wk6_hl" aria-hidden="true">20+</span>
-          <span className="wk6_hl" aria-hidden="true">projects,</span>
+          <span className="wk6_hl" aria-hidden="true">projects</span>
           <span className="wk6_hl" aria-hidden="true">one promise.</span>
         </h2>
         <span className="wk6_rule" aria-hidden="true" />

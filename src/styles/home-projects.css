@@ -32,7 +32,7 @@
   }
   .wk6_arc--l { left: -406px; }
   .wk6_arc--r { left: 952px; }
-  .wk6_title { position: absolute; left: 0; right: 0; top: 220px; text-align: center; z-index: 2; }
+  .wk6_title { position: absolute; left: 0; right: 0; top: 220px; text-align: center; z-index: 2; pointer-events: none; }
   .wk6_heading {
     width: 520px;
     margin: 0 auto;
@@ -85,6 +85,16 @@
   .wk6_card--r1 .wk6_q { transform: matrix3d(0.543512,-0.0913456,0,-0.000327404,-0.555539,0.90059,0,-0.000356309,0,0,1,0,1069,107,0,1); }
   .wk6_card--r2 .wk6_q { transform: matrix3d(0.52104,-0.182174,0,-0.000379752,0.111768,0.899459,0,-1.59947e-05,0,0,1,0,987,314,0,1); }
   .wk6_card--r3 .wk6_q { transform: matrix3d(0.860628,0.0222405,0,-0.000139916,-0.0633733,0.892839,0,5.0822e-05,0,0,1,0,1061,489,0,1); }
+}
+
+/* hover: lift the card, soften the photo zoom, deepen the shadow (desktop pointers only) */
+@media (hover: hover) and (min-width: 992px) {
+  .wk6_q { cursor: pointer; transition: box-shadow 0.45s ease, border-color 0.45s ease; }
+  .wk6_q img { transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease; }
+  .wk6.is-in .wk6_card { transition: opacity 0.9s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); transition-delay: 0ms; }
+  .wk6.is-in .wk6_card:has(.wk6_q:hover) { transform: translateY(-12px); }
+  .wk6_q:hover { box-shadow: 0 34px 46px -18px rgba(90, 64, 38, 0.6), 0 0 0 1px rgba(201, 160, 76, 0.85); }
+  .wk6_q:hover img { transform: scale(1.12); filter: saturate(1.1) brightness(1.04); }
 }
 @media (prefers-reduced-motion: reduce) {
   .wk6_card { opacity: 1 !important; transition: none !important; transform: none !important; }
