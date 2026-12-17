@@ -1,39 +1,54 @@
-/** "Twenty-plus projects" photo collage: the centre film grows to full screen, then the project highlights follow. */
+import { useEffect, useRef } from "react";
+
+/** "Twenty-plus projects" section: a large centred statement with three tilted project photos on each side. */
+const LEFT = [
+  ["/images/ananda-sky49-towers.webp", "The Sky 49 ultra-luxury high-rise towers"],
+  ["/images/ananda-legacey-2.webp", "The Legacy by Ananda Homes, tower elevation in Manikonda, Hyderabad"],
+  ["/images/ananda-drizzle-entrance.webp", "The Drizzle entrance in Narsingi"],
+];
+const RIGHT = [
+  ["/images/ananda-legacey-hd-gate.webp", "The Legacy luxury residences by Ananda Homes"],
+  ["/images/ananda-legacey-hd-evening.webp", "The Legacy clubhouse and towers at dusk in Manikonda"],
+  ["/images/ananda-sky49-2.webp", "The Sky 49 architectural elevation"],
+];
+
 export default function Work() {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (typeof IntersectionObserver === "undefined") {
+      el.classList.add("is-in");
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          el.classList.add("is-in");
+          io.disconnect();
+        }
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const card = (side) => ([src, alt], i) => (
+    <div key={src} className={`wk6_card wk6_card--${side}${i + 1}`}>
+      <img src={src} loading="lazy" alt={alt} width="800" height="600" />
+    </div>
+  );
+
   return (
-    <section id="work" aria-label="Selected work" className="home_work-section">
-      <div className="home_work" aria-hidden="true">
+    <section id="work" ref={ref} aria-label="Selected work" className="wk6">
+      <div className="wk6_title">
+        <h2 className="wk6_heading">Twenty-plus projects, one promise</h2>
+        <p className="wk6_sub">Luxury isn’t just lived — it’s felt.</p>
       </div>
-      <div className="home_work-stick">
-        <div className="home_work-title">
-          <h2 className="home_work-heading">
-            Twenty-plus projects, one promise
-          </h2>
-          <p className="home_work-sub">
-            Luxury isn’t just lived — it’s felt.
-          </p>
-        </div>
-        <div data-x="-.40" data-r="-7" data-y="-.20" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b97b\"],[]]]"} className="home_card-side home_card-pos-1">
-          <img src="/images/ananda-sky49-towers.webp" loading="lazy" alt="The Sky 49 ultra-luxury high-rise towers" className="home_img" />
-        </div>
-        <div data-x=".31" data-r="5" data-y="-.29" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b97e\"],[]]]"} className="home_card-side home_card-pos-2">
-          <img src="/images/ananda-legacey-hd-gate.webp" loading="lazy" alt="The Legacy luxury residences by Ananda Homes" className="home_img" />
-        </div>
-        <div data-x=".36" data-r="8" data-y=".05" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b981\"],[]]]"} className="home_card-side home_card-pos-3">
-          <img src="/images/ananda-legacey-hd-evening.webp" loading="lazy" alt="The Legacy clubhouse and towers at dusk in Manikonda" className="home_img" />
-        </div>
-        <div data-x="-.42" data-r="6" data-y=".27" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b984\"],[]]]"} className="home_card-side home_card-pos-4">
-          <img src="/images/ananda-drizzle-entrance.webp" loading="lazy" alt="The Drizzle entrance in Narsingi" className="home_img" />
-        </div>
-        <div data-x=".20" data-r="-5" data-y=".32" data-wf-target={"[[[\"6b034c4a9157c78bef93d055\",\"710471b5-2de7-e119-38e7-c4d36c24b987\"],[]]]"} className="home_card-side home_card-pos-5">
-          <img src="/images/ananda-sky49-2.webp" loading="lazy" alt="The Sky 49 architectural elevation" className="home_img" />
-        </div>
-        <div className="home_card-main">
-          <img src="/images/ananda-legacey-2.webp" loading="lazy" alt="The Legacy by Ananda Homes, tower elevation in Manikonda, Hyderabad" className="home_img home_work-base-img" />
-          <div aria-hidden="true" className="home_card-shade">
-          </div>
-        </div>
-      </div>
+      {LEFT.map(card("l"))}
+      {RIGHT.map(card("r"))}
     </section>
   );
 }
