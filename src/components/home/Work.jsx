@@ -32,17 +32,30 @@ export default function Work() {
       { threshold: 0.25 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    /* the desktop layout is a fixed 1368 x 703 stage (the client reference), scaled to fit the section */
+    const fit = () => {
+      const s = Math.min(el.clientWidth / 1368, el.clientHeight / 703);
+      el.style.setProperty("--wk6-s", String(s));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => {
+      io.disconnect();
+      window.removeEventListener("resize", fit);
+    };
   }, []);
 
   const card = (side) => ([src, alt], i) => (
     <div key={src} className={`wk6_card wk6_card--${side}${i + 1}`}>
-      <img src={src} loading="lazy" alt={alt} width="800" height="600" />
+      <div className="wk6_q">
+        <img src={src} loading="lazy" alt={alt} width="800" height="600" />
+      </div>
     </div>
   );
 
   return (
     <section id="work" ref={ref} aria-label="Selected work" className="wk6">
+      <div className="wk6_stage">
       <span className="wk6_arc wk6_arc--l" aria-hidden="true" />
       <span className="wk6_arc wk6_arc--r" aria-hidden="true" />
       <div className="wk6_title">
@@ -52,6 +65,7 @@ export default function Work() {
       </div>
       {LEFT.map(card("l"))}
       {RIGHT.map(card("r"))}
+      </div>
     </section>
   );
 }
