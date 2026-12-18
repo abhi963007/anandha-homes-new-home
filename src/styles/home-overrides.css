@@ -220,3 +220,13 @@
       .nav.is-split .nav_menu-button { pointer-events: auto; }
       .nav.is-split.is-menu-open { pointer-events: auto; }
       .nav_centerpill { z-index: 51; }
+
+      /* Mobile/tablet: the Webflow breakpoints re-set the body font variables to Familjen Grotesk / Instrument Serif.
+         Keep the Why section on the same Lora as desktop. */
+      @media screen and (max-width: 991px) {
+        .why_section {
+          font-family: "Lora", Georgia, serif;
+          --_lentel---font-family--body: "Lora", Georgia, serif;
+          --_lentel---font-family--display: "Lora", Georgia, serif;
+        }
+      }
