@@ -1,15 +1,14 @@
 import { useEffect, useRef } from "react";
 
-/** "Twenty-plus projects" section: a large centred statement with three tilted project photos on each side. */
-const LEFT = [
-  ["/images/ananda-sky49-towers.webp", "The Sky 49 ultra-luxury high-rise towers"],
-  ["/images/ananda-legacey-2.webp", "The Legacy by Ananda Homes, tower elevation in Manikonda, Hyderabad"],
-  ["/images/ananda-drizzle-entrance.webp", "The Drizzle entrance in Narsingi"],
-];
-const RIGHT = [
-  ["/images/ananda-legacey-hd-gate.webp", "The Legacy luxury residences by Ananda Homes"],
-  ["/images/ananda-legacey-hd-evening.webp", "The Legacy clubhouse and towers at dusk in Manikonda"],
-  ["/images/ananda-sky49-2.webp", "The Sky 49 architectural elevation"],
+/** "20+ projects, one promise" section: centred statement above a row of six arched project photos (client-approved style). */
+/* [src, alt, left, top, width, height] on a 1368 x 769 desktop stage; every arch stands on the same baseline */
+const ARCHES = [
+  ["/images/ananda-sky49-towers.webp", "The Sky 49 ultra-luxury high-rise towers", 61, 471, 189, 245],
+  ["/images/ananda-legacey-2.webp", "The Legacy by Ananda Homes, tower elevation in Manikonda, Hyderabad", 266, 431, 199, 285],
+  ["/images/ananda-drizzle-entrance.webp", "The Drizzle entrance in Narsingi", 482, 503, 185, 213],
+  ["/images/ananda-legacey-hd-gate.webp", "The Legacy luxury residences by Ananda Homes", 683, 427, 201, 289],
+  ["/images/ananda-legacey-hd-evening.webp", "The Legacy clubhouse and towers at dusk in Manikonda", 901, 476, 194, 240],
+  ["/images/ananda-sky49-2.webp", "The Sky 49 architectural elevation", 1111, 455, 195, 261],
 ];
 
 export default function Work() {
@@ -32,9 +31,9 @@ export default function Work() {
       { threshold: 0.25 },
     );
     io.observe(el);
-    /* the desktop layout is a fixed 1368 x 703 stage (the client reference), scaled to fit the section */
+    /* the desktop layout is a fixed 1368 x 769 stage (the client reference), scaled to fit the section */
     const fit = () => {
-      const s = Math.min(el.clientWidth / 1368, el.clientHeight / 703);
+      const s = Math.min(el.clientWidth / 1368, el.clientHeight / 769);
       el.style.setProperty("--wk6-s", String(s));
     };
     fit();
@@ -45,8 +44,12 @@ export default function Work() {
     };
   }, []);
 
-  const card = (side) => ([src, alt], i) => (
-    <div key={src} className={`wk6_card wk6_card--${side}${i + 1}`}>
+  const card = ([src, alt, x, y, w, h], i) => (
+    <div
+      key={src}
+      className={`wk6_card wk6_card--${i + 1}`}
+      style={{ "--x": `${x}px`, "--y": `${y}px`, "--w": `${w}px`, "--h": `${h}px`, "--d": i }}
+    >
       <div className="wk6_q">
         <img src={src} loading="lazy" alt={alt} width="800" height="600" />
       </div>
@@ -56,8 +59,6 @@ export default function Work() {
   return (
     <section id="work" ref={ref} aria-label="Selected work" className="wk6">
       <div className="wk6_stage">
-      <span className="wk6_arc wk6_arc--l" aria-hidden="true" />
-      <span className="wk6_arc wk6_arc--r" aria-hidden="true" />
       <div className="wk6_title">
         <h2 className="wk6_heading" aria-label="20+ projects one promise">
           <span className="wk6_hl" aria-hidden="true">20+</span>
@@ -67,8 +68,7 @@ export default function Work() {
         <span className="wk6_rule" aria-hidden="true" />
         <p className="wk6_sub">Luxury isn’t just lived — it’s felt.</p>
       </div>
-      {LEFT.map(card("l"))}
-      {RIGHT.map(card("r"))}
+      {ARCHES.map(card)}
       </div>
     </section>
   );
