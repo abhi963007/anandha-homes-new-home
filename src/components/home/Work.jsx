@@ -48,7 +48,7 @@ export default function Work() {
     <div
       key={src}
       className={`wk6_card wk6_card--${i + 1}`}
-      style={{ "--x": `${x}px`, "--y": `${y}px`, "--w": `${w}px`, "--h": `${h}px`, "--d": i }}
+      style={{ "--x": `${x}px`, "--y": `${y}px`, "--w": `${w}px`, "--h": `${h}px`, "--d": i, "--wn": w, "--hn": h }}
     >
       <div className="wk6_q">
         <img src={src} loading="lazy" alt={alt} width="800" height="600" />
@@ -68,7 +68,7 @@ export default function Work() {
         <span className="wk6_rule" aria-hidden="true" />
         <p className="wk6_sub">Luxury isn’t just lived — it’s felt.</p>
       </div>
-      {ARCHES.map(card)}
+      <div className="wk6_row">{ARCHES.map(card)}</div>
       </div>
     </section>
   );
