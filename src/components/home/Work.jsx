@@ -1,15 +1,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
-/** "20+ projects, one promise" section: centred statement above a row of six arched project photos (client-approved style). */
-/* [src, alt, left, top, width, height, title] on a 1368 x 769 desktop stage; every arch stands on the same baseline */
-const ARCHES = [
-  ["/images/ananda-sky49-towers.webp", "The Sky 49 ultra-luxury high-rise towers", 61, 471, 189, 245, "The Sky 49"],
-  ["/images/ananda-legacey-2.webp", "The Legacy by Ananda Homes, tower elevation in Manikonda, Hyderabad", 266, 431, 199, 285, "The Legacy — Manikonda"],
-  ["/images/ananda-drizzle-entrance.webp", "The Drizzle entrance in Narsingi", 482, 503, 185, 213, "The Drizzle — Narsingi"],
-  ["/images/ananda-legacey-hd-gate.webp", "The Legacy luxury residences by Ananda Homes", 683, 427, 201, 289, "The Legacy — Entrance"],
-  ["/images/ananda-legacey-hd-evening.webp", "The Legacy clubhouse and towers at dusk in Manikonda", 901, 476, 194, 240, "The Legacy — Clubhouse at dusk"],
-  ["/images/ananda-sky49-2.webp", "The Sky 49 architectural elevation", 1111, 455, 195, 261, "The Sky 49 — Elevation"],
+/** "Legacy of Projects" section: statement above a coverflow row of six project cards (client-approved style).
+ * Stage coordinates (1558 x 735): cx/cy = card centre, w/h = size, ry = tilt toward the centre card, z = stacking. */
+const CARDS = [
+  { src: "/images/ananda-sky49-towers.webp", alt: "The Sky 49 full tower elevation", name: "The Sky 49", loc: "Tellapur", cx: 214, cy: 516, w: 200, h: 288, ry: 14, z: 1 },
+  { src: "/images/ananda-legacey-2.webp", alt: "The Legacy towers in Manikonda, Hyderabad", name: "The Legacy Towers", loc: "Manikonda", cx: 407, cy: 515, w: 200, h: 292, ry: 14, z: 2 },
+  { src: "/images/ananda-drizzle-entrance.webp", alt: "The Drizzle entrance", name: "The Drizzle", loc: "Alkapoor Township", cx: 601, cy: 512, w: 204, h: 306, ry: 14, z: 3 },
+  { src: "/images/ananda-legacey-hd-gate.webp", alt: "The Legacy entrance gateway at dusk", name: "The Legacy Entrance", loc: "Manikonda", cx: 849, cy: 503, w: 295, h: 365, ry: 0, z: 6 },
+  { src: "/images/ananda-legacey-hd-evening.webp", alt: "The Legacy clubhouse and towers at dusk in Manikonda", name: "The Legacy Clubhouse", loc: "Manikonda", cx: 1118, cy: 513, w: 224, h: 322, ry: -12, z: 3 },
+  { src: "/images/ananda-sky49-2.webp", alt: "The Sky 49 landscaped courtyard at night", name: "The Sky 49 Courtyard", loc: "Tellapur", cx: 1326, cy: 516, w: 198, h: 296, ry: -14, z: 2 },
 ];
 
 export default function Work() {
@@ -33,9 +33,9 @@ export default function Work() {
       { threshold: 0.25 },
     );
     io.observe(el);
-    /* the desktop layout is a fixed 1368 x 769 stage (the client reference), scaled to fit the section */
+    /* the desktop layout is a fixed 1558 x 735 stage (the client reference), scaled to fit the section */
     const fit = () => {
-      const s = Math.min(el.clientWidth / 1368, el.clientHeight / 769);
+      const s = Math.min(el.clientWidth / 1558, el.clientHeight / 735);
       el.style.setProperty("--wk6-s", String(s));
     };
     fit();
@@ -46,14 +46,19 @@ export default function Work() {
     };
   }, []);
 
-  const card = ([src, alt, x, y, w, h], i) => (
+  const card = (c, i) => (
     <div
-      key={src}
-      className={`wk6_card wk6_card--${i + 1}`}
-      style={{ "--x": `${x}px`, "--y": `${y}px`, "--w": `${w}px`, "--h": `${h}px`, "--d": i, "--wn": w, "--hn": h }}
+      key={c.src}
+      className={`wk6_card wk6_card--${i + 1}${c.ry === 0 ? " is-hero" : ""}`}
+      style={{ "--x": `${c.cx - c.w / 2}px`, "--y": `${c.cy - c.h / 2}px`, "--w": `${c.w}px`, "--h": `${c.h}px`, "--ry": `${c.ry}deg`, "--z": c.z, "--d": i, "--wn": c.w, "--hn": c.h }}
     >
-      <button type="button" className="wk6_q" onClick={() => setOpen(i)} aria-label={`View larger: ${ARCHES[i][6]}`} aria-haspopup="dialog">
-        <img src={src} loading="lazy" alt={alt} width="800" height="600" />
+      <button type="button" className="wk6_q" onClick={() => setOpen(i)} aria-label={`View larger: ${c.name}, ${c.loc}`} aria-haspopup="dialog">
+        <img src={c.src} loading="lazy" alt={c.alt} width="800" height="600" />
+        <span className="wk6_cap">
+          <span className="wk6_name">{c.name}</span>
+          <span className="wk6_loc">{c.loc}</span>
+          <span className="wk6_dash" aria-hidden="true" />
+        </span>
       </button>
     </div>
   );
@@ -62,15 +67,12 @@ export default function Work() {
     <section id="work" ref={ref} aria-label="Selected work" className="wk6">
       <div className="wk6_stage">
       <div className="wk6_title">
-        <h2 className="wk6_heading" aria-label="20+ projects one promise">
-          <span className="wk6_hl" aria-hidden="true">20+</span>
-          <span className="wk6_hl" aria-hidden="true">projects</span>
-          <span className="wk6_hl" aria-hidden="true">one promise.</span>
-        </h2>
-        <span className="wk6_rule" aria-hidden="true" />
-        <p className="wk6_sub">Luxury isn’t just lived — it’s felt.</p>
+        <p className="wk6_eyebrow"><span className="wk6_eline" aria-hidden="true" />The Ananda Homes<span className="wk6_eline" aria-hidden="true" /></p>
+        <h2 className="wk6_heading">Legacy of Projects</h2>
+        <p className="wk6_sub">20+ Landmark Developments. A Proven Promise of Quality, Trust and Timely Delivery.</p>
       </div>
-      <div className="wk6_row">{ARCHES.map(card)}</div>
+      <div className="wk6_row">{CARDS.map(card)}</div>
+      <span className="wk6_floor" aria-hidden="true" />
       </div>
       {open >= 0 && typeof document !== "undefined" && createPortal(<Lightbox index={open} onIndex={setOpen} />, document.body)}
     </section>
@@ -80,7 +82,7 @@ export default function Work() {
 /** Click-to-enlarge popup for the arch photos: Esc / backdrop / × to close, arrows or ← → to browse. */
 function Lightbox({ index, onIndex }) {
   const closeRef = useRef(null);
-  const total = ARCHES.length;
+  const total = CARDS.length;
   const close = useCallback(() => onIndex(-1), [onIndex]);
   const go = useCallback((d) => onIndex((i) => (i + d + total) % total), [onIndex, total]);
 
@@ -102,7 +104,8 @@ function Lightbox({ index, onIndex }) {
     };
   }, [close, go]);
 
-  const [src, alt, , , , , title] = ARCHES[index];
+  const { src, alt, name, loc } = CARDS[index];
+  const title = `${name} — ${loc}`;
   return (
     <div className="wk6_lb" role="dialog" aria-modal="true" aria-label={title} onClick={close}>
       <button ref={closeRef} type="button" className="wk6_lb-x" onClick={close} aria-label="Close">×</button>
