@@ -9,7 +9,7 @@
   background: radial-gradient(ellipse 75% 65% at 50% 45%, #f8f0e7 0%, #f5ece0 60%, #f1e7da 100%);
 }
 .wk6_stage { display: contents; }
-.wk6_heading { margin: 0; font-family: "Lora", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; color: #15130f; }
+.wk6_heading { margin: 0; font-family: "Lora", Georgia, serif; font-weight: 500; letter-spacing: 0.01em; text-transform: uppercase; color: #15130f; }
 .wk6_hl { display: block; white-space: nowrap; }
 .wk6_rule { display: block; background: #c9a04c; border-radius: 2px; }
 .wk6_sub { margin: 0; color: #2a2621; }
@@ -34,7 +34,7 @@
     transform: translate(-50%, -50%) scale(var(--wk6-s, 1));
   }
   .wk6_title { position: absolute; left: 0; right: 0; top: 200px; text-align: center; z-index: 2; pointer-events: none; }
-  .wk6_heading { font-size: 74px; line-height: 79px; }
+  .wk6_heading { font-size: 60px; line-height: 76px; }
   .wk6_rule { width: 98px; height: 3px; margin: 26px auto 22px; }
   .wk6_sub { font-size: 26px; line-height: 36px; }
   .wk6_card {
@@ -71,7 +71,7 @@
 @media (max-width: 991px) {
   .wk6 { height: auto; min-height: 0; padding: 108px 0 56px; }
   .wk6_title { margin: 0 18px 30px; text-align: center; }
-  .wk6_heading { font-size: clamp(40px, 11vw, 66px); line-height: 1.07; }
+  .wk6_heading { font-size: clamp(32px, 8.6vw, 56px); line-height: 1.07; }
   .wk6_rule { width: 80px; height: 3px; margin: 20px auto 16px; }
   .wk6_sub { font-size: clamp(17px, 4.6vw, 24px); }
   .wk6_row {
