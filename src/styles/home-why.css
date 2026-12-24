@@ -18,7 +18,7 @@
             #studio .why_card { grid-area: 1 / 1; display: flex; flex-direction: column; justify-content: center; height: auto; min-height: 0; padding: clamp(22px, 3vh, 32px) clamp(22px, 2.4vw, 34px); border: 1px solid var(--_lentel---color--border); border-radius: 22px; background: var(--_lentel---color--surface); opacity: 0; translate: 0 64px; scale: 0.96; z-index: 1; pointer-events: none; transition: opacity 0.35s ease, translate 0.6s cubic-bezier(0.4, 0, 0.2, 1), scale 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
             /* card change on scroll: the finished point lifts away and shrinks, the next one slides up into place */
             #studio .why_card.is-past { translate: 0 -70px; scale: 0.92; }
-            #studio .why_card.is-active { opacity: 1; translate: 0 0; scale: 1; z-index: 2; pointer-events: auto; transition: opacity 0.55s ease 0.12s, translate 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, scale 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s; }
+            #studio .why_card.is-active { opacity: 1; translate: 0 0; scale: 1; z-index: 2; pointer-events: auto; border-color: rgba(200, 149, 90, 0.55); box-shadow: 0 0 46px 4px rgba(208, 150, 78, 0.42), 0 28px 50px -14px rgba(160, 102, 38, 0.58); transition: opacity 0.55s ease 0.12s, translate 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s, scale 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s; }
             /* inside the card: icon, number, title and text arrive one after another */
             #studio .why_card > * { opacity: 0; translate: 0 26px; transition: opacity 0.25s ease, translate 0.35s ease; }
             #studio .why_card.is-active > * { opacity: 1; translate: 0 0; transition: opacity 0.55s ease, translate 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
