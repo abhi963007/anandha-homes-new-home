@@ -16,7 +16,10 @@ export default function Why() {
       const span = Math.max(1, rect.height - window.innerHeight);
       const progress = Math.min(1, Math.max(0, -rect.top / span));
       const active = Math.min(cards.length - 1, Math.floor(progress * cards.length));
-      cards.forEach((c, n) => c.classList.toggle("is-active", n === active));
+      cards.forEach((c, n) => {
+        c.classList.toggle("is-active", n === active);
+        c.classList.toggle("is-past", n < active);
+      });
       bars.forEach((bar, n) => bar.classList.toggle("is-on", n <= active));
     }
     function request() {
