@@ -12,11 +12,11 @@ const MAP_SRC =
   "https://maps.google.com/maps?q=Dev%20n%20Dev%20Layout%2C%20Plot%20No.17%20%26%2018%2C%20beside%20Allu%20Studios%2C%20Kokapet%2C%20Hyderabad%20500075&t=m&z=15&output=embed&iwloc=near";
 const DIRECTIONS_URL =
   "https://www.google.com/maps/search/?api=1&query=Ananda%20Homes%2C%20Dev%20n%20Dev%20Layout%2C%20Plot%20No.17%20%26%2018%2C%20beside%20Allu%20Studios%2C%20Kokapet%2C%20Hyderabad%20500075";
-/* left-column photo: replace with a photo of the Kokapet office when one is available */
+/* left-column photo: the Kokapet corporate office */
 const VISUAL = {
-  src: "/images/ananda-legacey-hd-evening.webp",
-  alt: "The Legacy clubhouse and towers at dusk, Manikonda",
-  caption: "The Legacy, Manikonda",
+  src: "/images/ananda-office-kokapet.webp",
+  alt: "Front of the Ananda Homes corporate office in Kokapet",
+  caption: "Our corporate office, Kokapet",
 };
 const IDLE_STATUS = "Your email app opens with the enquiry filled in, addressed to info@anandahomes.co.in.";
 
@@ -77,7 +77,7 @@ export default function Contact() {
         <div className="ap_container ap_contact ap_contact--visual">
           <aside className="ap_visit ap_reveal" aria-label="Visit or contact us">
             <figure className="ap_visit-media">
-              <img src={VISUAL.src} alt={VISUAL.alt} width="2000" height="1200" loading="lazy" />
+              <img src={VISUAL.src} alt={VISUAL.alt} width="1536" height="1024" loading="lazy" />
               <figcaption>{VISUAL.caption}</figcaption>
             </figure>
             <ul className="ap_info ap_visit-info">
