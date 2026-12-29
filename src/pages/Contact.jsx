@@ -10,6 +10,14 @@ const BHK_OPTIONS = ["2", "2.5", "3", "3.5"];
 const BUDGET_OPTIONS = ["50 lacs – 80 lacs", "80 lacs – 1 cr", "1 cr – 1.5 cr"];
 const MAP_SRC =
   "https://maps.google.com/maps?q=Dev%20n%20Dev%20Layout%2C%20Plot%20No.17%20%26%2018%2C%20beside%20Allu%20Studios%2C%20Kokapet%2C%20Hyderabad%20500075&t=m&z=15&output=embed&iwloc=near";
+const DIRECTIONS_URL =
+  "https://www.google.com/maps/search/?api=1&query=Ananda%20Homes%2C%20Dev%20n%20Dev%20Layout%2C%20Plot%20No.17%20%26%2018%2C%20beside%20Allu%20Studios%2C%20Kokapet%2C%20Hyderabad%20500075";
+/* left-column photo: replace with a photo of the Kokapet office when one is available */
+const VISUAL = {
+  src: "/images/ananda-legacey-hd-evening.webp",
+  alt: "The Legacy clubhouse and towers at dusk, Manikonda",
+  caption: "The Legacy, Manikonda",
+};
 const IDLE_STATUS = "Your email app opens with the enquiry filled in, addressed to info@anandahomes.co.in.";
 
 export default function Contact() {
@@ -66,16 +74,21 @@ export default function Contact() {
             </div>
           </div>
         </div>
-        <div className="ap_container ap_contact ap_contact--fill">
-          <div className="ap_reveal">
-            <ul className="ap_info">
-              <li>
+        <div className="ap_container ap_contact ap_contact--visual">
+          <aside className="ap_visit ap_reveal" aria-label="Visit or contact us">
+            <figure className="ap_visit-media">
+              <img src={VISUAL.src} alt={VISUAL.alt} width="2000" height="1200" loading="lazy" />
+              <figcaption>{VISUAL.caption}</figcaption>
+            </figure>
+            <ul className="ap_info ap_visit-info">
+              <li className="ap_visit-wide">
                 <small>Office</small>
-                Dev n Dev Layout, Plot No. 17 &amp; 18,
-                <br />
-                Beside Allu Studios, Kokapet,
-                <br />
-                Hyderabad, Telangana 500075
+                <address>
+                  Dev n Dev Layout, Plot No. 17 &amp; 18, Beside Allu Studios, Kokapet, Hyderabad, Telangana 500075
+                </address>
+                <a className="ap_visit-link" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">
+                  Get directions <span aria-hidden="true">→</span>
+                </a>
               </li>
               <li>
                 <small>Phone</small>
@@ -85,7 +98,7 @@ export default function Contact() {
                 <small>Email</small>
                 <a href="mailto:info@anandahomes.co.in">info@anandahomes.co.in</a>
               </li>
-              <li>
+              <li className="ap_visit-wide">
                 <small>Follow us</small>
                 <div className="ap_socials">
                   {["Instagram", "Facebook", "YouTube"].map((name) => (
@@ -96,7 +109,7 @@ export default function Contact() {
                 </div>
               </li>
             </ul>
-          </div>
+          </aside>
 
           <form className="ap_form ap_reveal" id="enquiryForm" noValidate ref={formRef} onSubmit={onSubmit}>
             <div className="ap_field">

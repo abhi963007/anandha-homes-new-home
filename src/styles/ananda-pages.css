@@ -1618,3 +1618,23 @@ html.ap-js .ap_reveal.is-in {
   .ap_hero:not(.ap_hero--detail) .ap_title--short { font-size: clamp(44px, 15vw, 72px); }
   .ap_hero:not(.ap_hero--detail) .ap_title--sm { font-size: clamp(26px, 8vw, 40px); }
 }
+
+/* Contact page: photo + contact details card beside the enquiry form */
+.ap_contact--visual { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(24px, 3vw, 44px); align-items: stretch; }
+.ap_visit { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--ap-line); border-radius: 28px; background: var(--ap-card); }
+.ap_visit-media { position: relative; flex: 1 1 auto; min-height: 300px; margin: 0; }
+.ap_visit-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.ap_visit-media figcaption { position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: rgba(16, 26, 34, 0.72); color: #fff; font-size: 13px; letter-spacing: 0.02em; }
+.ap_visit-info { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; padding: 6px clamp(20px, 2.2vw, 30px) 10px; border-top: 0; }
+.ap_visit-info li { padding: 16px 0; min-width: 0; overflow-wrap: anywhere; }
+.ap_visit-info li:last-child { border-bottom: 0; }
+.ap_visit-wide { grid-column: 1 / -1; }
+.ap_visit-info address { font-style: normal; line-height: 1.55; }
+.ap_visit-info .ap_visit-link { display: inline-block; margin-top: 8px; font-size: 14px; font-weight: 500; }
+@media screen and (max-width: 991px) {
+  .ap_contact--visual { grid-template-columns: minmax(0, 1fr); }
+  .ap_visit-media { flex: none; min-height: 0; aspect-ratio: 16 / 10; }
+}
+@media screen and (max-width: 420px) {
+  .ap_visit-info { grid-template-columns: minmax(0, 1fr); }
+}
